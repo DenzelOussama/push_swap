@@ -2,7 +2,7 @@
 // yo what iv done so far is a small program that takes arguments mn command lines,
 //kaykono strings tab3an, kanrdhom integers b atoi,
 //fash kaywliw integers kancreati wahd linked list b douk integers,
-//kol node fiha value w next, value hiya dak integet w next is next node,
+//kol node fiha value w next, value hiya dak integer w next is next node,
 int main(int argc, char **argv)
 {
 	if (argc<=1)
@@ -25,5 +25,6 @@ int main(int argc, char **argv)
 	}
 }
 
+// i will create:
 // ft_push() katzid node lowl dyal list
 // ft_pop() kathyd node lowl dyal list 
