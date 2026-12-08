@@ -20,5 +20,7 @@ int	ft_atoi(const char *nptr)
 		result = result * 10 + (*nptr - '0');
 		nptr++;
 	}
+	if( 2147483647 < (result * sign) || (result * sign) < -2147483648)
+		return(0);
 	return ((int)(result * sign));
 }

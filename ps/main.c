@@ -8,22 +8,37 @@ int main(int argc, char **argv)
 	if (argc<=1)
 		return(0);
 	int i = 1;
+	int *num;
 	int comming = 0;
 	t_list *head = NULL ;
 	t_list *temp ;
-	
+	// if(ft_dealwithinput(argc,argv))
+	// {	
+	// 	printf("invalid input");
+	// 	return(0);
+	// }
 	while(i < argc)
 	{
-		temp = ft_lstnew(ft_atoi(argv[i]));
+		*num = ft_atoi(argv[i]);
+		temp = ft_lstnew(num);
 		ft_lstadd_back(&head,temp);
 		i++;
 	}
 	while(head)
 	{
-		printf("%d\n",head->value);
+		printf("%d\n",*(int *)(head->content));
 		head = head->next;
 	}
 }
 
 // ft_push() katzid node lowl dyal list
 // ft_pop() kathyd node lowl dyal list 
+// #include <stdio.h>
+// #include "libft.h"
+// int main(int argc,char **argv)
+// {
+
+// 	printf("%zu",ft_strlen(*argv+1));
+
+
+// }
