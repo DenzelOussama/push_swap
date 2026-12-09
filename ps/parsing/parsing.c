@@ -1,0 +1,128 @@
+#include "libpushswap.h"
+
+int	ft_check_string(char *str)
+{
+	int	i;
+
+	i = 0;
+	if (!(str[0] == '-' || (str[0] <= '9' && str[0] >= '0')))
+		return (0);
+	i += 1;
+	while (str[i])
+	{
+		if (str[i] <= '9' && str[i] >= '0')
+			i++;
+		else
+			return (0);
+	}
+	return (1);
+}
+// adaptive simple bench complex meduim
+int	ft_compare_flag(char *flag)
+{
+	int		a;
+	char	*flags[] = {"--simple", "--complex", "--medium", "--bench",
+			"--adaptive"};
+
+	a = 5;
+	while (a)
+	{
+		if (!ft_strcmp(flag, flags[--a]))
+			return (1);
+	}
+	return (0);
+}
+int	ft_check_flag(char **str, int *i)
+{
+	// kan compariw hed 3 hit in max flags case first number aykon f index 3
+	while ((*i < 3) && ft_compare_flag(str[*i]))
+	{
+		printf("%s\n", str[*i]);
+		*i += 1;
+	}
+	if (*i == 3)
+		if (!ft_strcmp(str[1], str[2]))
+			return (-1);
+	return (0);
+}
+int	parsing(int argc, char **argv, t_list **head)
+{
+	int		i;
+	int		j;
+	ssize_t	number;
+	char	**result;
+
+	i = 1;
+	j = 0;
+	if (ft_check_flag(argv, &i) == -1)
+	{
+		printf("double flag");
+		return (0);
+	}
+	// i hna wslt l first number, or first parameter after the flags
+	// printf("%d", i);
+	while (i < argc)
+	{
+		result = ft_split(argv[i], ' ');
+		j = 0;
+		while (result[j])
+		{
+			if (!ft_check_string(result[j]))
+			{
+				printf("ERROR:invalid param\n");
+				return (0);
+			}
+			number = ft_newatoi(result[j]);
+			// handle overflow, if number (out of bound int max/int min) == error
+			if (2147483647 < number || number < -2147483648)
+				return (0);
+			else
+				ft_lstadd_back(head, ft_lstnew(number));// add to the stack 
+				
+			// atoi here
+			// ten add to the linked list, since i
+			// ft_lstadd_back()
+			// printf("%s\n", result[j]);
+			j++;
+		}
+		i++;
+	}
+	return (1);
+}
+int	main(int argc, char **argv)
+{
+	t_list	*head;
+
+	head = NULL;
+	if (argc == 1)
+	{
+		// printf("ERROR:add arguments\n");
+		return (0);
+	}
+	head = NULL;
+	if (!parsing(argc, argv, &head))
+		printf("Error\n");
+	t_list *temp = ft_lstlast(head);
+
+	while (head)
+	{
+		printf("using head :%d\n", head->number);
+		head = head->next;
+	}
+	// using prev to print:
+	printf("------------------\n");
+
+	while (temp)
+	{
+		printf("using prev :%d\n", temp->number);
+		temp = temp->prev;
+	}
+	return (0);
+}
+
+// typedef struct t_list
+// {
+// 	int			number;
+// 	void		*next;
+// 	void		*prev;
+// }				t_list;
