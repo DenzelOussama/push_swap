@@ -6,13 +6,13 @@
 /*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 12:40:44 by olgarh            #+#    #+#             */
-/*   Updated: 2026/12/10 21:20:50 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/10 23:13:59 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libpushswap.h"
 
-int	ft_check_string(char *str)
+int	ft_check_string(char *str,int *count)
 {
 	int	i;
 
@@ -28,6 +28,7 @@ int	ft_check_string(char *str)
 		else
 			return (0);
 	}
+	(*count)++;
 	return (1);
 }
 
@@ -97,10 +98,12 @@ int	parsing(int argc, char **argv, t_list **head)
 	int		i;
 	int		j;
 	ssize_t	number;
+	int count;
 	char	**result;
 	//"78347 583453 57" 3984076 34 3463 6
 	i = 1;
 	j = 0;
+	count = 0;
 	if (!ft_check_flag(argv, &i))
 	{
 		printf("flag Error");
@@ -119,7 +122,7 @@ int	parsing(int argc, char **argv, t_list **head)
 		j = 0;
 		while (result[j])
 		{
-			if (!ft_check_string(result[j]))
+			if (!ft_check_string(result[j],&count))
 			{
 				printf("ERROR:invalid param\n");
 				return (0);
@@ -146,6 +149,11 @@ int	parsing(int argc, char **argv, t_list **head)
 			j++;
 		}
 		i++;
+	}
+	if(count == 1)
+	{
+		printf("only one param is not allowed\n");
+		return(0);
 	}
 	return (1);
 }

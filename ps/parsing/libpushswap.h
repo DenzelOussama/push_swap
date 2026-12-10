@@ -2,10 +2,14 @@
 
 #ifndef LIBPUSHSWAP_H
 # define LIBPUSHSWAP_H
+# define chosen_algo
+# define isbench
 # include <stdio.h>
 # include <stdlib.h>
 # include <unistd.h>
 
+// this struct will be the holder of values
+// aka the stack
 typedef struct s_list
 {
 	struct s_list	*next;
