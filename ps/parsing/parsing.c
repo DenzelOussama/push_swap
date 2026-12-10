@@ -6,7 +6,7 @@
 /*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 12:40:44 by olgarh            #+#    #+#             */
-/*   Updated: 2026/12/10 13:33:47 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/10 21:20:50 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@ int	ft_check_string(char *str)
 	int	i;
 
 	i = 0;
+
 	if (!(str[0] == '-' || (str[0] <= '9' && str[0] >= '0')))
 		return (0);
 	i += 1;
@@ -45,19 +46,39 @@ int	ft_compare_flag(char *flag)
 	}
 	return (0);
 }
+int	ft_check_flag_order(char *s1, char *s2)
+{
+	char	*bench;
+	int		i;
+//later, no need to check str1 and 2, since you already checked if we the two flags match, just check if the first one is bench
+	bench = "--bench";
+	i = 2;
+	while (bench[i])
+	{
+		if (bench[i] != s1[i] || bench[i] == s2[i])
+			return (0);
+		i++;
+	}
+	return (1);
+}
 
 int	ft_check_flag(char **str, int *i)
 {
 	// kan compariw hed 3 hit in max flags case first number aykon f index 3
 	while ((*i < 3) && ft_compare_flag(str[*i]))
 	{
-		printf("%s\n", str[*i]);
+		// print the flgs
+		// printf("%s\n", str[*i]);
 		*i += 1;
 	}
 	if (*i == 3)
+	{
 		if (!ft_strcmp(str[1], str[2]))
-			return (-1);
-	return (0);
+			return (0);
+		else if (!ft_check_flag_order(str[1], str[2]))
+			return (0);
+	}
+	return (1);
 }
 int	ft_check_duplicate(t_list *head, int nb)
 {
@@ -77,12 +98,12 @@ int	parsing(int argc, char **argv, t_list **head)
 	int		j;
 	ssize_t	number;
 	char	**result;
-
+	//"78347 583453 57" 3984076 34 3463 6
 	i = 1;
 	j = 0;
-	if (ft_check_flag(argv, &i) == -1)
+	if (!ft_check_flag(argv, &i))
 	{
-		printf("double flag");
+		printf("flag Error");
 		return (0);
 	}
 	// i hna wslt l first number, or first parameter after the flags
@@ -90,6 +111,11 @@ int	parsing(int argc, char **argv, t_list **head)
 	while (i < argc)
 	{
 		result = ft_split(argv[i], ' ');
+		// ./a.out 5 7 1"352 235 2 " 8687 686 69
+		//[[5],NULL]
+		//[[7],NULL]
+		//[[1],NULL]
+		// [[352],[235],[2],NULL]
 		j = 0;
 		while (result[j])
 		{
@@ -130,14 +156,13 @@ int	main(int argc, char **argv)
 	t_list	*temp;
 
 	head = NULL;
-	if (argc == 1)
+	if (argc <= 2)
 	{
-		// printf("ERROR:add arguments\n");
+		printf("ERROR:add arguments\n");
 		return (0);
 	}
-	head = NULL;
 	if (!parsing(argc, argv, &head))
-		printf("Error\n");
+		printf("\n an Error found , end\n");
 	else
 	{
 		temp = ft_lstlast(head);
@@ -147,12 +172,12 @@ int	main(int argc, char **argv)
 			head = head->next;
 		}
 		// using prev to print:
-		printf("------------------\n");
-		while (temp)
-		{
-			printf("using prev :%d\n", temp->number);
-			temp = temp->prev;
-		}
+		// printf("------------------\n");
+		// while (temp)
+		// {
+		// 	printf("using prev :%d\n", temp->number);
+		// 	temp = temp->prev;
+		// }
 	}
 	return (0);
 }
