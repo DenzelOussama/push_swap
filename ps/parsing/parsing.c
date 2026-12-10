@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/10 02:50:18 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/10 02:54:04 by kbaaalla         ###   ########.fr       */
+/*   Created: 2026/12/10 12:40:44 by olgarh            #+#    #+#             */
+/*   Updated: 2026/12/10 13:33:47 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,18 @@ int	ft_check_flag(char **str, int *i)
 			return (-1);
 	return (0);
 }
-
+int	ft_check_duplicate(t_list *head, int nb)
+{
+	if (!head)
+		return (0);
+	while (head)
+	{
+		if (head->number == nb)
+			return (1);
+		head = head->next;
+	}
+	return (0);
+}
 int	parsing(int argc, char **argv, t_list **head)
 {
 	int		i;
@@ -93,7 +104,15 @@ int	parsing(int argc, char **argv, t_list **head)
 			if (2147483647 < number || number < -2147483648)
 				return (0);
 			else
-				ft_lstadd_back(head, ft_lstnew(number)); // add to the stack
+			{
+				if (ft_check_duplicate(*head, number))
+				{
+					printf("Error:duplicate found");
+					return (0);
+				}
+				else
+					ft_lstadd_back(head, ft_lstnew(number)); // add to the stack
+			}
 			// atoi here
 			// ten add to the linked list, since i
 			// ft_lstadd_back()
@@ -119,18 +138,21 @@ int	main(int argc, char **argv)
 	head = NULL;
 	if (!parsing(argc, argv, &head))
 		printf("Error\n");
-	temp = ft_lstlast(head);
-	while (head)
+	else
 	{
-		printf("using head :%d\n", head->number);
-		head = head->next;
-	}
-	// using prev to print:
-	printf("------------------\n");
-	while (temp)
-	{
-		printf("using prev :%d\n", temp->number);
-		temp = temp->prev;
+		temp = ft_lstlast(head);
+		while (head)
+		{
+			printf("using head :%d\n", head->number);
+			head = head->next;
+		}
+		// using prev to print:
+		printf("------------------\n");
+		while (temp)
+		{
+			printf("using prev :%d\n", temp->number);
+			temp = temp->prev;
+		}
 	}
 	return (0);
 }
