@@ -7,7 +7,7 @@ CC = cc
 CFLAGS = -Wall -Wextra -Werror
 
 
-SRCS =ft_atoi.c ft_lstlast.c ft_push.c ft_lstadd_back.c ft_lstnew.c
+SRCS =ft_atoi2.c ft_lstlast.c ft_push.c ft_lstadd_back.c ft_lstnew.c
 
 OBJS = $(SRCS:.c=.o)
 

@@ -2,8 +2,8 @@
 
 ssize_t	ft_newatoi(const char *nptr)
 {
-	int sign;
-	ssize_t result;
+	int		sign;
+	ssize_t	result;
 
 	result = 0;
 	sign = 1;

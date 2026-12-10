@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parsing.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/10 02:50:18 by kbaaalla          #+#    #+#             */
+/*   Updated: 2026/12/10 02:54:04 by kbaaalla         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "libpushswap.h"
 
 int	ft_check_string(char *str)
@@ -17,6 +29,7 @@ int	ft_check_string(char *str)
 	}
 	return (1);
 }
+
 // adaptive simple bench complex meduim
 int	ft_compare_flag(char *flag)
 {
@@ -32,6 +45,7 @@ int	ft_compare_flag(char *flag)
 	}
 	return (0);
 }
+
 int	ft_check_flag(char **str, int *i)
 {
 	// kan compariw hed 3 hit in max flags case first number aykon f index 3
@@ -45,6 +59,7 @@ int	ft_check_flag(char **str, int *i)
 			return (-1);
 	return (0);
 }
+
 int	parsing(int argc, char **argv, t_list **head)
 {
 	int		i;
@@ -73,12 +88,12 @@ int	parsing(int argc, char **argv, t_list **head)
 				return (0);
 			}
 			number = ft_newatoi(result[j]);
-			// handle overflow, if number (out of bound int max/int min) == error
+			/* handle overflow,
+				if number (out of bound int max/int min) == error */
 			if (2147483647 < number || number < -2147483648)
 				return (0);
 			else
-				ft_lstadd_back(head, ft_lstnew(number));// add to the stack 
-				
+				ft_lstadd_back(head, ft_lstnew(number)); // add to the stack
 			// atoi here
 			// ten add to the linked list, since i
 			// ft_lstadd_back()
@@ -89,9 +104,11 @@ int	parsing(int argc, char **argv, t_list **head)
 	}
 	return (1);
 }
+
 int	main(int argc, char **argv)
 {
 	t_list	*head;
+	t_list	*temp;
 
 	head = NULL;
 	if (argc == 1)
@@ -102,8 +119,7 @@ int	main(int argc, char **argv)
 	head = NULL;
 	if (!parsing(argc, argv, &head))
 		printf("Error\n");
-	t_list *temp = ft_lstlast(head);
-
+	temp = ft_lstlast(head);
 	while (head)
 	{
 		printf("using head :%d\n", head->number);
@@ -111,7 +127,6 @@ int	main(int argc, char **argv)
 	}
 	// using prev to print:
 	printf("------------------\n");
-
 	while (temp)
 	{
 		printf("using prev :%d\n", temp->number);

@@ -1,5 +1,6 @@
 
 #include "libpushswap.h"
+
 static size_t	ft_strlen(const char *s)
 {
 	size_t	i;
@@ -75,8 +76,8 @@ static char	**ft_store_word(const char *st, char c, char **str, int n)
 
 char	**ft_split(char const *s, char c)
 {
-	int		words;
-	char	**str;
+	int words;
+	char **str;
 
 	if (!s)
 		return (NULL);
