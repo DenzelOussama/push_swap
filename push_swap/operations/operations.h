@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 01:04:21 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/11 03:11:26 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/11 20:53:57 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,10 @@ typedef struct s_container
 
 unsigned int	stacksize(t_stack *lst); // size of the stack
 void			tozero(t_container *c); // initialize (0,NULL)
-void			sa(t_container *stack);
+int			sa(t_container *stack);
+int			sb(t_container *stack);
+int			ss(t_container *stack);
 t_stack			*stacklast(t_stack *head);
 int				swap(t_stack *x);
+
 #endif

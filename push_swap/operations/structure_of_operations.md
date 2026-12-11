@@ -183,3 +183,25 @@ Done when: every row of the table matches and there is no leak.
 - [ ] No `malloc` inside the operations
 - [ ] `ss`, `rr`, `rrr` print once
 - [ ] Subject example reproduced
+
+# Push_swap — Progress Tracker
+
+## Operations
+
+- [x] **1. Container struct**
+- [x] **2. Helpers**
+  - [x] `stacksize`
+  - [x] `stacklast`
+
+- [ ] **3. Swap**
+  - [x] 3.1–3.3 Core swap — 41 edge-case tests passed
+  - [x] 3.4 `sa`
+  - [ ] 3.4 `sb` — NEXT
+  - [ ] 3.5 `ss`
+
+- [ ] **4. Push**
+- [ ] **5. Rotate**
+- [ ] **6. Reverse rotate**
+- [ ] **7. Output**
+- [ ] **8. Testing**
+
