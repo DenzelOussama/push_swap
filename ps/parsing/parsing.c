@@ -12,12 +12,11 @@
 
 #include "libpushswap.h"
 
-int	ft_check_string(char *str,int *count)
+int	ft_check_string(char *str, int *count)
 {
 	int	i;
 
 	i = 0;
-
 	if (!(str[0] == '-' || (str[0] <= '9' && str[0] >= '0')))
 		return (0);
 	i += 1;
@@ -51,7 +50,10 @@ int	ft_check_flag_order(char *s1, char *s2)
 {
 	char	*bench;
 	int		i;
-//later, no need to check str1 and 2, since you already checked if we the two flags match, just check if the first one is bench
+
+	// later, no need to check str1 and 2,
+		since you already checked if we the two flags match,
+		just check if the first one is bench
 	bench = "--bench";
 	i = 2;
 	while (bench[i])
@@ -98,8 +100,9 @@ int	parsing(int argc, char **argv, t_list **head)
 	int		i;
 	int		j;
 	ssize_t	number;
-	int count;
+	int		count;
 	char	**result;
+
 	//"78347 583453 57" 3984076 34 3463 6
 	i = 1;
 	j = 0;
@@ -122,7 +125,7 @@ int	parsing(int argc, char **argv, t_list **head)
 		j = 0;
 		while (result[j])
 		{
-			if (!ft_check_string(result[j],&count))
+			if (!ft_check_string(result[j], &count))
 			{
 				printf("ERROR:invalid param\n");
 				return (0);
@@ -150,10 +153,10 @@ int	parsing(int argc, char **argv, t_list **head)
 		}
 		i++;
 	}
-	if(count == 1)
+	if (count == 1)
 	{
 		printf("only one param is not allowed\n");
-		return(0);
+		return (0);
 	}
 	return (1);
 }
