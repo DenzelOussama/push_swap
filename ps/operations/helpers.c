@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 02:01:53 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/11 02:48:00 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/11 21:17:49 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,11 +87,40 @@ int	swap(t_stack *x)
 	return (1);
 }
 
-void	sa(t_container *stack)
+int	sa(t_container *stack)
 {
+
 	if (swap(stack->a) == 1)
 		stack->operation.sa++;
+	return(stack->operation.sa);
 }
+
+int	sb(t_container *stack)
+{
+	if (swap(stack->b) == 1)
+		stack->operation.sb++;
+	return(stack->operation.sb);
+}
+
+int	ss(t_container *stack)
+{
+	int s1;
+	int s2;
+
+	s1 = 0;
+	s2 = 0;
+	if(stacksize(stack->a) < 2 || stacksize(stack->b) < 2 )
+		return 0;
+	s1 = sa(stack);
+	s2 = sb(stack);
+	if (s1 == 0 || s2 == 0)
+		return 0;
+	else 
+		stack->operation.ss++;
+	return(stack->operation.ss);
+}
+
+
 /*
 check it out the roadmap if u care @structure_of_operations.md  .
 i'll follow up tomorow don't touch it plz .
