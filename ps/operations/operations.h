@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   operations.h                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 01:04:21 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/10 14:34:33 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/11 03:11:26 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ typedef struct s_stack
 	int				n;
 }					t_stack;
 
-//that's a container contain both stacks and the operations data type contain all operations 
+// that's a container (two stacks & ops )
 typedef struct s_container
 {
 	t_stack			*a;
@@ -47,8 +47,9 @@ typedef struct s_container
 	t_op			operation;
 }					t_container;
 
-unsigned int		stacksize(t_stack *lst); // size of the stack 
-void				tozero(t_container *C); // initialize the operations to 0 , and stacks to NULL
-t_stack             *stacklast(t_container *c); //get the last node of the stack {need to build i'll do it tomorrow}
-
+unsigned int	stacksize(t_stack *lst); // size of the stack
+void			tozero(t_container *c); // initialize (0,NULL)
+void			sa(t_container *stack);
+t_stack			*stacklast(t_stack *head);
+int				swap(t_stack *x);
 #endif
