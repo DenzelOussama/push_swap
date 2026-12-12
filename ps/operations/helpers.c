@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 02:01:53 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/12 20:34:29 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/12 21:05:13 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -118,9 +118,19 @@ int	ss(t_container *stacks)
 	return (stacks->operation.ss);
 }
 
-int push(t_stack *x)
+int push(t_stack **s , t_stack *d)
 {
-	if (!x)
-		retrun(0);
+	t_stack *save;
 	
+	if (!s)
+		return(0);
+	save = *s;
+	if (stacksize(*s) == 1)
+	{
+		*s = NULL;	
+	}else
+	{
+		(*s)->prev = (*s)->next;
+		(*s)->next = (*s)->prev;
+	}
 }
