@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 01:43:00 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/12 12:44:33 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/12 20:08:32 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,7 +75,6 @@ int	main(void)
     /* sa operation checker */
     f.a = &x;
     sa(&f);
-    printf("sa : %d\n", f.operation.sa);
 	/* ss checker */
 	t_stack o;
 	t_stack p;
@@ -94,5 +93,4 @@ int	main(void)
 	T.a = &x;
 	T.b = &o;
 	ss(&T);
-	printf("ss : %d\n",T.operation.ss);
 }

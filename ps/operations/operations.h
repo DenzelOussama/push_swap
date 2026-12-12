@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 01:04:21 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/11 20:53:57 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/12 20:34:16 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 # define OPERATIONS_H
 
 # include <stdio.h> // test library
+#include <unistd.h>
 
 // all operations
 typedef struct s_operations
@@ -49,9 +50,10 @@ typedef struct s_container
 
 unsigned int	stacksize(t_stack *lst); // size of the stack
 void			tozero(t_container *c); // initialize (0,NULL)
-int			sa(t_container *stack);
-int			sb(t_container *stack);
-int			ss(t_container *stack);
+int			sa(t_container *stacks);
+int			sb(t_container *stacks);
+int			ss(t_container *stacks);
+int push(t_stack *x);
 t_stack			*stacklast(t_stack *head);
 int				swap(t_stack *x);
 

@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 02:01:53 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/11 21:17:49 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/12 20:34:29 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,41 +87,40 @@ int	swap(t_stack *x)
 	return (1);
 }
 
-int	sa(t_container *stack)
+int	sa(t_container *stacks)
 {
-
-	if (swap(stack->a) == 1)
-		stack->operation.sa++;
-	return(stack->operation.sa);
+	if (swap(stacks->a) == 1)
+	{
+		stacks->operation.sa++;
+		write(1, "sa\n", 3);
+	}
+	return (stacks->operation.sa);
 }
 
-int	sb(t_container *stack)
+int	sb(t_container *stacks)
 {
-	if (swap(stack->b) == 1)
-		stack->operation.sb++;
-	return(stack->operation.sb);
+	if (swap(stacks->b) == 1)
+	{
+		stacks->operation.sb++;
+		write(1, "sb\n", 3);
+	}
+	return (stacks->operation.sb);
 }
 
-int	ss(t_container *stack)
+int	ss(t_container *stacks)
 {
-	int s1;
-	int s2;
-
-	s1 = 0;
-	s2 = 0;
-	if(stacksize(stack->a) < 2 || stacksize(stack->b) < 2 )
-		return 0;
-	s1 = sa(stack);
-	s2 = sb(stack);
-	if (s1 == 0 || s2 == 0)
-		return 0;
-	else 
-		stack->operation.ss++;
-	return(stack->operation.ss);
+	if (stackssize(stacks->a) < 2 && stackssize(stacks->b) < 2)
+		return (0);
+	swap(stacks->a);
+	swap(stacks->b);
+	stacks->operation.ss++;
+	write(1, "ss\n", 3);
+	return (stacks->operation.ss);
 }
 
-
-/*
-check it out the roadmap if u care @structure_of_operations.md  .
-i'll follow up tomorow don't touch it plz .
-*/
+int push(t_stack *x)
+{
+	if (!x)
+		retrun(0);
+	
+}
