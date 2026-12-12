@@ -6,7 +6,7 @@
 /*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 12:40:44 by olgarh            #+#    #+#             */
-/*   Updated: 2026/12/12 02:05:02 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/12 18:25:05 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,11 +25,12 @@ int	ft_compare_flag(char *flag, t_hold_list **change)
 	{
 		if (!ft_strcmp(flag, flags[--a]))
 		{
-			while(flag[i])
+			while (flag[i])
 			{
 				((*change)->algo_flag)[i] = flag[i];
 				i++;
 			}
+			(*change)->algo_flag[i] = '\0'; 
 			return (1);
 		}
 	}
@@ -44,7 +45,7 @@ int	ft_check_flag_order(char *s1, char *s2, t_hold_list **change)
 	i = 2;
 	while (bench[i])
 	{
-		if (bench[i] != s1[i] || bench[i] == s2[i])
+		if (!ft_strcmp(bench, s2) || ft_strcmp(bench, s1))
 			return (0);
 		i++;
 	}
@@ -67,9 +68,13 @@ int	ft_check_flag(char **str, int *i, t_hold_list **change)
 		else if (!ft_check_flag_order(str[1], str[2], change))
 			return (0);
 	}
+	else if (!ft_strcmp("--bench", str[1]))
+	{
+		(*change)->is_bench = 1;
+	}
 	return (1);
 }
-int	ft_check_number(char *str, int *count)
+int	ft_check_number(char *str)
 {
 	int	i;
 
@@ -84,7 +89,6 @@ int	ft_check_number(char *str, int *count)
 		else
 			return (0);
 	}
-	(*count)++;
 	return (1);
 }
 int	ft_check_duplicate(t_stack *head, int nb)
@@ -121,7 +125,7 @@ t_hold_list	*parsing(int argc, char **argv, t_hold_list **head)
 		j = 0;
 		while (result[j])
 		{
-			if (!ft_check_number(result[j], &countnumber))
+			if (!ft_check_number(result[j]))
 			{
 				printf("ERROR:invalid param\n");
 				return (NULL);
@@ -129,7 +133,7 @@ t_hold_list	*parsing(int argc, char **argv, t_hold_list **head)
 			number = ft_newatoi(result[j]);
 			if (2147483647 < number || number < -2147483648)
 			{
-				printf("a number too big\n");
+				printf("a number is out of int range\n");
 				return (NULL);
 			}
 			else
@@ -142,6 +146,7 @@ t_hold_list	*parsing(int argc, char **argv, t_hold_list **head)
 				else
 				{
 					// printf("this number will be apended: %zd\n", number);
+					countnumber++;
 					ft_lstadd_back(&(*head)->start, ft_lstnew(number));
 				}
 			}
@@ -149,9 +154,9 @@ t_hold_list	*parsing(int argc, char **argv, t_hold_list **head)
 		}
 		i++;
 	}
-	if (countnumber == 1)
+	if (countnumber < 2)
 	{
-		printf("only one param is not allowed\n");
+		printf("only one number is not allowed\n");
 		return (0);
 	}
 	(*head)->tail = ft_lstlast((*head)->start);
@@ -165,11 +170,11 @@ int	main(int argc, char **argv)
 	t_stack *temp_prev;
 	t_hold_list *result;
 
-	if (argc <= 2)
-	{
-		printf("ERROR:add arguments\n");
-		return (0);
-	}
+	// if (argc <= 2)
+	// {
+	// 	printf("ERROR:add arguments\n");
+	// 	return (0);
+	// }
 	head = malloc(sizeof(t_hold_list));
 	if (!head)
 		return (1);
@@ -195,8 +200,9 @@ int	main(int argc, char **argv)
 			temp_prev = temp_prev->prev;
 		}
 	}
-	printf("is bench: %d\n",head->is_bench);
-	printf("the algo chosen: %s\n",head->algo_flag);
+	printf("is bench: %d\n", head->is_bench);
+	printf("the algo chosen: %s\n", head->algo_flag);
+		printf("----------PROGRAM ENDED HERE--------\n");
 
 	return (0);
 }
