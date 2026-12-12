@@ -6,18 +6,17 @@
 /*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 12:40:44 by olgarh            #+#    #+#             */
-/*   Updated: 2026/12/10 23:13:59 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/11 19:43:50 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libpushswap.h"
 
-int	ft_check_string(char *str,int *count)
+int	ft_check_number(char *str, int *count)
 {
 	int	i;
 
 	i = 0;
-
 	if (!(str[0] == '-' || (str[0] <= '9' && str[0] >= '0')))
 		return (0);
 	i += 1;
@@ -51,7 +50,10 @@ int	ft_check_flag_order(char *s1, char *s2)
 {
 	char	*bench;
 	int		i;
-//later, no need to check str1 and 2, since you already checked if we the two flags match, just check if the first one is bench
+
+	// later, no need to check str1 and 2,
+	// since you already checked if we the two flags match,
+	// just check if the first one is bench
 	bench = "--bench";
 	i = 2;
 	while (bench[i])
@@ -81,7 +83,7 @@ int	ft_check_flag(char **str, int *i)
 	}
 	return (1);
 }
-int	ft_check_duplicate(t_list *head, int nb)
+int	ft_check_duplicate(t_stack *head, int nb)
 {
 	if (!head)
 		return (0);
@@ -93,17 +95,19 @@ int	ft_check_duplicate(t_list *head, int nb)
 	}
 	return (0);
 }
-int	parsing(int argc, char **argv, t_list **head)
+int	parsing(int argc, char **argv, t_stack **head)
 {
 	int		i;
 	int		j;
 	ssize_t	number;
-	int count;
+	int		countnumber;
 	char	**result;
+	t_hold_list *output;
+	
 	//"78347 583453 57" 3984076 34 3463 6
 	i = 1;
 	j = 0;
-	count = 0;
+	countnumber = 0;
 	if (!ft_check_flag(argv, &i))
 	{
 		printf("flag Error");
@@ -122,7 +126,7 @@ int	parsing(int argc, char **argv, t_list **head)
 		j = 0;
 		while (result[j])
 		{
-			if (!ft_check_string(result[j],&count))
+			if (!ft_check_number(result[j], &countnumber))
 			{
 				printf("ERROR:invalid param\n");
 				return (0);
@@ -150,18 +154,20 @@ int	parsing(int argc, char **argv, t_list **head)
 		}
 		i++;
 	}
-	if(count == 1)
+	if (countnumber == 1)
 	{
 		printf("only one param is not allowed\n");
-		return(0);
+		return (0);
 	}
+	output->start = *head;
+	
 	return (1);
 }
 
 int	main(int argc, char **argv)
 {
-	t_list	*head;
-	t_list	*temp;
+	t_stack	*head;
+	t_stack	*temp;
 
 	head = NULL;
 	if (argc <= 2)
@@ -190,9 +196,9 @@ int	main(int argc, char **argv)
 	return (0);
 }
 
-// typedef struct t_list
+// typedef struct t_stack
 // {
 // 	int			number;
 // 	void		*next;
 // 	void		*prev;
-// }				t_list;
+// }				t_stack;

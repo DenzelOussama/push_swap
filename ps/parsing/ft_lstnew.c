@@ -1,10 +1,10 @@
 #include "libpushswap.h"
 
-t_list	*ft_lstnew(int nb)
+t_stack	*ft_lstnew(int nb)
 {
-	t_list	*new_node;
+	t_stack	*new_node;
 
-	new_node = malloc(sizeof(t_list));
+	new_node = malloc(sizeof(t_stack));
 	if (!new_node)
 		return (NULL);
 	new_node->number = nb;
