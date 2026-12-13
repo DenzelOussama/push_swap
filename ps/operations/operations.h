@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 01:04:21 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/12 21:02:29 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/13 16:09:14 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,8 +53,10 @@ void			tozero(t_container *c); // initialize (0,NULL)
 int				sa(t_container *stacks);
 int				sb(t_container *stacks);
 int				ss(t_container *stacks);
-int 			push(t_stack **s , t_stack *d);
+int 			push(t_stack **s , t_stack **d);
 t_stack			*stacklast(t_stack *head);
+int				pb(t_container *stacks);
+int				pa(t_container *stacks);
 int				swap(t_stack *x);
 
 #endif

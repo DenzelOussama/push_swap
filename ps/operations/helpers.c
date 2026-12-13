@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 02:01:53 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/12 21:05:13 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/13 16:40:46 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -109,7 +109,7 @@ int	sb(t_container *stacks)
 
 int	ss(t_container *stacks)
 {
-	if (stackssize(stacks->a) < 2 && stackssize(stacks->b) < 2)
+	if (stacksize(stacks->a) < 2 && stacksize(stacks->b) < 2)
 		return (0);
 	swap(stacks->a);
 	swap(stacks->b);
@@ -118,19 +118,67 @@ int	ss(t_container *stacks)
 	return (stacks->operation.ss);
 }
 
-int push(t_stack **s , t_stack *d)
+static void	remove_head(t_stack **s, t_stack *save)
 {
-	t_stack *save;
-	
-	if (!s)
-		return(0);
-	save = *s;
 	if (stacksize(*s) == 1)
+		*s = NULL;
+	else
 	{
-		*s = NULL;	
-	}else
-	{
-		(*s)->prev = (*s)->next;
-		(*s)->next = (*s)->prev;
+		*s = save->next;
+		(*s)->prev = save->prev;
+		(save->prev)->next = *s;
 	}
+}
+
+static void	insert_head(t_stack **d, t_stack *save)
+{
+	t_stack	*last;
+
+	if (!*d)
+	{
+		save->next = save;
+		save->prev = save;
+		*d = save;
+	}
+	else
+	{
+		last = (*d)->prev;
+		last->next = save;
+		save->next = *d;
+		save->prev = (*d)->prev;
+		(*d)->prev = save;
+		*d = save;
+	}
+}
+
+int	push(t_stack **s, t_stack **d)
+{
+	t_stack	*save;
+
+	if (!s || !d || !*s)
+		return (0);
+	save = *s;
+	remove_head(s, save);
+	insert_head(d, save);
+	return (1);
+}
+
+int	pa(t_container *stacks)
+{
+	if (push(&stacks->b, &stacks->a) == 1)
+	{
+		stacks->operation.pa++;
+		write(1, "pa\n", 3);
+	}
+	return (stacks->operation.pa);
+}
+
+int	pb(t_container *stacks)
+{
+	if (push(&stacks->a, &stacks->b) == 1)
+	{
+		stacks->operation.pb++;
+		write(1, "pb\n", 3);
+	}
+	return (stacks->operation.pb);
 }

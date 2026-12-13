@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 01:43:00 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/12 22:32:05 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/13 16:40:08 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,32 +48,37 @@ int	main(void)
 	head = &a;
 	printf("the adress of the last node is : %p\n", stacklast(head));
     /*that's the swap test of swap() */
-    t_stack x;
-    t_stack y;
-    t_stack z;
-    x.next = &y;
-    y.next = &z;
-    z.next = &x;
-    x.prev = &z;
-    y.prev = &x;
-    z.prev = &y;
-    x.n = 12;
-    y.n = 13;
-    z.n = 14;
+    t_stack *x;
+	t_stack y;
+	t_stack z;
+
+	x = &a;
+	x->next = &y;
+	y.next = &z;
+	z.next = x;
+
+	x->prev = &z;
+	y.prev = x;
+	z.prev = &y;
+
+	x->n = 12;
+	y.n = 13;
+	z.n = 14;
+
     printf("----------before swap------------\n");
-    printf("thats the value of stack x : %d\n", x.n);
+    printf("thats the value of stack x : %d\n", x->n);
     printf("thats the value of stack y : %d\n", y.n);
     printf("thats the value of stack z : %d\n", z.n);
-    int ret = swap(&x);
+    int ret = swap(x);
     printf("----------after swap------------\n");
-    printf("thats the value of stack x : %d\n", x.n);
+    printf("thats the value of stack x : %d\n", x->n);
     printf("thats the value of stack y : %d\n", y.n);
     printf("thats the value of stack z : %d\n", z.n);
     printf("----------return value------------\n");
     printf("-------------- %d ------------------\n",ret);
     
     /* sa operation checker */
-    f.a = &x;
+    f.a = x;
     sa(&f);
 	/* ss checker */
 	t_stack o;
@@ -90,7 +95,43 @@ int	main(void)
     o.n = 100;
     p.n = 200;
     l.n = 300;
-	T.a = &x;
+	T.a = x;
 	T.b = &o;
+	// operations 
+	sa(&T);
+	sb(&T);
 	ss(&T);
+	pa(&T);
+	pb(&T);
+	printf("----------after push stack a------------\n");
+	t_stack *current;
+	t_stack *save;
+
+	current = T.a;
+	if (current)
+	{
+    	save = current;
+    	printf(" value : %d\n", current->n);
+   	 	current = current->next;
+    	while (current != save)
+    	{
+        	printf(" value : %d\n", current->n);
+       	 	current = current->next;
+    	}
+	}
+	printf("----------after push stack b------------\n");
+	current = T.b;
+	if (current)
+	{
+    	save = current;
+    	printf(" value : %d\n", current->n);
+   	 	current = current->next;
+    	while (current != save)
+    	{
+        	printf(" value : %d\n", current->n);
+       	 	current = current->next;
+    	}
+	}
+	
+	
 }
