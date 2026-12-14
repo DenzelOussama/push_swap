@@ -6,17 +6,77 @@
 /*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 12:40:44 by olgarh            #+#    #+#             */
-/*   Updated: 2026/12/11 19:43:50 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/14 17:29:29 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libpushswap.h"
 
-int	ft_check_number(char *str, int *count)
+static void	ft_fill_flags(char **flags)
+{
+	flags[0] = "--simple";
+	flags[1] = "--complex";
+	flags[2] = "--medium";
+	flags[3] = "--bench";
+	flags[4] = "--adaptive";
+}
+
+int	ft_compare_flag(char *flag, t_hold_list **change)
+{
+	int		a;
+	int		i;
+	char	*flags[5];
+
+	ft_fill_flags(flags);
+	i = 0;
+	a = 5;
+	while (a)
+	{
+		if (!ft_strcmp(flag, flags[--a]))
+		{
+			while (flag[i] && a != 3)
+			{
+				((*change)->algo_flag)[i] = flag[i];
+				i++;
+			}
+			(*change)->algo_flag[i] = '\0';
+			return (1);
+		}
+	}
+	return (0);
+}
+
+int	ft_check_flag_order(char *s1, char *s2, t_hold_list **change)
+{
+	if (ft_strcmp("--bench", s1) || !ft_strcmp("--bench", s2))
+		return (0);
+	(*change)->is_bench = 1;
+	return (1);
+}
+
+int	ft_check_flag(char **str, int *i, t_hold_list **change)
+{
+	while ((*i < 3) && ft_compare_flag(str[*i], change))
+		*i += 1;
+	if (*i == 3)
+	{
+		if (!ft_strcmp(str[1], str[2]))
+			return (0);
+		else if (!ft_check_flag_order(str[1], str[2], change))
+			return (0);
+	}
+	else if (!ft_strcmp("--bench", str[1]))
+		(*change)->is_bench = 1;
+	return (1);
+}
+
+int	ft_check_number(char *str)
 {
 	int	i;
 
 	i = 0;
+	if (str[0] == '-' && !str[1])
+		return (0);
 	if (!(str[0] == '-' || (str[0] <= '9' && str[0] >= '0')))
 		return (0);
 	i += 1;
@@ -27,62 +87,9 @@ int	ft_check_number(char *str, int *count)
 		else
 			return (0);
 	}
-	(*count)++;
 	return (1);
 }
 
-// adaptive simple bench complex meduim
-int	ft_compare_flag(char *flag)
-{
-	int		a;
-	char	*flags[] = {"--simple", "--complex", "--medium", "--bench",
-			"--adaptive"};
-
-	a = 5;
-	while (a)
-	{
-		if (!ft_strcmp(flag, flags[--a]))
-			return (1);
-	}
-	return (0);
-}
-int	ft_check_flag_order(char *s1, char *s2)
-{
-	char	*bench;
-	int		i;
-
-	// later, no need to check str1 and 2,
-	// since you already checked if we the two flags match,
-	// just check if the first one is bench
-	bench = "--bench";
-	i = 2;
-	while (bench[i])
-	{
-		if (bench[i] != s1[i] || bench[i] == s2[i])
-			return (0);
-		i++;
-	}
-	return (1);
-}
-
-int	ft_check_flag(char **str, int *i)
-{
-	// kan compariw hed 3 hit in max flags case first number aykon f index 3
-	while ((*i < 3) && ft_compare_flag(str[*i]))
-	{
-		// print the flgs
-		// printf("%s\n", str[*i]);
-		*i += 1;
-	}
-	if (*i == 3)
-	{
-		if (!ft_strcmp(str[1], str[2]))
-			return (0);
-		else if (!ft_check_flag_order(str[1], str[2]))
-			return (0);
-	}
-	return (1);
-}
 int	ft_check_duplicate(t_stack *head, int nb)
 {
 	if (!head)
@@ -95,110 +102,97 @@ int	ft_check_duplicate(t_stack *head, int nb)
 	}
 	return (0);
 }
-int	parsing(int argc, char **argv, t_stack **head)
+
+static void	ft_normalize_spaces(char *s)
 {
-	int		i;
-	int		j;
-	ssize_t	number;
-	int		countnumber;
-	char	**result;
-	t_hold_list *output;
-	
-	//"78347 583453 57" 3984076 34 3463 6
-	i = 1;
-	j = 0;
-	countnumber = 0;
-	if (!ft_check_flag(argv, &i))
+	int	i;
+
+	i = 0;
+	while (s[i])
 	{
-		printf("flag Error");
-		return (0);
-	}
-	// i hna wslt l first number, or first parameter after the flags
-	// printf("%d", i);
-	while (i < argc)
-	{
-		result = ft_split(argv[i], ' ');
-		// ./a.out 5 7 1"352 235 2 " 8687 686 69
-		//[[5],NULL]
-		//[[7],NULL]
-		//[[1],NULL]
-		// [[352],[235],[2],NULL]
-		j = 0;
-		while (result[j])
-		{
-			if (!ft_check_number(result[j], &countnumber))
-			{
-				printf("ERROR:invalid param\n");
-				return (0);
-			}
-			number = ft_newatoi(result[j]);
-			/* handle overflow,
-				if number (out of bound int max/int min) == error */
-			if (2147483647 < number || number < -2147483648)
-				return (0);
-			else
-			{
-				if (ft_check_duplicate(*head, number))
-				{
-					printf("Error:duplicate found");
-					return (0);
-				}
-				else
-					ft_lstadd_back(head, ft_lstnew(number)); // add to the stack
-			}
-			// atoi here
-			// ten add to the linked list, since i
-			// ft_lstadd_back()
-			// printf("%s\n", result[j]);
-			j++;
-		}
+		if (s[i] == '\t' || s[i] == '\n' || s[i] == '\v' || s[i] == '\f'
+			|| s[i] == '\r')
+			s[i] = ' ';
 		i++;
 	}
-	if (countnumber == 1)
+}
+
+static void	ft_free_split(char **split)
+{
+	int	i;
+
+	i = 0;
+	while (split[i])
 	{
-		printf("only one param is not allowed\n");
-		return (0);
+		free(split[i]);
+		i++;
 	}
-	output->start = *head;
-	
+	free(split);
+}
+static int	ft_add_token(char *token, t_hold_list **head, int *count)
+{
+	ssize_t	number;
+	t_stack	*node;
+
+	if (!ft_check_number(token))
+		return (0);
+	number = ft_newatoi(token);
+	if (number > 2147483647 || number < -2147483648)
+		return (0);
+	if (ft_check_duplicate((*head)->start, number))
+		return (0);
+	node = ft_lstnew(number);
+	if (!node)
+		return (0);
+	ft_lstadd_back(&(*head)->start, node);
+	(*count)++;
 	return (1);
 }
-
-int	main(int argc, char **argv)
+static int	ft_parse_arg(char *arg, t_hold_list **head, int *count)
 {
-	t_stack	*head;
-	t_stack	*temp;
+	char	**result;
+	int		j;
 
-	head = NULL;
-	if (argc <= 2)
+	ft_normalize_spaces(arg);
+	result = ft_split(arg, ' ');
+	if (!result)
+		return (0);
+	if (!result[0])
 	{
-		printf("ERROR:add arguments\n");
+		ft_free_split(result);
 		return (0);
 	}
-	if (!parsing(argc, argv, &head))
-		printf("\n an Error found , end\n");
-	else
+	j = 0;
+	while (result[j])
 	{
-		temp = ft_lstlast(head);
-		while (head)
+		if (!ft_add_token(result[j], head, count))
 		{
-			printf("using head :%d\n", head->number);
-			head = head->next;
+			ft_free_split(result);
+			return (0);
 		}
-		// using prev to print:
-		// printf("------------------\n");
-		// while (temp)
-		// {
-		// 	printf("using prev :%d\n", temp->number);
-		// 	temp = temp->prev;
-		// }
+		j++;
 	}
-	return (0);
+	ft_free_split(result);
+	return (1);
 }
+t_hold_list	*parsing(int argc, char **argv, t_hold_list **head)
+{
+	int	i;
+	int	count;
 
-// typedef struct t_stack
-// {
-// 	int			number;
-// 	void		*next;
-// 	void		*prev;
-// }				t_stack;
+	i = 1;
+	count = 0;
+	if (!ft_check_flag(argv, &i, head))
+		return (NULL);
+	while (i < argc)
+	{
+		if (!ft_parse_arg(argv[i], head, &count))
+			return (NULL);
+		i++;
+	}
+	if (count < 2)
+		return (NULL);
+	(*head)->tail = ft_lstlast((*head)->start);
+	(*head)->size = ft_lstsize((*head)->start);
+	return (*head);
+}

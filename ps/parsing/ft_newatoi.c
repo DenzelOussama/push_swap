@@ -1,0 +1,38 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_newatoi.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/14 10:24:44 by olgarh            #+#    #+#             */
+/*   Updated: 2026/12/14 11:55:32 by olgarh           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "libpushswap.h"
+
+ssize_t	ft_newatoi(const char *nptr)
+{
+	int		sign;
+	ssize_t	result;
+
+	result = 0;
+	sign = 1;
+	while ((*nptr >= 9 && *nptr <= 13) || *nptr == 32)
+		nptr++;
+	if (*nptr == '-' || *nptr == '+')
+	{
+		if (*nptr == '-')
+			sign = -1;
+		nptr++;
+	}
+	while (*nptr >= '0' && *nptr <= '9')
+	{
+		result = result * 10 + (*nptr - '0');
+		if (result > 2147483648)
+			return (2147483649 * sign);
+		nptr++;
+	}
+	return (result * sign);
+}
