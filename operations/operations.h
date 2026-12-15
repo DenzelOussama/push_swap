@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 01:04:21 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/13 16:09:14 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/15 18:02:49 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,15 +48,10 @@ typedef struct s_container
 	t_op			operation;
 }					t_container;
 
-unsigned int	stacksize(t_stack *lst); // size of the stack
-void			tozero(t_container *c); // initialize (0,NULL)
-int				sa(t_container *stacks);
-int				sb(t_container *stacks);
-int				ss(t_container *stacks);
-int 			push(t_stack **s , t_stack **d);
-t_stack			*stacklast(t_stack *head);
-int				pb(t_container *stacks);
-int				pa(t_container *stacks);
-int				swap(t_stack *x);
 
+void			tozero(t_container *c); // initialize (0,NULL)
+int	reverse_rotate_operation(t_container *stacks, char *op);
+int	swap_operation(t_container *stacks, char *op);
+int	push_operation(t_container *stacks, char *op);
+int	rotate_operation(t_container *stacks, char *op);
 #endif

@@ -1,137 +1,252 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   main.c                                             :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/10 01:43:00 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/13 16:40:08 by kbaaalla         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
 
 #include "operations.h"
+#include <stdio.h>
+#include <string.h>
+
+typedef int	(*t_operation)(t_container *, char *);
+
+static void	init_stack(t_stack *nodes, int *values, int size)
+{
+	int	i;
+
+	i = 0;
+	while (i < size)
+	{
+		nodes[i].n = values[i];
+		nodes[i].next = &nodes[(i + 1) % size];
+		nodes[i].prev = &nodes[(i + size - 1) % size];
+		i++;
+	}
+}
+
+static void	print_stack(char *name, t_stack *stack)
+{
+	int		i;
+	t_stack	*tmp;
+
+	printf("%s: ", name);
+	if (!stack)
+	{
+		printf("EMPTY\n");
+		return ;
+	}
+	tmp = stack;
+	i = 0;
+	while (i < 10)
+	{
+		printf("%d ", tmp->n);
+		tmp = tmp->next;
+		if (tmp == stack)
+		{
+			printf("\n");
+			return ;
+		}
+		i++;
+	}
+	printf("BROKEN\n");
+}
+
+static int	valid_stack(t_stack *stack)
+{
+	t_stack	*tmp;
+	int		i;
+
+	if (!stack)
+		return (1);
+	tmp = stack;
+	i = 0;
+	while (i < 10)
+	{
+		if (!tmp->next || !tmp->prev)
+			return (0);
+		if (tmp->next->prev != tmp || tmp->prev->next != tmp)
+			return (0);
+		tmp = tmp->next;
+		if (tmp == stack)
+			return (1);
+		i++;
+	}
+	return (0);
+}
+
+
+
+static int	check_stack(t_stack *stack, char *expected)
+{
+	char		buffer[256];
+	t_stack		*head;
+	int			offset;
+
+	if (!stack)
+		return (strcmp(expected, "EMPTY") == 0);
+	buffer[0] = '\0';
+	head = stack;
+	offset = 0;
+	while (1)
+	{
+		offset += snprintf(buffer + offset, sizeof(buffer) - offset,
+				"%s%d", offset ? " " : "", stack->n);
+		stack = stack->next;
+		if (stack == head)
+			break ;
+		if (offset >= (int)sizeof(buffer))
+			return (0);
+	}
+	return (strcmp(buffer, expected) == 0);
+}
+
+
+
+static void	run_case(char *name, t_operation operation, char *op,
+		int *av, int an, int *bv, int bn,
+		char *expected_a, char *expected_b, int expected_return)
+{
+	t_container	stacks;
+	t_stack		a[10];
+	t_stack		b[10];
+	int			result;
+	int			valid;
+
+	stacks = (t_container){0};
+	if (an)
+	{
+		init_stack(a, av, an);
+		stacks.a = &a[0];
+	}
+	if (bn)
+	{
+		init_stack(b, bv, bn);
+		stacks.b = &b[0];
+	}
+	printf("\n========== %s ==========\n", name);
+	printf("Operation: %s\n", op);
+	result = operation(&stacks, op);
+	valid = (result == expected_return
+			&& check_stack(stacks.a, expected_a)
+			&& check_stack(stacks.b, expected_b)
+			&& valid_stack(stacks.a)
+			&& valid_stack(stacks.b));
+	printf("Expected A: %s\n", expected_a);
+	printf("Expected B: %s\n", expected_b);
+	printf("Expected return: %d\n", expected_return);
+	printf("Actual return: %d\n", result);
+	print_stack("Actual A", stacks.a);
+	print_stack("Actual B", stacks.b);
+	printf("Pointers: %s\n",
+		(valid_stack(stacks.a) && valid_stack(stacks.b))
+		? "VALID" : "INVALID");
+	printf("RESULT: %s\n", valid ? "PASS" : "FAIL");
+}
 
 int	main(void)
 {
-	t_stack			a;
-	t_stack			b;
-	t_stack			c;
-	t_stack			*head;
-	unsigned int	counter;
+	int	a[] = {1, 2, 3};
+	int	b[] = {4, 5, 6};
+	int	two_a[] = {1, 2};
+	int	two_b[] = {4, 5};
+	int	one_a[] = {1};
+	int	one_b[] = {4};
+	int	dest[] = {9};
 
-	t_container f; // first check of container
-					// the second check of stacksize fct
-	// check if the container works or no . {my tests said everything is ok}
-	f.operation.sa = 12;
-	printf("the value of sa (after initialization) is : %d\n", f.operation.sa);
-	// the second check of the stacksize function
-	// why i did not declare it as pointer basically i do not wanna work
-	// on heap i just test it in the stack .
-	a.next = &b;
-	b.next = &c;
-	c.next = &a;
-	a.prev = &c;
-	b.prev = &a;
-	c.prev = &b;
-	counter = stacksize(&a);
-	printf("the size of stack is : %d\n", counter);
-	// testing tozero functions {works well :) }
-	f.a = &a;
-	f.b = &b;
-	f.operation.rrr = 123456;
-	tozero(&f);
-	printf("the adress of stack a is : %p\n", f.a);
-	printf("the adress of stack b is : %p\n", f.b);
-	printf("the value of rrr is (after initialization): %d\n", f.operation.rrr);
-	// function that return the last node , the NULL case checked went well .
-	head = &a;
-	printf("the adress of the last node is : %p\n", stacklast(head));
-    /*that's the swap test of swap() */
-    t_stack *x;
-	t_stack y;
-	t_stack z;
+	/* ========== SWAP ========== */
 
-	x = &a;
-	x->next = &y;
-	y.next = &z;
-	z.next = x;
+	run_case("SA", swap_operation, "sa",
+		a, 3, b, 3, "2 1 3", "4 5 6", 1);
+	run_case("SB", swap_operation, "sb",
+		a, 3, b, 3, "1 2 3", "5 4 6", 1);
+	run_case("SS", swap_operation, "ss",
+		a, 3, b, 3, "2 1 3", "5 4 6", 1);
+	run_case("SA EMPTY", swap_operation, "sa",
+		NULL, 0, b, 3, "EMPTY", "4 5 6", 0);
+	run_case("SA ONE NODE", swap_operation, "sa",
+		one_a, 1, b, 3, "1", "4 5 6", 0);
+	run_case("SB ONE NODE", swap_operation, "sb",
+		a, 3, one_b, 1, "1 2 3", "4", 0);
+	run_case("SS ONE AND TWO", swap_operation, "ss",
+		one_a, 1, two_b, 2, "1", "5 4", 1);
+	run_case("SS BOTH EMPTY", swap_operation, "ss",
+		NULL, 0, NULL, 0, "EMPTY", "EMPTY", 0);
 
-	x->prev = &z;
-	y.prev = x;
-	z.prev = &y;
+	/* ========== PUSH ========== */
 
-	x->n = 12;
-	y.n = 13;
-	z.n = 14;
+	run_case("PA NORMAL", push_operation, "pa",
+		a, 3, b, 3, "4 1 2 3", "5 6", 1);
+	run_case("PB NORMAL", push_operation, "pb",
+		a, 3, b, 3, "2 3", "1 4 5 6", 1);
+	run_case("PA SOURCE EMPTY", push_operation, "pa",
+		a, 3, NULL, 0, "1 2 3", "EMPTY", 0);
+	run_case("PB SOURCE EMPTY", push_operation, "pb",
+		NULL, 0, b, 3, "EMPTY", "4 5 6", 0);
+	run_case("PA ONE NODE SOURCE", push_operation, "pa",
+		NULL, 0, one_b, 1, "4", "EMPTY", 1);
+	run_case("PB ONE NODE SOURCE", push_operation, "pb",
+		one_a, 1, NULL, 0, "EMPTY", "1", 1);
+	run_case("PA DESTINATION ONE", push_operation, "pa",
+		dest, 1, two_b, 2, "4 9", "5", 1);
+	run_case("PB DESTINATION ONE", push_operation, "pb",
+		two_a, 2, one_b, 1, "2", "1 4", 1);
+	run_case("PA BOTH EMPTY", push_operation, "pa",
+		NULL, 0, NULL, 0, "EMPTY", "EMPTY", 0);
 
-    printf("----------before swap------------\n");
-    printf("thats the value of stack x : %d\n", x->n);
-    printf("thats the value of stack y : %d\n", y.n);
-    printf("thats the value of stack z : %d\n", z.n);
-    int ret = swap(x);
-    printf("----------after swap------------\n");
-    printf("thats the value of stack x : %d\n", x->n);
-    printf("thats the value of stack y : %d\n", y.n);
-    printf("thats the value of stack z : %d\n", z.n);
-    printf("----------return value------------\n");
-    printf("-------------- %d ------------------\n",ret);
-    
-    /* sa operation checker */
-    f.a = x;
-    sa(&f);
-	/* ss checker */
-	t_stack o;
-	t_stack p;
-	t_stack l;
-	t_container	T;
-	
-	o.next = &p;
-    p.next = &l;
-    l.next = &o;
-    o.prev = &l;
-    p.prev = &o;
-    l.prev = &p;// all operations
-    o.n = 100;
-    p.n = 200;
-    l.n = 300;
-	T.a = x;
-	T.b = &o;
-	// operations 
-	sa(&T);
-	sb(&T);
-	ss(&T);
-	pa(&T);
-	pb(&T);
-	printf("----------after push stack a------------\n");
-	t_stack *current;
-	t_stack *save;
+	/* ========== ROTATE ========== */
 
-	current = T.a;
-	if (current)
-	{
-    	save = current;
-    	printf(" value : %d\n", current->n);
-   	 	current = current->next;
-    	while (current != save)
-    	{
-        	printf(" value : %d\n", current->n);
-       	 	current = current->next;
-    	}
-	}
-	printf("----------after push stack b------------\n");
-	current = T.b;
-	if (current)
-	{
-    	save = current;
-    	printf(" value : %d\n", current->n);
-   	 	current = current->next;
-    	while (current != save)
-    	{
-        	printf(" value : %d\n", current->n);
-       	 	current = current->next;
-    	}
-	}
-	
-	
+	run_case("RA", rotate_operation, "ra",
+		a, 3, b, 3, "2 3 1", "4 5 6", 1);
+	run_case("RB", rotate_operation, "rb",
+		a, 3, b, 3, "1 2 3", "5 6 4", 1);
+	run_case("RR", rotate_operation, "rr",
+		a, 3, b, 3, "2 3 1", "5 6 4", 1);
+	run_case("RA EMPTY", rotate_operation, "ra",
+		NULL, 0, b, 3, "EMPTY", "4 5 6", 0);
+	run_case("RA ONE NODE", rotate_operation, "ra",
+		one_a, 1, b, 3, "1", "4 5 6", 0);
+	run_case("RR ONLY A", rotate_operation, "rr",
+		two_a, 2, NULL, 0, "2 1", "EMPTY", 1);
+	run_case("RR ONLY B", rotate_operation, "rr",
+		NULL, 0, two_b, 2, "EMPTY", "5 4", 1);
+	run_case("RR BOTH EMPTY", rotate_operation, "rr",
+		NULL, 0, NULL, 0, "EMPTY", "EMPTY", 0);
+
+	/* ========== REVERSE ROTATE ========== */
+
+	run_case("RRA", reverse_rotate_operation, "rra",
+		a, 3, b, 3, "3 1 2", "4 5 6", 1);
+	run_case("RRB", reverse_rotate_operation, "rrb",
+		a, 3, b, 3, "1 2 3", "6 4 5", 1);
+	run_case("RRR", reverse_rotate_operation, "rrr",
+		a, 3, b, 3, "3 1 2", "6 4 5", 1);
+	run_case("RRA EMPTY", reverse_rotate_operation, "rra",
+		NULL, 0, b, 3, "EMPTY", "4 5 6", 0);
+	run_case("RRA ONE NODE", reverse_rotate_operation, "rra",
+		one_a, 1, b, 3, "1", "4 5 6", 0);
+	run_case("RRR ONLY A", reverse_rotate_operation, "rrr",
+		two_a, 2, NULL, 0, "2 1", "EMPTY", 1);
+	run_case("RRR ONLY B", reverse_rotate_operation, "rrr",
+		NULL, 0, two_b, 2, "EMPTY", "5 4", 1);
+	run_case("RRR BOTH EMPTY", reverse_rotate_operation, "rrr",
+		NULL, 0, NULL, 0, "EMPTY", "EMPTY", 0);
+
+	/* ========== COMBINED EDGE CASES ========== */
+
+	run_case("SS ONLY B CAN SWAP", swap_operation, "ss",
+		NULL, 0, two_b, 2, "EMPTY", "5 4", 1);
+	run_case("RR ONE AND TWO", rotate_operation, "rr",
+		one_a, 1, two_b, 2, "1", "5 4", 1);
+	run_case("RRR ONE AND TWO", reverse_rotate_operation, "rrr",
+		one_a, 1, two_b, 2, "1", "5 4", 1);
+
+	/* ========== INVALID OPERATIONS ========== */
+
+	run_case("INVALID SWAP", swap_operation, "invalid",
+		a, 3, b, 3, "1 2 3", "4 5 6", 0);
+	run_case("INVALID PUSH", push_operation, "invalid",
+		a, 3, b, 3, "1 2 3", "4 5 6", 0);
+	run_case("INVALID ROTATE", rotate_operation, "invalid",
+		a, 3, b, 3, "1 2 3", "4 5 6", 0);
+	run_case("INVALID REVERSE ROTATE", reverse_rotate_operation,
+		"invalid", a, 3, b, 3, "1 2 3", "4 5 6", 0);
+
+	/* ========== END ========== */
+
+	return (0);
 }
