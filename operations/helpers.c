@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 02:01:53 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/13 16:40:46 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/15 14:35:35 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -181,4 +181,113 @@ int	pb(t_container *stacks)
 		write(1, "pb\n", 3);
 	}
 	return (stacks->operation.pb);
+}
+
+int rotate(t_stack **stacks)
+{
+	if (!stacks || !*stacks || stacksize(*stacks) < 2)
+		return(0);
+	*stacks = (*stacks)->next;
+	return(1);
+}
+
+int ra(t_container *stacks)
+{
+	if (rotate(&stacks->a) == 1)
+	{
+		stacks->operation.ra++;
+		write(1, "ra\n", 3);
+	}
+	return (stacks->operation.ra);
+}
+
+int rb(t_container *stacks)
+{
+	if (rotate(&stacks->b) == 1)
+	{
+		stacks->operation.rb++;
+		write(1, "rb\n", 3);
+	}
+	return (stacks->operation.rb);
+}
+
+int rr(t_container *stacks)
+{
+	if (stacksize(stacks->a) < 2 && stacksize(stacks->b) < 2)
+		return (0);
+	rotate(&stacks->a);
+	rotate(&stacks->b);
+	stacks->operation.rr++;
+	write(1, "rr\n", 3);
+	return (stacks->operation.rr);
+}
+
+int reverse_rotate(t_stack **stacks)
+{
+	if (!stacks || !*stacks || stacksize(*stacks) < 2)
+		return(0);
+	*stacks = (*stacks)->prev;
+	return(1);
+}
+
+int rra(t_container *stacks)
+{
+	if (reverse_rotate(&stacks->a) == 1)
+	{
+		stacks->operation.rra++;
+		write(1, "rra\n", 4);
+	}
+	return (stacks->operation.rra);
+}
+
+int rrb(t_container *stacks)
+{
+	if (reverse_rotate(&stacks->b) == 1)
+	{
+		stacks->operation.rrb++;
+		write(1, "rrb\n", 4);
+	}
+	return (stacks->operation.rrb);
+}
+
+int rrr(t_container *stacks)
+{
+	if (stacksize(stacks->a) < 2 && stacksize(stacks->b) < 2)
+		return (0);
+	reverse_rotate(&stacks->a);
+	reverse_rotate(&stacks->b);
+	stacks->operation.rrr++;
+	write(1, "rrr\n",4 );
+	return (stacks->operation.rrr);
+}
+
+static int rotations (t_container *stacks , char *op)
+{
+	if (strcmp(op, "rra") == 0)
+	{
+		if (reverse_rotate(&stacks->a) == 1)
+		{
+			stacks->operation.rra++;
+			write(1, "rra\n", 4);
+			return (stacks->operation.rra);
+		} 
+	}else if (op == "rb") 
+	{
+		if (reverse_rotate(&stacks->b) == 1)
+		{
+			stacks->operation.rrb++;
+			write(1, "rrb\n", 4);
+			return (stacks->operation.rrb);
+		}
+	} else if (op == "rrr") 
+	{
+		if (stacksize(stacks->a) < 2 && stacksize(stacks->b) < 2)
+			return (0);
+		reverse_rotate(&stacks->a);
+		reverse_rotate(&stacks->b);
+		stacks->operation.rrr++;
+		write(1, "rrr\n",4 );
+		return (stacks->operation.rrr);
+	}
+	return(1);
 }
