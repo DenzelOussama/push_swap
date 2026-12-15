@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 01:04:21 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/15 18:20:06 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/15 18:50:55 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 
 # include <stdio.h> // test library
 # include <unistd.h>
+# include "libft.h"
 
 // all operations
 typedef struct s_operations
@@ -48,7 +49,7 @@ typedef struct s_container
 	t_op			operation;
 }					t_container;
 
-void	tozero(t_container *c); // initialize (0,NULL)
+void	tozero(t_container *c);
 int		reverse_rotate_operation(t_container *stacks, char *op);
 int		swap_operation(t_container *stacks, char *op);
 int		push_operation(t_container *stacks, char *op);

@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 17:20:46 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/15 17:52:22 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/15 18:27:47 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,35 +32,35 @@ static int	swap_both(t_container *stacks)
 	a = swap(stacks->a);
 	b = swap(stacks->b);
 	if (!a && !b)
-		return (stacks->operation.ss);
+		return (0);
 	stacks->operation.ss++;
 	write(1, "ss\n", 3);
-	return (stacks->operation.ss);
+	return (1);
 }
 
 int	swap_operation(t_container *stacks, char *op)
 {
 	if (!stacks || !op)
 		return (0);
-	if (ft_strncmp(op, "sa", 4) == 0)
+	if (ft_strncmp(op, "sa", 3) == 0)
 	{
-		if (swap(stacks->a) == 1)
+		if (swap(stacks->a))
 		{
 			stacks->operation.sa++;
 			write(1, "sa\n", 3);
+			return (1);
 		}
-		return (stacks->operation.sa);
 	}
-	if (ft_strncmp(op, "sb", 4) == 0)
+	else if (ft_strncmp(op, "sb", 3) == 0)
 	{
-		if (swap(stacks->b) == 1)
+		if (swap(stacks->b))
 		{
 			stacks->operation.sb++;
 			write(1, "sb\n", 3);
+			return (1);
 		}
-		return (stacks->operation.sb);
 	}
-	if (ft_strncmp(op, "ss", 4) == 0)
+	else if (ft_strncmp(op, "ss", 3) == 0)
 		return (swap_both(stacks));
 	return (0);
 }

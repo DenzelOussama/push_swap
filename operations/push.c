@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 17:26:00 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/15 17:31:08 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/15 18:39:50 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,23 +58,23 @@ int	push_operation(t_container *stacks, char *op)
 {
 	if (!stacks || !op)
 		return (0);
-	if (ft_strncmp(op, "pa", 4) == 0)
+	if (ft_strncmp(op, "pa", 3) == 0)
 	{
 		if (push(&stacks->b, &stacks->a) == 1)
 		{
 			stacks->operation.pa++;
 			write(1, "pa\n", 3);
+			return (1);
 		}
-		return (stacks->operation.pa);
 	}
-	if (ft_strncmp(op, "pb", 4) == 0)
+	else if (ft_strncmp(op, "pb", 3) == 0)
 	{
 		if (push(&stacks->a, &stacks->b) == 1)
 		{
 			stacks->operation.pb++;
 			write(1, "pb\n", 3);
+			return (1);
 		}
-		return (stacks->operation.pb);
 	}
 	return (0);
 }

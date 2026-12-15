@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 17:36:59 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/15 17:39:05 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/15 18:29:20 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,10 +28,10 @@ static int	rotate_both(t_container *stacks)
 	a = rotate(&stacks->a);
 	b = rotate(&stacks->b);
 	if (!a && !b)
-		return (stacks->operation.rr);
+		return (0);
 	stacks->operation.rr++;
 	write(1, "rr\n", 3);
-	return (stacks->operation.rr);
+	return (1);
 }
 
 int	rotate_operation(t_container *stacks, char *op)
@@ -40,23 +40,23 @@ int	rotate_operation(t_container *stacks, char *op)
 		return (0);
 	if (ft_strncmp(op, "ra", 3) == 0)
 	{
-		if (rotate(&stacks->a) == 1)
+		if (rotate(&stacks->a))
 		{
 			stacks->operation.ra++;
 			write(1, "ra\n", 3);
+			return (1);
 		}
-		return (stacks->operation.ra);
 	}
-	if (ft_strncmp(op, "rb", 3) == 0)
+	else if (ft_strncmp(op, "rb", 3) == 0)
 	{
-		if (rotate(&stacks->b) == 1)
+		if (rotate(&stacks->b))
 		{
 			stacks->operation.rb++;
 			write(1, "rb\n", 3);
+			return (1);
 		}
-		return (stacks->operation.rb);
 	}
-	if (ft_strncmp(op, "rr", 3) == 0)
+	else if (ft_strncmp(op, "rr", 3) == 0)
 		return (rotate_both(stacks));
 	return (0);
 }

@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 17:40:05 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/15 17:46:42 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/15 18:36:01 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,10 +28,10 @@ static int	reverse_rotate_both(t_container *stacks)
 	a = reverse_rotate(&stacks->a);
 	b = reverse_rotate(&stacks->b);
 	if (!a && !b)
-		return (stacks->operation.rrr);
+		return (0);
 	stacks->operation.rrr++;
 	write(1, "rrr\n", 4);
-	return (stacks->operation.rrr);
+	return (1);
 }
 
 int	reverse_rotate_operation(t_container *stacks, char *op)
@@ -44,8 +44,8 @@ int	reverse_rotate_operation(t_container *stacks, char *op)
 		{
 			stacks->operation.rra++;
 			write(1, "rra\n", 4);
+			return (1);
 		}
-		return (stacks->operation.rra);
 	}
 	if (ft_strncmp(op, "rrb", 4) == 0)
 	{
@@ -53,8 +53,8 @@ int	reverse_rotate_operation(t_container *stacks, char *op)
 		{
 			stacks->operation.rrb++;
 			write(1, "rrb\n", 4);
+			return (1);
 		}
-		return (stacks->operation.rrb);
 	}
 	if (ft_strncmp(op, "rrr", 4) == 0)
 		return (reverse_rotate_both(stacks));
