@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 00:58:16 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/20 15:15:39 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/20 18:09:44 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,10 +51,10 @@ typedef struct s_container
 typedef struct s_hold_list
 {
 	t_stack			*start;
+	t_stack			*tail;
 	char			*algo_flag;
 	int				is_bench;
 	size_t			size;
-	t_stack			*tail;
 }					t_hold_list;
 
 //operations functions 
