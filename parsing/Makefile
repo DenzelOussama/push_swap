@@ -6,7 +6,7 @@
 #    By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/14 10:23:45 by olgarh            #+#    #+#              #
-#    Updated: 2026/12/14 17:31:18 by olgarh           ###   ########.fr        #
+#    Updated: 2026/12/20 15:13:13 by olgarh           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -25,7 +25,7 @@ all : $(NAME)
 $(NAME) : $(OBJS)
 	ar rcs $(NAME) $(OBJS)
 
-%.o : %.c libpushswap.h
+%.o : %.c ../push_swap.h
 	$(CC) -c $(CFLAGS) $< -o $@
 
 clean:

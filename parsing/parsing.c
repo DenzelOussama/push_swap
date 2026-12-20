@@ -6,11 +6,11 @@
 /*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 12:40:44 by olgarh            #+#    #+#             */
-/*   Updated: 2026/12/14 17:29:29 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/20 15:12:16 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libpushswap.h"
+#include "../push_swap.h"
 
 static void	ft_fill_flags(char **flags)
 {
@@ -96,7 +96,7 @@ int	ft_check_duplicate(t_stack *head, int nb)
 		return (0);
 	while (head)
 	{
-		if (head->number == nb)
+		if (head->n == nb)
 			return (1);
 		head = head->next;
 	}
