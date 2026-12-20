@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 01:04:21 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/15 18:50:55 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/20 01:03:10 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,6 @@
 
 # include <stdio.h> // test library
 # include <unistd.h>
-# include "libft.h"
 
 // all operations
 typedef struct s_operations
@@ -54,4 +53,7 @@ int		reverse_rotate_operation(t_container *stacks, char *op);
 int		swap_operation(t_container *stacks, char *op);
 int		push_operation(t_container *stacks, char *op);
 int		rotate_operation(t_container *stacks, char *op);
+int	ft_strncmp(const char *s1, const char *s2, size_t n);
+void	*ft_memset(void *s, int c, size_t n);
+void	ft_bzero(void *s, size_t n);
 #endif
