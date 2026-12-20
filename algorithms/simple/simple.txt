@@ -1,0 +1,32 @@
+
+example given number: 6 3 8 2 7 1 5 4
+
+stack a:       stack b:
+6
+3
+8
+2
+7
+1
+5
+4
+-----------------
+look for min in stack
+stack a:       stack b:
+6
+3
+8
+2
+7
+->1
+5
+4
+push it to b, and delete it form a 
+stack a:       stack b:
+6               1
+3
+8
+2
+7
+5
+4

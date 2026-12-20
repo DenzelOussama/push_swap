@@ -6,11 +6,11 @@
 /*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 10:24:50 by olgarh            #+#    #+#             */
-/*   Updated: 2026/12/14 10:24:51 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/20 17:16:32 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libpushswap.h"
+#include "../push_swap.h"
 
 t_stack	*ft_lstnew(int nb)
 {
@@ -19,7 +19,7 @@ t_stack	*ft_lstnew(int nb)
 	new_node = malloc(sizeof(t_stack));
 	if (!new_node)
 		return (NULL);
-	new_node->number = nb;
+	new_node->n = nb;
 	new_node->next = NULL;
 	new_node->prev = NULL;
 	return (new_node);

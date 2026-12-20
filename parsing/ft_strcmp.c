@@ -6,11 +6,11 @@
 /*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 10:24:37 by olgarh            #+#    #+#             */
-/*   Updated: 2026/12/14 10:24:38 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/20 17:16:10 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libpushswap.h"
+#include "../push_swap.h"
 
 int	ft_strcmp(char *s1, char *s2)
 {

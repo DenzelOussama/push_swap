@@ -6,11 +6,11 @@
 /*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 10:24:44 by olgarh            #+#    #+#             */
-/*   Updated: 2026/12/14 11:55:32 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/20 17:16:06 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libpushswap.h"
+#include "../push_swap.h"
 
 ssize_t	ft_newatoi(const char *nptr)
 {

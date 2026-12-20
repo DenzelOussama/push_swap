@@ -6,11 +6,11 @@
 /*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 10:24:34 by olgarh            #+#    #+#             */
-/*   Updated: 2026/12/14 10:24:35 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/20 17:16:13 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libpushswap.h"
+#include "../push_swap.h"
 
 static size_t	ft_strlen(const char *s)
 {
