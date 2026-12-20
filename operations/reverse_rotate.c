@@ -6,11 +6,11 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 17:40:05 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/15 18:36:01 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/20 01:09:03 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "operations.h"
+#include "../push_swap.h"
 
 static int	reverse_rotate(t_stack **stacks)
 {

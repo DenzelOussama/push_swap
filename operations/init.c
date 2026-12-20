@@ -6,11 +6,11 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 02:01:53 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/20 01:02:53 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/20 01:09:03 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "operations.h"
+#include "../push_swap.h"
 
 void	tozero(t_container *c)
 {

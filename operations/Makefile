@@ -6,7 +6,7 @@
 #    By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/15 17:59:48 by kbaaalla          #+#    #+#              #
-#    Updated: 2026/12/15 18:42:55 by kbaaalla         ###   ########.fr        #
+#    Updated: 2026/12/20 01:07:20 by kbaaalla         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -25,7 +25,7 @@ all : $(NAME)
 $(NAME) : $(OBJS)
 	ar rcs $(NAME) $(OBJS)
 
-%.o : %.c operations.h 
+%.o : %.c ../push_swap.h 
 	$(CC) -c $(CFLAGS) $< -o $@
 
 clean:
