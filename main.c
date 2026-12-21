@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 18:06:30 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/21 10:30:11 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/21 14:27:57 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,11 +26,6 @@ int	main(int argc, char **argv)
 	if (!head)
 		return (1);
 	ft_init(&head);
-	// head->start = NULL;
-	// head->tail = NULL;
-	// head->size = 0;
-	// head->algo_flag = calloc(11, 1);
-	// head->is_bench = 0;
 	result = parsing(argc, argv, &head);
 	if (!result)
 		printf("Error\n");
