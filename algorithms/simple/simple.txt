@@ -1,5 +1,14 @@
 
 example given number: 6 3 8 2 7 1 5 4
+operation prototypes:
+
+int	reverse_rotate_operation(t_container *stacks, char *op)
+
+int	push_operation(t_container *stacks, char *op)
+
+int	swap_operation(t_container *stacks, char *op)
+
+int	rotate_operation(t_container *stacks, char *op)
 
 stack a:       stack b:
 6
