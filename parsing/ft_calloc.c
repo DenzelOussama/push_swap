@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_calloc.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 14:46:28 by olgarh            #+#    #+#             */
-/*   Updated: 2026/12/20 17:28:24 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/21 09:35:10 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,6 @@ void	*ft_calloc(size_t nmemb, size_t size)
 	p = malloc(count);
 	if (!p)
 		return (NULL);
-	ft_bzero(p, count);
+	ft_bzeroo(p, count);
 	return (p);
 }

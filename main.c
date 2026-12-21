@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 18:06:30 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/20 18:17:27 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/21 09:21:56 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@ int	main(int argc, char **argv)
 	t_hold_list *head;
 	t_stack *temp_prev;
 	t_hold_list *result;
+	t_container	*p;
 
 	head = malloc(sizeof(t_hold_list));
 	if (!head)
@@ -32,7 +33,8 @@ int	main(int argc, char **argv)
 		printf("Error\n");
 	else
 	{
-        simple(result);
+		p->a = result->start;
+        swap_operation(p->a , "sa");
     }
 
     
