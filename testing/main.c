@@ -1,5 +1,5 @@
 
-#include "libpushswap.h"
+#include "../push_swap.h"
 #include "../push_swap.h"
 
 static void add_stack_node(t_stack **stack, int n)

@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   ft_calloc.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 14:46:28 by olgarh            #+#    #+#             */
-/*   Updated: 2026/12/14 15:05:32 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/21 09:18:22 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libpushswap.h"
+#include "../push_swap.h"
 
-static void	ft_bzero(void *s, size_t n)
+void	ft_bzeroo(void *s, size_t n)
 {
 	unsigned char	*p;
 	size_t			i;
@@ -26,6 +26,7 @@ static void	ft_bzero(void *s, size_t n)
 	}
 	return ;
 }
+
 void	*ft_calloc(size_t nmemb, size_t size)
 {
 	void *p;
@@ -37,6 +38,6 @@ void	*ft_calloc(size_t nmemb, size_t size)
 	p = malloc(count);
 	if (!p)
 		return (NULL);
-	ft_bzero(p, count);
+	ft_bzeroo(p, count);
 	return (p);
 }

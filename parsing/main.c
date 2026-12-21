@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 17:20:41 by olgarh            #+#    #+#             */
-/*   Updated: 2026/12/14 17:22:48 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/21 09:13:01 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libpushswap.h"
+#include "../push_swap.h"
 
 int	main(int argc, char **argv)
 {
@@ -35,13 +35,13 @@ int	main(int argc, char **argv)
 		temp_prev = result->tail;
 		while (result->start)
 		{
-			printf("using head :%d\n", result->start->number);
+			printf("using head :%d\n", result->start->n);
 			result->start = result->start->next;
 		}
 		printf("---------testing reading with prev---------\n");
 		while (temp_prev)
 		{
-			printf("using prev :%d\n", temp_prev->number);
+			printf("using prev :%d\n", temp_prev->n);
 			temp_prev = temp_prev->prev;
 		}
 		printf("is bench: %d\n", head->is_bench);

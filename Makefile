@@ -5,18 +5,18 @@
 #                                                     +:+ +:+         +:+      #
 #    By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
-#    Created: 2026/12/15 17:59:48 by kbaaalla          #+#    #+#              #
-#    Updated: 2026/12/20 01:07:20 by kbaaalla         ###   ########.fr        #
+#    Created: 2026/12/21 09:23:19 by kbaaalla          #+#    #+#              #
+#    Updated: 2026/12/21 09:26:10 by kbaaalla         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-NAME = Operations.a
+NAME = pushswap.a
 
 CC = cc 
 
 CFLAGS = -Wall -Wextra -Werror
 
-SRCS = init.c push.c reverse_rotate.c rotate.c swap.c
+SRCS = operations/init.c operations/push.c operations/reverse_rotate.c operations/rotate.c operations/swap.c parsing/ft_lstadd_back.c parsing/ft_lstsize.c parsing/ft_strcmp.c parsing/ft_lstlast.c parsing/ft_newatoi.c parsing/ft_substr.c parsing/ft_lstnew.c parsing/ft_split.c parsing/parsing.c parsing/ft_calloc.c parsing/ft_init.c
 
 OBJS = $(SRCS:.c=.o)
 
@@ -25,7 +25,7 @@ all : $(NAME)
 $(NAME) : $(OBJS)
 	ar rcs $(NAME) $(OBJS)
 
-%.o : %.c ../push_swap.h 
+%.o : %.c push_swap.h 
 	$(CC) -c $(CFLAGS) $< -o $@
 
 clean:

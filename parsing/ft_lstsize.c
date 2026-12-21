@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_lstsize.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 10:24:47 by olgarh            #+#    #+#             */
-/*   Updated: 2026/12/14 10:24:48 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/21 09:08:57 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libpushswap.h"
+#include "../push_swap.h"
 
 unsigned int	ft_lstsize(t_stack *lst)
 {
