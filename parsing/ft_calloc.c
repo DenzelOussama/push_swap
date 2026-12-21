@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 14:46:28 by olgarh            #+#    #+#             */
-/*   Updated: 2026/12/21 09:35:10 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/21 09:40:37 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,6 @@ void	*ft_calloc(size_t nmemb, size_t size)
 	p = malloc(count);
 	if (!p)
 		return (NULL);
-	ft_bzeroo(p, count);
+	ft_bzero(p, count);
 	return (p);
 }
