@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 17:20:46 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/20 01:09:03 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/21 18:50:54 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ static int	swap(t_stack *x)
 {
 	int	tmp;
 
-	if (!x || x->next == x)
+	if (!x || x->next == NULL)
 		return (0);
 	tmp = x->n;
 	x->n = x->next->n;
