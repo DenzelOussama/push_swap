@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   disorder.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 00:53:54 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/20 01:18:33 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/21 15:28:31 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,8 @@ double	compute_disorder(t_stack *a)
 {
 	t_stack	*i;
 	t_stack	*j;
-	int		mistakes;
-	int		total_pairs;
+	size_t		mistakes;
+	size_t		total_pairs;
 
 	if (!a)
 		return (0.0);
@@ -38,5 +38,5 @@ double	compute_disorder(t_stack *a)
 	}
 	if (!total_pairs)
 		return (0.0);
-	return ((double)mistakes / total_pairs);
+	return ((double)mistakes / (double)total_pairs);
 }
