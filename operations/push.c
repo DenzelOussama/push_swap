@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 17:26:00 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/20 01:09:03 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/21 19:22:37 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,13 +14,12 @@
 
 static void	remove_head(t_stack **s, t_stack *save)
 {
-	if (save->next == save)
+	if (save->next == NULL)
 		*s = NULL;
 	else
 	{
 		*s = save->next;
-		(*s)->prev = save->prev;
-		(save->prev)->next = *s;
+		(*s)->prev = NULL;
 	}
 }
 
@@ -28,15 +27,14 @@ static void	insert_head(t_stack **d, t_stack *save)
 {
 	if (!*d)
 	{
-		save->next = save;
-		save->prev = save;
+		save->next = NULL;
+		save->prev = NULL;
 		*d = save;
 	}
 	else
 	{
 		save->next = *d;
-		save->prev = (*d)->prev;
-		(*d)->prev->next = save;
+		save->prev = NULL;
 		(*d)->prev = save;
 		*d = save;
 	}
