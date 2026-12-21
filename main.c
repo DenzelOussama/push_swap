@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 18:06:30 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/21 09:21:56 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/21 10:00:40 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ int	main(int argc, char **argv)
 	else
 	{
 		p->a = result->start;
-        swap_operation(p->a , "sa");
+       
     }
 
     
