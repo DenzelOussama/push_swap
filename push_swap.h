@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 00:58:16 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/21 17:22:22 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/21 21:20:41 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,8 @@
 # define PUSH_SWAP_H
 
 # include <stdio.h> // test library
-# include <unistd.h>
 # include <stdlib.h>
+# include <unistd.h>
 // all operations
 typedef struct s_operations
 {
@@ -58,7 +58,7 @@ typedef struct s_hold_list
 	size_t			size;
 }					t_hold_list;
 
-//operations functions 
+// operations functions
 void				tozero(t_container *c);
 int					reverse_rotate_operation(t_container *stacks, char *op);
 int					swap_operation(t_container *stacks, char *op);
@@ -68,11 +68,10 @@ int					ft_strncmp(const char *s1, const char *s2, size_t n);
 void				*ft_memset(void *s, int c, size_t n);
 void				ft_bzero(void *s, size_t n);
 
-
-//disorder 
+// disorder
 double				compute_disorder(t_stack *a);
 
-//parsing's functions:
+// parsing's functions:
 t_stack				*ft_lstnew(int nb);
 void				ft_init(t_hold_list **head);
 void				*ft_calloc(size_t nmemb, size_t size);
@@ -85,4 +84,8 @@ char				**ft_split(char const *s, char c);
 char				*ft_substr(char const *s, unsigned int start, size_t len);
 ssize_t				ft_newatoi(const char *nptr);
 
+// algorithms
+int					chunk(t_container *t, int chunk_size);
+int					ft_sqrt(int n);
+int					sort_back(t_container p);
 #endif

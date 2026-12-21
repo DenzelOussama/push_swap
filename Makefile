@@ -6,7 +6,7 @@
 #    By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/14 10:23:45 by olgarh            #+#    #+#              #
-#    Updated: 2026/12/21 15:10:44 by kbaaalla         ###   ########.fr        #
+#    Updated: 2026/12/21 20:38:01 by kbaaalla         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -23,7 +23,9 @@ SRCS = operations/init.c operations/push.c \
        parsing/ft_newatoi.c parsing/ft_substr.c \
        parsing/ft_lstnew.c parsing/ft_split.c \
        parsing/parsing.c parsing/ft_calloc.c \
-       parsing/ft_init.c
+       parsing/ft_init.c \
+       algorithms/medium/chunk.c \
+       utils.c
 
 OBJS = $(SRCS:.c=.o)
 
