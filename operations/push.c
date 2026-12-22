@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 17:26:00 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/22 17:01:26 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/22 17:10:42 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,6 @@ static void	remove_head(t_stack **s, t_stack *save)
 	}
 }
 
-
 static int	push(t_stack **s, t_stack **d)
 {
 	t_stack	*save;
@@ -31,8 +30,8 @@ static int	push(t_stack **s, t_stack **d)
 	if (!s || !d || !*s)
 		return (0);
 	save = *s;
-	ft_lstadd_front(s, save);
-	insert_head(d, save);
+	remove_head(s, save);
+	ft_lstadd_front(d, save);
 	return (1);
 }
 
