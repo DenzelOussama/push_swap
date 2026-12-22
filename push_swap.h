@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 00:58:16 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/22 10:12:05 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/22 18:09:22 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,9 +64,9 @@ int					reverse_rotate_operation(t_container *stacks, char *op);
 int					swap_operation(t_container *stacks, char *op);
 int					push_operation(t_container *stacks, char *op);
 int					rotate_operation(t_container *stacks, char *op);
-int					ft_strncmp(const char *s1, const char *s2, size_t n);
 void				*ft_memset(void *s, int c, size_t n);
 void				ft_bzero(void *s, size_t n);
+void	ft_lstadd_front(t_stack **lst, t_stack *new);
 
 // disorder
 double				compute_disorder(t_stack *a);

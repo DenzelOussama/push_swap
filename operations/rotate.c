@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 17:36:59 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/21 19:04:27 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/22 18:08:55 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,19 +15,15 @@
 static int	rotate(t_stack **stacks)
 {
 	t_stack	*first;
-	t_stack	*last;
 
 	if (!stacks || !*stacks || (*stacks)->next == NULL)
 		return (0);
 	first = *stacks;
-	last = *stacks;
-	while (last->next != NULL)
-		last = last->next;
 	*stacks = first->next;
 	(*stacks)->prev = NULL;
-	last->next = first;
-	first->prev = last;
 	first->next = NULL;
+	first->prev = NULL;
+	ft_lstadd_back(stacks, first);
 	return (1);
 }
 
@@ -49,7 +45,7 @@ int	rotate_operation(t_container *stacks, char *op)
 {
 	if (!stacks || !op)
 		return (0);
-	if (ft_strncmp(op, "ra", 3) == 0)
+	if (ft_strcmp(op, "ra") == 0)
 	{
 		if (rotate(&stacks->a))
 		{
@@ -58,7 +54,7 @@ int	rotate_operation(t_container *stacks, char *op)
 			return (1);
 		}
 	}
-	else if (ft_strncmp(op, "rb", 3) == 0)
+	else if (ft_strcmp(op, "rb") == 0)
 	{
 		if (rotate(&stacks->b))
 		{
@@ -67,7 +63,7 @@ int	rotate_operation(t_container *stacks, char *op)
 			return (1);
 		}
 	}
-	else if (ft_strncmp(op, "rr", 3) == 0)
+	else if (ft_strcmp(op, "rr") == 0)
 		return (rotate_both(stacks));
 	return (0);
 }

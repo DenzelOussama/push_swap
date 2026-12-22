@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 17:20:46 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/21 18:50:54 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/22 18:09:13 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ int	swap_operation(t_container *stacks, char *op)
 {
 	if (!stacks || !op)
 		return (0);
-	if (ft_strncmp(op, "sa", 3) == 0)
+	if (ft_strcmp(op, "sa") == 0)
 	{
 		if (swap(stacks->a))
 		{
@@ -51,7 +51,7 @@ int	swap_operation(t_container *stacks, char *op)
 			return (1);
 		}
 	}
-	else if (ft_strncmp(op, "sb", 3) == 0)
+	else if (ft_strcmp(op, "sb") == 0)
 	{
 		if (swap(stacks->b))
 		{
@@ -60,7 +60,7 @@ int	swap_operation(t_container *stacks, char *op)
 			return (1);
 		}
 	}
-	else if (ft_strncmp(op, "ss", 3) == 0)
+	else if (ft_strcmp(op, "ss") == 0)
 		return (swap_both(stacks));
 	return (0);
 }

@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 17:26:00 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/21 19:22:37 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/22 18:08:36 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,23 +23,6 @@ static void	remove_head(t_stack **s, t_stack *save)
 	}
 }
 
-static void	insert_head(t_stack **d, t_stack *save)
-{
-	if (!*d)
-	{
-		save->next = NULL;
-		save->prev = NULL;
-		*d = save;
-	}
-	else
-	{
-		save->next = *d;
-		save->prev = NULL;
-		(*d)->prev = save;
-		*d = save;
-	}
-}
-
 static int	push(t_stack **s, t_stack **d)
 {
 	t_stack	*save;
@@ -48,7 +31,7 @@ static int	push(t_stack **s, t_stack **d)
 		return (0);
 	save = *s;
 	remove_head(s, save);
-	insert_head(d, save);
+	ft_lstadd_front(d, save);
 	return (1);
 }
 
@@ -56,7 +39,7 @@ int	push_operation(t_container *stacks, char *op)
 {
 	if (!stacks || !op)
 		return (0);
-	if (ft_strncmp(op, "pa", 3) == 0)
+	if (ft_strcmp(op, "pa") == 0)
 	{
 		if (push(&stacks->b, &stacks->a) == 1)
 		{
@@ -65,7 +48,7 @@ int	push_operation(t_container *stacks, char *op)
 			return (1);
 		}
 	}
-	else if (ft_strncmp(op, "pb", 3) == 0)
+	else if (ft_strcmp(op, "pb") == 0)
 	{
 		if (push(&stacks->a, &stacks->b) == 1)
 		{
