@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 00:58:16 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/22 18:09:22 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/22 22:04:29 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,7 @@ int					push_operation(t_container *stacks, char *op);
 int					rotate_operation(t_container *stacks, char *op);
 void				*ft_memset(void *s, int c, size_t n);
 void				ft_bzero(void *s, size_t n);
-void	ft_lstadd_front(t_stack **lst, t_stack *new);
+void				ft_lstadd_front(t_stack **lst, t_stack *new);
 
 // disorder
 double				compute_disorder(t_stack *a);
@@ -83,6 +83,9 @@ int					ft_strcmp(char *s1, char *s2);
 char				**ft_split(char const *s, char c);
 char				*ft_substr(char const *s, unsigned int start, size_t len);
 ssize_t				ft_newatoi(const char *nptr);
+
+// update positions:
+void				ft_change_position(t_stack *stack);
 
 // algorithms
 int					chunk(t_container *t, int chunk_size);

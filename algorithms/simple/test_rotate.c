@@ -1,65 +1,16 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   test_rotate.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/22 21:11:47 by olgarh            #+#    #+#             */
+/*   Updated: 2026/12/22 23:02:13 by olgarh           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include "../../push_swap.h"
-
-static int	reverse_rotate(t_stack **stacks)
-{
-	t_stack	*new_last;
-	t_stack	*last;
-
-	if (!stacks || !*stacks || (*stacks)->next == NULL)
-		return (0);
-	last = *stacks;
-	while (last->next != NULL)
-		last = last->next;
-	new_last = last->prev;
-	new_last->next = NULL;
-	(*stacks)->prev = last;
-	last->next = *stacks;
-	last->prev = NULL;
-	*stacks = last;
-	return (1);
-}
-
-static int	reverse_rotate_both(t_container *stacks)
-{
-	int	a;
-	int	b;
-
-	a = reverse_rotate(&stacks->a);
-	b = reverse_rotate(&stacks->b);
-	if (!a && !b)
-		return (0);
-	stacks->operation.rrr++;
-	// write(1, "rrr\n", 4);
-	return (1);
-}
-
-int	reverse_rotate_operation(t_container *stacks, char *op)
-{
-	if (!stacks || !op)
-		return (0);
-	if (ft_strncmp(op, "rra", 4) == 0)
-	{
-		if (reverse_rotate(&stacks->a))
-		{
-			stacks->operation.rra++;
-			// write(1, "rra\n", 4);
-			return (1);
-		}
-	}
-	if (ft_strncmp(op, "rrb", 4) == 0)
-	{
-		if (reverse_rotate(&stacks->b))
-		{
-			stacks->operation.rrb++;
-			// write(1, "rrb\n", 4);
-			return (1);
-		}
-	}
-	if (ft_strncmp(op, "rrr", 4) == 0)
-		return (reverse_rotate_both(stacks));
-	return (0);
-}
 
 void	ft_print_stack(t_stack *a)
 {
@@ -67,8 +18,6 @@ void	ft_print_stack(t_stack *a)
 	{
 		printf("number: %d\n", a->n);
 		a = a->next;
-		// if(a)
-		//     printf("-> ");
 	}
 }
 t_stack	*ft_find_min(t_stack *a)
@@ -77,6 +26,7 @@ t_stack	*ft_find_min(t_stack *a)
 	t_stack	*output;
 
 	min = 2147483647;
+	output = NULL;
 	while (a)
 	{
 		if (a->n <= min)
@@ -88,13 +38,20 @@ t_stack	*ft_find_min(t_stack *a)
 	}
 	return (output);
 }
+void simple_algo()
+{
+
+
+
+
+	
+}
 int	main(int argc, char **argv)
 {
 	t_hold_list *head;
 	t_hold_list *result;
 	t_container *p;
 	int many_indexes;
-	int sizef;
 	t_stack *min_ptr;
 	head = malloc(sizeof(t_hold_list));
 	p = malloc(sizeof(t_container));
@@ -109,46 +66,47 @@ int	main(int argc, char **argv)
 		p->a = result->start;
 		p->b = NULL;
 		many_indexes = result->size;
-		sizef = result->size;
-		printf("stack before sorting:\n");
-		ft_print_stack(p->a);
-		printf("\n\n");
-		printf("stack after sorting:\n");
 		while (many_indexes)
 		{
 			min_ptr = ft_find_min(p->a);
-			printf("min: %d\n", min_ptr->n);
 			while (min_ptr->position != 0)
 			{
-				if (min_ptr->position >= sizef / 2)
+				// printf("position : %d number: %d\n",min_ptr->position,min_ptr->n);
+
+				if (min_ptr->position >= many_indexes / 2)
 				{
 					reverse_rotate_operation(p, "rra");
-					if (min_ptr->position == sizef - 1)
-					{
-						reverse_rotate_operation(p, "rra");
-						min_ptr->position = 0;
-					}
-					else
-						min_ptr->position = (min_ptr->position + 1);
+					min_ptr->position = (min_ptr->position + 1) % many_indexes;
+					ft_change_position(p->a);
 				}
 				else
 				{
 					rotate_operation(p, "ra");
-					min_ptr->position = (min_ptr->position - 1);
+					min_ptr->position = (min_ptr->position - 1) % many_indexes;
+					ft_change_position(p->a);
 				}
 			}
 			push_operation(p, "pb");
-			printf("\nstackb:\n");
-			ft_print_stack(p->b);
-			printf("\n");
+			// printf("stack a:\n");
+			// ft_print_stack(p->a);	
+			// 			printf("stack b:\n");
 			many_indexes--;
 		}
-		// reverse_rotate_operation(p,"rra");
-		// ft_print_stack(p->a);
-		// printf("\nstack b after push:\n");
-		// push_operation(p, "pb");
+		// printf("finale stack b:\n");
+
 		// ft_print_stack(p->b);
-		// algo_simple(result, p);
+				while(result->size)
+		{
+			push_operation(p, "pa");
+			result->size -=1;
+		}
+		// printf("finale stack a:\n");
+
+		// ft_print_stack(p->a);
+		// printf("finale stack b:\n");
+
+		// ft_print_stack(p->a);
+
 	}
 	return (0);
 }

@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+         #
+#    By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/14 10:23:45 by olgarh            #+#    #+#              #
-#    Updated: 2026/12/22 10:27:30 by kbaaalla         ###   ########.fr        #
+#    Updated: 2026/12/22 22:04:46 by olgarh           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -26,7 +26,7 @@ SRCS = operations/init.c operations/push.c \
        parsing/ft_init.c \
        algorithms/medium/chunk.c \
        sort_back.c \
-       utils.c
+       utils.c ft_change_position.c
 
 OBJS = $(SRCS:.c=.o)
 
