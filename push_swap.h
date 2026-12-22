@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 00:58:16 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/21 21:20:41 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/22 10:12:05 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,5 +87,5 @@ ssize_t				ft_newatoi(const char *nptr);
 // algorithms
 int					chunk(t_container *t, int chunk_size);
 int					ft_sqrt(int n);
-int					sort_back(t_container p);
+int					sort_back(t_container *p);
 #endif

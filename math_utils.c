@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   utils.c                                            :+:      :+:    :+:   */
+/*   math_utils.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/21 20:35:44 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/21 21:31:47 by kbaaalla         ###   ########.fr       */
+/*   Created: 2026/12/22 10:08:10 by kbaaalla          #+#    #+#             */
+/*   Updated: 2026/12/22 10:09:53 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,34 +20,4 @@ int	ft_sqrt(int n)
 	while (result * result <= n)
 		result++;
 	return (result - 1);
-}
-
-static int	find_max_position(t_stack *b)
-{
-	t_stack	*current;
-	int		max;
-
-	if (!b)
-		return (-1);
-	current = b;
-	max = b->position;
-	while (current)
-	{
-		if (current->position > max)
-		{
-			max = current->position;
-		}
-		current = current->next;
-	}
-	return (max);
-}
-
-static int	find_position_index(t_stack *b, int max)
-{
-    t_stack *current;
-    int index;
-}
-
-int	sort_back(t_container *p)
-{
 }

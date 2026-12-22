@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 18:06:30 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/21 20:41:02 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/22 10:17:11 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,16 @@ int	main(int argc, char **argv)
 		p->a = result->start;
 		printf("Before chunk: %u\n", ft_lstsize(p->a));
 		if (!chunk(p, ft_sqrt(result->size)))
-			printf("Chunk failed\n");
+			return(-1);
+		printf("---------- STACK B BEFORE SORT_BACK ----------\n");
+		current = p->b;
+		while (current)
+		{
+			printf("%d (pos: %d)\n", current->n, current->position);
+			current = current->next;
+		}
+		if(sort_back(p) == -1)
+			return(-1);
 		printf("------------------OPERATIONS COUNETER------------------\n");
 		printf("sa: %d\n", p->operation.sa);
 		printf("pb: %d\n", p->operation.pb);
