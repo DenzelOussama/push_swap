@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 02:01:53 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/20 13:07:53 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/22 17:00:25 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,4 +46,15 @@ void	*ft_memset(void *s, int c, size_t n)
 void	ft_bzero(void *s, size_t n)
 {
 	ft_memset(s, 0, n);
+}
+
+void	ft_lstadd_front(t_stack **lst, t_stack *new)
+{
+	if (!lst || !new)
+		return ;
+	new->prev = NULL;
+	new->next = *lst;
+	if (*lst)
+		(*lst)->prev = new;
+	*lst = new;
 }
