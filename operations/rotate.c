@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 17:36:59 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/22 17:23:53 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/22 17:35:03 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,12 +15,10 @@
 static int	rotate(t_stack **stacks)
 {
 	t_stack	*first;
-	t_stack	*last;
 
 	if (!stacks || !*stacks || (*stacks)->next == NULL)
 		return (0);
 	first = *stacks;
-	last = ft_lstlast(*stacks);
 	*stacks = first->next;
 	(*stacks)->prev = NULL;
 	ft_lstadd_back(stacks, first);
