@@ -6,11 +6,41 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 11:59:30 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/21 21:47:12 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/22 08:55:15 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../push_swap.h"
+
+static int	push_chunk(t_container *t, int *size, int *checked)
+{
+	if (push_operation(t, "pb"))
+	{
+		(*size)--;
+		(*checked)++;
+	}
+	else
+		return (0);
+	return (1);
+}
+
+static int	rotate_chunk(t_container *t, int *size, int *checked)
+{
+	if (*size > 1)
+	{
+		if (!rotate_operation(t, "ra"))
+			return (0);
+	}
+	(*checked)++;
+	return (1);
+}
+
+static int	process_chunk(t_container *t, int chunk, int *size, int *checked)
+{
+	if (t->a->position <= chunk)
+		return (push_chunk(t, size, checked));
+	return (rotate_chunk(t, size, checked));
+}
 
 int	chunk(t_container *t, int chunk_size)
 {
@@ -29,25 +59,8 @@ int	chunk(t_container *t, int chunk_size)
 		to_check = size;
 		while (checked < to_check)
 		{
-			if (t->a->position <= chunk)
-			{
-				if (push_operation(t, "pb"))
-				{
-					size--;
-					checked++;
-				}
-				else
-					return (0);
-			}
-			else
-			{
-				if (size > 1)
-				{
-					if (!rotate_operation(t, "ra"))
-						return (0);
-				}
-				checked++;
-			}
+			if (!process_chunk(t, chunk, &size, &checked))
+				return (0);
 		}
 		chunk += chunk_size;
 	}
