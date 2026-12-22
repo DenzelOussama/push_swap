@@ -6,55 +6,12 @@
 /*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 16:35:31 by olgarh            #+#    #+#             */
-/*   Updated: 2026/12/21 17:58:40 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/22 18:09:37 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../push_swap.h"
 
-
-// update:
-// i changed in the header file the list so it have a pisition now:
-// typedef struct s_operations
-// {
-// 	int				pa;
-// 	int				pb;
-// 	int				sa;
-// 	int				ss;
-// 	int				sb;
-// 	int				rr;
-// 	int				rb;
-// 	int				ra;
-// 	int				rra;
-// 	int				rrb;
-// 	int				rrr;
-// }					t_op;
-
-// // Doubly linked list
-// typedef struct s_stack
-// {
-// 	struct s_stack	*next;
-// 	struct s_stack	*prev;
-// 	int				n;
-// 	int				position;
-// }					t_stack;
-
-// // that's a container (two stacks & ops )
-// typedef struct s_container
-// {
-// 	t_stack			*a;
-// 	t_stack			*b;
-// 	t_op			operation;
-// }					t_container;
-
-// typedef struct s_hold_list
-// {
-// 	t_stack			*start;
-// 	t_stack			*tail;
-// 	char			*algo_flag;
-// 	int				is_bench;
-// 	size_t			size;
-// }		
 // my algo:
 // define an int position to know position of node you on,
 // find the smallest number in the linked list
@@ -66,83 +23,85 @@
 // b automaticlly sorted decending
 // start pushing to a till b is empty, a is sorted perfectlly
 
-void	ft_lstdelone(t_stack *lst)
+t_stack	*ft_find_min(t_stack *a)
 {
-	if (!lst )
-		return ;
-	free(lst);
-}
-t_stack *ft_find_min(t_stack	*a)
-{
-    int min = 2147483647;
-    t_stack *output;
-    while(a)
-    {
-        if(a->n <= min)
-        {
-            output = a;
-            min = a->n;
-        }
-        a = a->next;
-    }
-    return(output);
-}
-void	algo_simple(t_hold_list *res, t_container *p)
-{
+	int		min;
+	t_stack	*output;
 
+	min = 2147483647;
+	while (a)
+	{
+		if (a->n <= min)
+		{
+			output = a;
+			min = a->n;
+		}
+		a = a->next;
+	}
+	return (output);
+}
+void	ft_print_stack(t_stack *a,int size)
+{
+	while (size)
+	{
+		printf("%d ", a->n);
+		a = a->next;
+		if(a)
+            printf("-> ");
+        size--;
+	}
+}
+void	algo_simple(t_hold_list *stack, t_container *p)
+{
 	t_stack	*temp;
-    t_stack *test;
-    size_t amount_nodes;
+	t_stack	*test;
+	size_t	amount_nodes;
+	int haha = stack->size;
 
-    amount_nodes = res->size ;
-	while (p->a)
-	{
-        test = ft_find_min(p->a);
-        if (test->position >= amount_nodes / 2)
-        {
-            while (test->position % amount_nodes)
-            {
-                reverse_rotate_operation(p, "rra");
-                test->position =(test->position + 1) ;
-                test->position %=amount_nodes;
-            }
-        }
-        else
-        {
-            while (test->position % (res->size))
-            {
-                reverse_rotate_operation(p, "ra");
-                test->position =(test->position - 1);
-            }
-                test->position %=amount_nodes;
-        }
-        push_operation(p, "pb");
-		// ft_lstdelone(test);
-        // a->next->prev = a->prev;
-        // a->prev->next = a->next;
-		// ft_lstdelone(test);
-        amount_nodes-=1;
-		p->a= p->a->next;
-	}
-    	temp = p->b;
-	while (temp)
-	{
-		printf("position:%d, number:  %d\n", temp->position,temp->n);
-		temp = temp->next;
-	}
+	amount_nodes = stack->size - 1;
+	// while (haha)
+	// {
+        ft_print_stack(p->a,haha);
+        printf("\n\n----------------------\n\n");
+		test = ft_find_min(p->a);
+		if (test->position >= amount_nodes / 2)
+		{
+			while (test->position % amount_nodes)
+			{
+				reverse_rotate_operation(p, "rra");
+				test->position = (test->position + 1);
+                if (!test->position % amount_nodes)
+				    reverse_rotate_operation(p, "rra");
+                    
+			}
+		}
+		else
+		{
+			while (test->position % amount_nodes)
+			{
+				rotate_operation(p, "ra");
+				test->position = (test->position - 1);
+			}
+			test->position %= amount_nodes;
+		}
+        //here do push to b
+        haha--;
+        ft_print_stack(p->a,haha);
+
+		p->a = p->a->next;
+	// }
+    // ft_print_stack(p->b);
+
 }
 
 int	main(int argc, char **argv)
 {
 	t_hold_list *head;
 	t_hold_list *result;
-	t_container container;
 	t_container *p;
-	t_stack *second_stack = malloc(sizeof(p->a));
-	size_t i;
-	p = &container;
 
 	head = malloc(sizeof(t_hold_list));
+	p = malloc(sizeof(t_container));
 	if (!head)
 		return (1);
 	ft_init(&head);
@@ -151,9 +110,8 @@ int	main(int argc, char **argv)
 		printf("Error\n");
 	else
 	{
-		tozero(p);
 		p->a = result->start;
-		p->b = second_stack;
+		p->b = NULL;
 		algo_simple(result, p);
 	}
 	return (0);
