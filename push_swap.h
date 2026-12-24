@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 00:58:16 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/24 10:42:16 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/24 14:00:39 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,6 +86,7 @@ ssize_t				ft_newatoi(const char *nptr);
 
 // update positions:
 void				ft_change_position(t_stack *stack);
+void	ft_print_stack(t_stack *a,int size);
 
 //assign rank funct
 void 				assign_rank(t_stack *stack);
