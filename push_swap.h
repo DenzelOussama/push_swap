@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 00:58:16 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/22 22:04:29 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/24 10:42:16 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,6 +86,9 @@ ssize_t				ft_newatoi(const char *nptr);
 
 // update positions:
 void				ft_change_position(t_stack *stack);
+
+//assign rank funct
+void 				assign_rank(t_stack *stack);
 
 // algorithms
 int					chunk(t_container *t, int chunk_size);

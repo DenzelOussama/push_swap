@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 18:06:30 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/22 17:44:53 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/24 11:07:27 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,7 @@ int	main(int argc, char **argv)
 		tozero(p);
 		p->a = result->start;
 		printf("Before chunk: %u\n", ft_lstsize(p->a));
+		assign_rank(p->a);
 		printf("Starting chunk...\n");
 		if (!chunk(p, ft_sqrt(result->size)))
 		{
@@ -45,7 +46,7 @@ int	main(int argc, char **argv)
 		if (sort_back(p) == -1)
 		{
 			printf("SORT_BACK FAILED\n");
-			return (1);
+			return (1); 
 		}
 		printf("SORT_BACK FINISHED\n");
 		printf("------------------OPERATIONS COUNETER------------------\n");
