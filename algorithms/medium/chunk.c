@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 11:59:30 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/24 10:08:07 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/24 13:15:45 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ static int	rotate_chunk(t_container *t, int *size, int *checked)
 static int	process_chunk(t_container *t, int chunk, int *size, int *checked)
 {
 	if (!t || !t->a)
-		return(0);
+		return (0);
 	if (t->a->position <= chunk)
 		return (push_chunk(t, size, checked));
 	return (rotate_chunk(t, size, checked));
