@@ -6,7 +6,7 @@
 #    By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/14 10:23:45 by olgarh            #+#    #+#              #
-#    Updated: 2026/12/25 15:15:16 by kbaaalla         ###   ########.fr        #
+#    Updated: 2026/12/25 22:22:22 by kbaaalla         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -27,8 +27,8 @@ SRCS = operations/init.c operations/push.c \
        algorithms/medium/chunk.c \
        algorithms/medium/sort_five.c \
        algorithms/medium/sort_three.c \
-       sort_back.c \
-       utils.c ft_change_position.c rank.c \
+       src/sort_back.c \
+       src/utils.c src/ft_change_position.c src/rank.c \
        algorithms/simple/simple.c
 
 OBJS = $(SRCS:.c=.o)

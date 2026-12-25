@@ -6,11 +6,11 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 10:08:10 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/24 20:51:08 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/25 22:21:14 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 void	ft_print_stack(t_stack *a,int size)
 {
