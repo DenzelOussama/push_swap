@@ -6,17 +6,12 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 21:11:47 by olgarh            #+#    #+#             */
-<<<<<<< HEAD
-/*   Updated: 2026/12/24 20:44:34 by kbaaalla         ###   ########.fr       */
-=======
-/*   Updated: 2026/12/25 10:10:26 by olgarh           ###   ########.fr       */
->>>>>>> 20fb9c0 (fixed simple)
+/*   Updated: 2026/12/25 12:12:58 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../push_swap.h"
 
-<<<<<<< HEAD
 // static void	ft_print_stack(t_stack *a)
 // {
 // 	while (a)
@@ -26,17 +21,6 @@
 // 	}
 // }
 static t_stack	*ft_find_min(t_stack *a)
-=======
-static void	ft_print_sk(t_stack *a)
-{
-	while (a)
-	{
-		printf("%d ", a->n);
-		a = a->next;
-	}
-}
-t_stack	*ft_find_min(t_stack *a)
->>>>>>> 20fb9c0 (fixed simple)
 {
 	int		min;
 	t_stack	*output;
@@ -64,11 +48,7 @@ static int	ft_checkifsorted(t_stack *a)
 	}
 	return (1);
 }
-<<<<<<< HEAD
 // static void	algo_three(t_hold_list *result, t_container *p)
-=======
-// void	algo_three(t_hold_list *result, t_container *p)
->>>>>>> 20fb9c0 (fixed simple)
 // {
 // 	t_stack *current;
 // 	t_stack *min;
@@ -137,7 +117,6 @@ void	simple_algo(t_hold_list **result, t_container **p)
 // 	t_hold_list	*result;
 // 	t_container	*p;
 
-<<<<<<< HEAD
 // 	head = malloc(sizeof(t_hold_list));
 // 	p = malloc(sizeof(t_container));
 // 	if (!head)
@@ -165,32 +144,3 @@ void	simple_algo(t_hold_list **result, t_container **p)
 // 	}
 // 	return (0);
 // }
-=======
-	head = malloc(sizeof(t_hold_list));
-	p = malloc(sizeof(t_container));
-	if (!head)
-		return (1);
-	ft_init(&head);
-	result = parsing(argc, argv, &head);
-	if (!result)
-		printf("Error\n");
-	else
-	{
-		// chunk(p,result->size);
-		// simple_algo(&result, &p);
-		if(!ft_strcmp(result->algo_flag,"--simple"))
-		// printf("%f",compute_disorder(p->a));
-			simple_algo(&result, &p);
-		// else if(!ft_strcmp(result->algo_flag,"--medium"))
-		// 	chunk(p,result->size );
-		// else if(!ft_strcmp(result->algo_flag,"--complex"))
-		// 	complex(&result, &p);
-		// rra pb ra pb pb ra pb pa pa pa pa
-		// printf("finale stack b:\n");
-		// ft_print_stack(p->b);
-		// printf("finale stack a:\n");
-		ft_print_sk(p->a);
-	}
-	return (0);
-}
->>>>>>> 20fb9c0 (fixed simple)

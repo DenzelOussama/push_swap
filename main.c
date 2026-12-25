@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 18:06:30 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/25 09:36:56 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/25 15:40:55 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,14 +41,24 @@ int	main(int argc, char **argv)
 			tozero(p);
 			p->a = result->start;
 			assign_rank(p->a);
-			chunk(p,ft_sqrt(result->size));
-			sort_back(p);
+			if(result->size == 3)
+			{
+				chunk(p,ft_sqrt(result->size));
+			}else if(result->size == 5)
+			{
+				chunk(p,ft_sqrt(result->size));
+			}else
+			{
+				chunk(p,ft_sqrt(result->size));
+				sort_back(p);
+			}
 		}
 		else if (!ft_strcmp(result->algo_flag, "--simple"))
 		{	
 			simple_algo(&result, &p);
 		}
-		ft_pstk(p->a);
+		// printf("----------- numbers sorted --------------\n");
+		// ft_pstk(p->a);
 	}
 	return (0);
 }
