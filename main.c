@@ -6,20 +6,27 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 18:06:30 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/24 14:09:11 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/25 09:36:56 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
+static void	ft_pstk(t_stack *a)
+{
+	while (a)
+	{
+		printf("%d ", a->n);
+		a = a->next;
+	}
+}
 int	main(int argc, char **argv)
 {
 	t_hold_list *head;
 	t_hold_list *result;
-	t_container container;
+	// t_container container;
 	t_container *p;
 
-	p = &container;
+	p = malloc(sizeof(t_container));
 	head = malloc(sizeof(t_hold_list));
 	if (!head)
 		return (1);
@@ -37,7 +44,11 @@ int	main(int argc, char **argv)
 			chunk(p,ft_sqrt(result->size));
 			sort_back(p);
 		}
-		// ft_print_stack(p->a,result->size);
+		else if (!ft_strcmp(result->algo_flag, "--simple"))
+		{	
+			simple_algo(&result, &p);
+		}
+		ft_pstk(p->a);
 	}
 	return (0);
 }
