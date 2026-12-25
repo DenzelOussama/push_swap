@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 11:59:30 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/24 13:15:45 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/25 12:12:01 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,6 +55,8 @@ int	chunk(t_container *t, int chunk_size)
 		return (0);
 	chunk = chunk_size - 1;
 	size = ft_lstsize(t->a);
+	if (size == 3)
+		return (sort_three(t));
 	while (size > 0)
 	{
 		checked = 0;
