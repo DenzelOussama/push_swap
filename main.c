@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 18:06:30 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/26 12:29:15 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/26 19:34:07 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,6 +52,8 @@ int	main(int argc, char **argv)
 				chunk(p,ft_sqrt(result->size));
 				sort_back(p);
 			}
+			if(result->is_bench == 1)
+				print_bench(result,p);
 		}
 		else if (!ft_strcmp(result->algo_flag, "--simple"))
 		{	

@@ -6,21 +6,23 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 00:38:56 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/24 15:22:08 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/26 17:56:50 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-static int	checker(int fd, va_list ap, const char s)
+static int	checker(int fd, va_list *ap, const char s)
 {
 	int	counter;
 
 	counter = 0;
 	if (s == 'd')
-		counter += ft_putnbr(va_arg(ap, int), fd);
+		counter += ft_putnbr(va_arg(*ap, int), fd);
 	else if (s == 's')
-		counter += ft_putstr(va_arg(ap, char *), fd);
+		counter += ft_putstr(va_arg(*ap, char *), fd);
+	else if (s == 'f')
+		counter += ft_putfloat(va_arg(*ap, double), fd);
 	else
 	{
 		if (write(fd, &s, 1) != 1)
@@ -54,7 +56,7 @@ int	ft_printf(int fd, const char *format, ...)
 		}
 		else if (format[index] == '%' && format[index + 1])
 		{
-			res = checker(fd, arg, format[index++ + 1]);
+			res = checker(fd, &arg, format[index++ + 1]);
 			if (res == -1)
 				return (va_end(arg), -1);
 			counter += res;
