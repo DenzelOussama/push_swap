@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_change_position.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 21:53:34 by olgarh            #+#    #+#             */
-/*   Updated: 2026/12/22 22:03:59 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/25 22:20:58 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 void ft_change_position(t_stack *stack)
 {

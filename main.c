@@ -6,7 +6,7 @@
 /*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 18:06:30 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/26 11:38:27 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/26 12:29:15 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,8 +41,17 @@ int	main(int argc, char **argv)
 			tozero(p);
 			p->a = result->start;
 			assign_rank(p->a);
-			chunk(p,ft_sqrt(result->size));
-			sort_back(p);
+			if(result->size == 3)
+			{
+				chunk(p,ft_sqrt(result->size));
+			}else if(result->size == 5)
+			{
+				chunk(p,ft_sqrt(result->size));
+			}else
+			{
+				chunk(p,ft_sqrt(result->size));
+				sort_back(p);
+			}
 		}
 		else if (!ft_strcmp(result->algo_flag, "--simple"))
 		{	

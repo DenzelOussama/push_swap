@@ -6,11 +6,11 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 20:35:44 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/22 10:09:21 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/25 22:21:10 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 static int	find_max_position(t_stack *b)
 {

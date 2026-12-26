@@ -6,13 +6,13 @@
 /*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 21:11:47 by olgarh            #+#    #+#             */
-/*   Updated: 2026/12/25 22:02:30 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/26 12:28:37 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../push_swap.h"
 
-t_stack	*ft_find_min(t_stack *a)
+static t_stack	*ft_find_min(t_stack *a)
 {
 	int		min;
 	t_stack	*output;
