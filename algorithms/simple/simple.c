@@ -3,23 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   simple.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 21:11:47 by olgarh            #+#    #+#             */
-/*   Updated: 2026/12/25 12:12:58 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/26 12:28:37 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../push_swap.h"
 
-// static void	ft_print_stack(t_stack *a)
-// {
-// 	while (a)
-// 	{
-// 		printf("%d ", a->n);
-// 		a = a->next;
-// 	}
-// }
 static t_stack	*ft_find_min(t_stack *a)
 {
 	int		min;
@@ -48,16 +40,7 @@ static int	ft_checkifsorted(t_stack *a)
 	}
 	return (1);
 }
-// static void	algo_three(t_hold_list *result, t_container *p)
-// {
-// 	t_stack *current;
-// 	t_stack *min;
-// 	current = min = p->a;
-// 	if(p->a->n > p->a->next->n )
-// 		swap_operation(p,"sa");
-// 	else
-		
-// }
+
 void	simple_algo(t_hold_list **result, t_container **p)
 {
 	int		many_indexes;
@@ -68,16 +51,6 @@ void	simple_algo(t_hold_list **result, t_container **p)
 	many_indexes = (*result)->size;
 	if (ft_checkifsorted((*p)->a))
 		return ;
-	// if ((*result)->size <= 3)
-	// {
-	// 	algo_three(*result, *p);
-	// 	return ;
-	// }
-	// else if ((*result)->size <= 5)
-	// {
-	// 	algo_five(*result, *p);
-	// 	return ;
-	// }
 	while (many_indexes)
 	{
 		min_ptr = ft_find_min((*p)->a);
@@ -110,37 +83,3 @@ void	simple_algo(t_hold_list **result, t_container **p)
 		(*result)->size -= 1;
 	}
 }
-
-// int	main(int argc, char **argv)
-// {
-// 	t_hold_list	*head;
-// 	t_hold_list	*result;
-// 	t_container	*p;
-
-// 	head = malloc(sizeof(t_hold_list));
-// 	p = malloc(sizeof(t_container));
-// 	if (!head)
-// 		return (1);
-// 	ft_init(&head);
-// 	result = parsing(argc, argv, &head);
-// 	if (!result)
-// 		printf("Error\n");
-// 	else
-// 	{
-// 		// chunk(p,result->size);
-// 		// simple_algo(&result, &p);
-// 		// if(!ft_strcmp(result->algo_flag,"--simple"))
-// 		// printf("%f",compute_disorder(p->a));
-// 		simple_algo(&result, &p);
-// 		// else if(!ft_strcmp(result->algo_flag,"--medium"))
-// 		// 	chunk(p,result->size );
-// 		// else if(!ft_strcmp(result->algo_flag,"--complex"))
-// 		// 	complex(&result, &p);
-// 		// rra pb ra pb pb ra pb pa pa pa pa
-// 		// printf("finale stack b:\n");
-// 		// ft_print_stack(p->b);
-// 		// printf("finale stack a:\n");
-// 		ft_print_stack(p->a);
-// 	}
-// 	return (0);
-// }

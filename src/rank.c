@@ -6,11 +6,11 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 10:35:27 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/24 10:41:44 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/25 22:21:01 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 void assign_rank(t_stack *stack)
 {

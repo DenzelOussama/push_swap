@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 00:39:16 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/24 13:36:52 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/26 17:06:47 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,5 +18,6 @@
 int	ft_printf(int fd, const char *format, ...);
 int	ft_putstr(char *str, int fd);
 int	ft_putnbr(int nb, int fd);
+int	ft_putfloat(double n, int fd);
 
 #endif
