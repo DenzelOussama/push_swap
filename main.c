@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 18:06:30 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/25 09:36:56 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/26 11:38:27 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ int	main(int argc, char **argv)
 		{	
 			simple_algo(&result, &p);
 		}
-		ft_pstk(p->a);
+		// ft_pstk(p->a);
 	}
 	return (0);
 }
