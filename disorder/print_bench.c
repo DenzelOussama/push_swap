@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 18:21:30 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/26 19:28:03 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/26 22:54:25 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,10 +59,10 @@ void print_bench(t_hold_list *t, t_container *c)
     int total;
     char *name;
     char *complexity;
-
+    
     if(!t || !t->start || !c )
         return ;
-    disorder = compute_disorder(t->start);
+    disorder = t->disorder;
     total = total_operations(&c->operation);
     name = strategy_name(t);
     complexity = flag_checker(t);

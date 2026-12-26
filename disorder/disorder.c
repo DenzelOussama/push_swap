@@ -6,11 +6,12 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 00:53:54 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/24 13:20:49 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/26 22:49:40 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
+#include "../ft_printf/ft_printf.h"
 
 double	compute_disorder(t_stack *a)
 {

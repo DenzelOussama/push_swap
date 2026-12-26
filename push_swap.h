@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 00:58:16 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/26 19:28:07 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/26 22:45:19 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,6 +56,7 @@ typedef struct s_hold_list
 	char			*algo_flag;
 	int				is_bench;
 	size_t			size;
+	double			disorder;
 }					t_hold_list;
 
 // operations functions

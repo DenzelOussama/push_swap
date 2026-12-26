@@ -17,7 +17,7 @@ static int	put_fraction(int fr, int fd)
 	int	count;
 	int	digits;
 	int	res;
-	int original;
+	int	original;
 
 	digits = 1;
 	count = 0;
@@ -41,11 +41,11 @@ static int	put_fraction(int fr, int fd)
 
 int	ft_putfloat(double n, int fd)
 {
-	int	integer;
+	int		integer;
 	double	decimal;
-	int	counter;
-	int	res;
-	int	fr;
+	int		counter;
+	int		res;
+	int		fr;
 
 	counter = 0;
 	integer = (int)n;
@@ -60,9 +60,9 @@ int	ft_putfloat(double n, int fd)
 		return (-1);
 	counter++;
 	fr = (int)(decimal * 100);
-	res = put_fraction(fr,fd);
-	if(res == -1)
-		return(-1);
+	res = put_fraction(fr, fd);
+	if (res == -1)
+		return (-1);
 	counter += res;
 	return (counter);
 }
