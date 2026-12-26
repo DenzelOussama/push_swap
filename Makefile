@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+         #
+#    By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/14 10:23:45 by olgarh            #+#    #+#              #
-#    Updated: 2026/12/25 22:22:22 by kbaaalla         ###   ########.fr        #
+#    Updated: 2026/12/26 22:00:00 by olgarh           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -29,7 +29,7 @@ SRCS = operations/init.c operations/push.c \
        algorithms/medium/sort_three.c \
        src/sort_back.c \
        src/utils.c src/ft_change_position.c src/rank.c \
-       algorithms/simple/simple.c
+       algorithms/simple/simple.c algorithms/complex/complex.c
 
 OBJS = $(SRCS:.c=.o)
 

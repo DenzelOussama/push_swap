@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 00:58:16 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/25 15:34:31 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/26 21:54:23 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,6 +92,8 @@ void	ft_print_stack(t_stack *a,int size);
 void 				assign_rank(t_stack *stack);
 
 // algorithms
+void	complex_algo(t_container **p);
+
 int					chunk(t_container *t, int chunk_size);
 int					ft_sqrt(int n);
 int					sort_back(t_container *p);
