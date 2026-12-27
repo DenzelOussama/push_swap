@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   adaptive.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 09:37:55 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/27 11:00:35 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/27 17:34:08 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,6 @@ void adaptive(t_hold_list *t, t_container *p)
     else if(t->disorder >= 0.50)
     {
         t->complexity = "O(n log n)";
-        complex_algo(&p);
+        complex_algo(&p,&t);
     }
 }

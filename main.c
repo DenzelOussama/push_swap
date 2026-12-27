@@ -3,15 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 18:06:30 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/27 10:58:28 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/27 17:30:31 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
 #include "ft_printf/ft_printf.h"
+#include "push_swap.h"
 
 static void	ft_pstk(t_stack *a)
 {
@@ -21,7 +21,6 @@ static void	ft_pstk(t_stack *a)
 		a = a->next;
 	}
 }
-
 
 int	main(int argc, char **argv)
 {
@@ -37,29 +36,34 @@ int	main(int argc, char **argv)
 	ft_init(&head);
 	result = parsing(argc, argv, &head);
 	if (!result)
-		ft_printf(2,"Error\n");
+		ft_printf(2, "Error\n");
 	else
 	{
 		result->disorder = compute_disorder(result->start);
 		tozero(p);
-		if(!ft_strcmp(result->algo_flag,"--medium"))
+		if (!ft_strcmp(result->algo_flag, "--medium"))
 		{
 			tozero(p);
 			p->a = result->start;
-			medium_algo(result,p);
-
+			medium_algo(result, p);
+		}
+		if (!ft_strcmp(result->algo_flag, "--complex"))
+		{
+			tozero(p);
+			p->a = result->start;
+			complex_algo(&p,&result);
 		}
 		else if (!ft_strcmp(result->algo_flag, "--simple"))
 			simple_algo(&result, &p);
 		else if (!ft_strcmp(result->algo_flag, "--adaptive"))
 		{
-			ft_printf(2,"ADAPTIVE disorder: %f\n", result->disorder);
-			adaptive(result,p);
+			ft_printf(2, "ADAPTIVE disorder: %f\n", result->disorder);
+			adaptive(result, p);
 		}
-		else 
-			adaptive(result,p);
-		if(result->is_bench == 1)
-			print_bench(result,p);		
+		else
+			adaptive(result, p);
+		if (result->is_bench == 1)
+			print_bench(result, p);
 		// ft_pstk(p->a);
 	}
 	return (0);

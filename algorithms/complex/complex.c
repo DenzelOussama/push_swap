@@ -6,30 +6,87 @@
 /*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 13:02:53 by olgarh            #+#    #+#             */
-/*   Updated: 2026/12/26 21:59:16 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/27 21:06:06 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../push_swap.h"
 
-// 1. Convert all numbers into sorted indexes (0 to n-1).
-// 2. Start with bit position 0 (rightmost bit).
-// 3. Check the top element of stack A.
-// 4. If its current bit is 0, execute pb.
-// 5. If its current bit is 1, execute ra.
-// 6. Repeat steps 3–5 until all elements have been processed.
-// 7. Execute pa until stack B is empty.
-// 8. Move to the next bit position.
-// 9. Repeat until all bits have been processed.
-// 10. Stack A is now sorted.
-
-void	complex_algo(t_container **p)
+static int	ft_checkifsorted(t_stack *a)
 {
-	t_stack *temp = (*p)->a;
-	assign_rank(temp);
-	while ((*p)->a)
+	while (a->next)
 	{
-		printf("%d\n", (*p)->a->position);
-		(*p)->a = (*p)->a->next;
+		if (a->n > a->next->n)
+			return (0);
+		a = a->next;
 	}
+	return (1);
+}
+
+void	ft_ptstk(t_stack *a)
+{
+	while (a)
+	{
+		printf("%d ", a->n);
+		a = a->next;
+		if (a)
+			printf("-> ");
+	}
+	printf("\n\n");
+}
+void	ft_print_rank(t_stack *s)
+{
+	while (s)
+	{
+		printf("%d ", s->position);
+		s = s->next;
+	}
+}
+
+void	ft_spit_stack(t_container *p, t_hold_list *output)
+{
+	t_stack		*a;
+	t_stack		*temp;
+	int			i;
+	static int	count;
+	int			size;
+
+	// t_stack		**a_holder;
+	i = 0;
+	size = output->size;
+	a = p->a;
+	// printf("stack a before eneting:\n");
+	// ft_ptstk(a);
+	// a_holder = &(p->a);
+	while (size)
+	{
+		// printf("\n%d\n", i++);
+		temp = a->next;
+		if ((a->position >> count) & 1)
+			rotate_operation(p, "ra");
+		else
+			push_operation(p, "pb");
+		if (!temp)
+			break ;
+		a = temp;
+		size--;
+	}
+	// printf("stack b after eneting:\n");
+	// ft_ptstk(p->b);
+	while (p->b)
+		push_operation(p, "pa");
+	count++;
+}
+
+void	complex_algo(t_container **p, t_hold_list **list)
+{
+	assign_rank((*p)->a);
+	while ((*list)->size)
+	{
+		ft_spit_stack(*p, *list);
+		if (ft_checkifsorted((*p)->a))
+			break ;
+		(*list)->size--;
+	}
+	ft_ptstk((*p)->a);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 00:58:16 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/27 10:49:38 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/27 17:31:31 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,7 +101,7 @@ void				simple_algo(t_hold_list **result, t_container **p);
 int					sort_three(t_container *t);
 int					sort_five(t_container *t);
 void medium_algo(t_hold_list *result,t_container *t);
-void complex_algo(t_container **p);
+void complex_algo(t_container **p,t_hold_list **list);
 void adaptive(t_hold_list *t, t_container *p);
 //bench
 void print_bench(t_hold_list *t, t_container *c);
