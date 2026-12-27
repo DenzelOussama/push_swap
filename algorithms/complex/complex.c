@@ -6,34 +6,12 @@
 /*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 13:02:53 by olgarh            #+#    #+#             */
-/*   Updated: 2026/12/27 21:06:06 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/27 23:05:38 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../push_swap.h"
 
-static int	ft_checkifsorted(t_stack *a)
-{
-	while (a->next)
-	{
-		if (a->n > a->next->n)
-			return (0);
-		a = a->next;
-	}
-	return (1);
-}
-
-void	ft_ptstk(t_stack *a)
-{
-	while (a)
-	{
-		printf("%d ", a->n);
-		a = a->next;
-		if (a)
-			printf("-> ");
-	}
-	printf("\n\n");
-}
 void	ft_print_rank(t_stack *s)
 {
 	while (s)
@@ -80,13 +58,13 @@ void	ft_spit_stack(t_container *p, t_hold_list *output)
 
 void	complex_algo(t_container **p, t_hold_list **list)
 {
+	int amount = (*list)->size;
 	assign_rank((*p)->a);
-	while ((*list)->size)
+	while (amount)
 	{
 		ft_spit_stack(*p, *list);
 		if (ft_checkifsorted((*p)->a))
 			break ;
-		(*list)->size--;
+		amount--;
 	}
-	ft_ptstk((*p)->a);
 }

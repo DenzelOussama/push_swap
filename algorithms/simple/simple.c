@@ -6,7 +6,7 @@
 /*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 21:11:47 by olgarh            #+#    #+#             */
-/*   Updated: 2026/12/26 12:28:37 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/27 22:49:59 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,16 +30,7 @@ static t_stack	*ft_find_min(t_stack *a)
 	}
 	return (output);
 }
-static int	ft_checkifsorted(t_stack *a)
-{
-	while (a->next)
-	{
-		if (a->n > a->next->n)
-			return (0);
-		a = a->next;
-	}
-	return (1);
-}
+
 
 void	simple_algo(t_hold_list **result, t_container **p)
 {

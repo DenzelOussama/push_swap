@@ -6,7 +6,7 @@
 /*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 00:58:16 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/27 17:31:31 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/27 22:50:32 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,10 +88,13 @@ ssize_t				ft_newatoi(const char *nptr);
 
 // update positions:
 void				ft_change_position(t_stack *stack);
-void	ft_print_stack(t_stack *a,int size);
+void	ft_print_stack(t_stack *a);
 
 //assign rank funct
 void 				assign_rank(t_stack *stack);
+
+int	ft_checkifsorted(t_stack *a);
+
 
 // algorithms
 int					chunk(t_container *t, int chunk_size);
@@ -102,7 +105,7 @@ int					sort_three(t_container *t);
 int					sort_five(t_container *t);
 void medium_algo(t_hold_list *result,t_container *t);
 void complex_algo(t_container **p,t_hold_list **list);
-void adaptive(t_hold_list *t, t_container *p);
+void adaptive(t_hold_list **t, t_container **p);
 //bench
 void print_bench(t_hold_list *t, t_container *c);
 #endif

@@ -6,7 +6,7 @@
 /*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 18:06:30 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/27 21:30:53 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/27 23:18:16 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,27 +39,31 @@ int	main(int argc, char **argv)
 		ft_printf(2, "Error\n");
 	else
 	{
+		if (ft_checkifsorted(result->start))
+			return (0);
 		result->disorder = compute_disorder(result->start);
 		tozero(p);
+		printf("%f\n", result->disorder);
 		if (!ft_strcmp(result->algo_flag, "--medium"))
 		{
 			tozero(p);
 			p->a = result->start;
 			medium_algo(result, p);
 		}
-		if (!ft_strcmp(result->algo_flag, "--complex"))
+		else if (!ft_strcmp(result->algo_flag, "--complex"))
 		{
 			tozero(p);
 			p->a = result->start;
-			complex_algo(&p,&result);
+			complex_algo(&p, &result);
 		}
 		else if (!ft_strcmp(result->algo_flag, "--simple"))
 			simple_algo(&result, &p);
 		else if (!ft_strcmp(result->algo_flag, "--adaptive"))
-			adaptive(result, p);
-		if(result->is_bench == 1)
-			print_bench(result,p);		
-		// ft_pstk(p->a);
+			adaptive(&result, &p);
+			
+		if (result->is_bench == 1)
+			print_bench(result, p);
+		ft_print_stack(result->start);
 	}
 	return (0);
 }
