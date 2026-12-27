@@ -6,12 +6,12 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 18:06:30 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/26 23:05:50 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/27 10:58:28 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include <stdio.h>
+#include "ft_printf/ft_printf.h"
 
 static void	ft_pstk(t_stack *a)
 {
@@ -37,34 +37,29 @@ int	main(int argc, char **argv)
 	ft_init(&head);
 	result = parsing(argc, argv, &head);
 	if (!result)
-		printf("Error\n");
+		ft_printf(2,"Error\n");
 	else
 	{
 		result->disorder = compute_disorder(result->start);
+		tozero(p);
 		if(!ft_strcmp(result->algo_flag,"--medium"))
 		{
 			tozero(p);
 			p->a = result->start;
-			assign_rank(p->a);
-			if (result->size == 3)
-			{
-				chunk(p, ft_sqrt(result->size));
-			}
-			else if (result->size == 5)
-			{
-				chunk(p, ft_sqrt(result->size));
-			}
-			else
-			{
-				chunk(p, ft_sqrt(result->size));
-				sort_back(p);
-			}
+			medium_algo(result,p);
 
 		}
 		else if (!ft_strcmp(result->algo_flag, "--simple"))
 			simple_algo(&result, &p);
+		else if (!ft_strcmp(result->algo_flag, "--adaptive"))
+		{
+			ft_printf(2,"ADAPTIVE disorder: %f\n", result->disorder);
+			adaptive(result,p);
+		}
+		else 
+			adaptive(result,p);
 		if(result->is_bench == 1)
-			print_bench(result,p);
+			print_bench(result,p);		
 		// ft_pstk(p->a);
 	}
 	return (0);

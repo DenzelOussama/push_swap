@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 11:59:30 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/25 15:35:06 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/27 09:59:28 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,4 +71,11 @@ int	chunk(t_container *t, int chunk_size)
 		chunk += chunk_size;
 	}
 	return (1);
+}
+
+void medium_algo(t_hold_list *result,t_container *t)
+{
+	assign_rank(t->a);
+	chunk(t,ft_sqrt(result->size));
+	sort_back(t);
 }
