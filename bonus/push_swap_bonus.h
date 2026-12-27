@@ -1,0 +1,67 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push_swap_bonus.h                                  :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/27 16:08:35 by kbaaalla          #+#    #+#             */
+/*   Updated: 2026/12/27 18:42:23 by kbaaalla         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef PUSH_SWAP_BONUS_H
+# define PUSH_SWAP_BONUS_H
+# include <stdlib.h>
+
+typedef struct s_operations
+{
+	int				pa;
+	int				pb;
+	int				sa;
+	int				ss;
+	int				sb;
+	int				rr;
+	int				rb;
+	int				ra;
+	int				rra;
+	int				rrb;
+	int				rrr;
+}					t_op;
+
+// Doubly linked list
+typedef struct s_stack
+{
+	struct s_stack	*next;
+	struct s_stack	*prev;
+	int				n;
+	int				position;
+}					t_stack;
+
+// that's a container (two stacks & ops )
+typedef struct s_container
+{
+	t_stack			*a;
+	t_stack			*b;
+	t_op			operation;
+}					t_container;
+
+typedef struct s_hold_list
+{
+	t_stack			*start;
+	t_stack			*tail;
+	char			*algo_flag;
+	int				is_bench;
+	size_t			size;
+	double			disorder;
+	char			*complexity;
+}					t_hold_list;
+
+t_hold_list			*parsing(int argc, char **argv, t_hold_list **head);
+t_stack				*ft_lstnew(int nb);
+t_stack				*ft_lstlast(t_stack *lst);
+void				ft_lstadd_back(t_stack **lst, t_stack *new);
+ssize_t				ft_atoi(const char *nptr);
+int					ft_check_duplicate(t_stack *head, int nb);
+int					ft_check_number(char *str);
+#endif
