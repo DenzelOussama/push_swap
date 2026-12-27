@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 18:06:30 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/27 10:58:28 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/27 14:38:25 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,10 +52,7 @@ int	main(int argc, char **argv)
 		else if (!ft_strcmp(result->algo_flag, "--simple"))
 			simple_algo(&result, &p);
 		else if (!ft_strcmp(result->algo_flag, "--adaptive"))
-		{
-			ft_printf(2,"ADAPTIVE disorder: %f\n", result->disorder);
 			adaptive(result,p);
-		}
 		else 
 			adaptive(result,p);
 		if(result->is_bench == 1)
