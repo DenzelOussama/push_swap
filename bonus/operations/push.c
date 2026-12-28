@@ -6,11 +6,11 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 17:26:00 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/28 16:11:41 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/28 17:27:45 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap_bonus.h"
+#include "../push_swap_bonus.h"
 
 static void	remove_head(t_stack **s, t_stack *save)
 {

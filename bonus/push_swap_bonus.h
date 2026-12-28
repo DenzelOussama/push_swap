@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 16:08:35 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/28 17:08:57 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/28 17:25:31 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,11 +74,13 @@ void				ft_bzero(void *s, size_t n);
 void				*ft_memset(void *s, int c, size_t n);
 void				tozero(t_container *c);
 int					ft_strcmp(char *s1, char *s2);
-size_t ft_strlen(char *str);
-char	**ft_split(char const *s, char c);
+size_t				ft_strlen(char *str);
+char				**ft_split(char const *s, char c);
+unsigned int	ft_lstsize(t_stack *lst);
+char	*ft_substr(char const *s, unsigned int start, size_t len);
 
 // validations
-int	validate_instructions(char *line);
-void execute_instructions(t_container *t, char *line);
-void	checker(t_container *t);
+int					validate_instructions(char *line);
+void				execute_instructions(t_container *t, char *line);
+void				checker(t_container *t);
 #endif

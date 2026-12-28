@@ -6,11 +6,11 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 17:20:46 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/28 16:11:08 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/28 17:27:58 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap_bonus.h"
+#include "../push_swap_bonus.h"
 
 static int	swap(t_stack *x)
 {

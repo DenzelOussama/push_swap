@@ -6,18 +6,20 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/28 16:36:32 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/28 16:37:42 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/28 17:24:12 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap_bonus.h"
 
-size_t ft_strlen(char *str)
+size_t	ft_strlen(char *str)
 {
-    size_t i;
-    if(!str)
-        return (0);
-    while(str[i])
-        i++;
-    return(i);
+	size_t	i;
+
+	i = 0;
+	if (!str)
+		return (0);
+	while (str[i])
+		i++;
+	return (i);
 }

@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/28 16:57:13 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/28 16:57:25 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/28 17:19:43 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,8 +78,8 @@ static char	**ft_store_word(const char *st, char c, char **str, int n)
 
 char	**ft_split(char const *s, char c)
 {
-	int words;
-	char **str;
+	int		words;
+	char	**str;
 
 	if (!s)
 		return (NULL);
