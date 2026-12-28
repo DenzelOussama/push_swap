@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 17:20:46 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/28 10:52:49 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/28 16:11:08 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,6 @@ static int	swap_both(t_container *stacks)
 	if (!a && !b)
 		return (0);
 	stacks->operation.ss++;
-	write(1, "ss\n", 3);
 	return (1);
 }
 
@@ -47,7 +46,6 @@ int	swap_operation(t_container *stacks, char *op)
 		if (swap(stacks->a))
 		{
 			stacks->operation.sa++;
-			write(1, "sa\n", 3);
 			return (1);
 		}
 	}
@@ -56,7 +54,6 @@ int	swap_operation(t_container *stacks, char *op)
 		if (swap(stacks->b))
 		{
 			stacks->operation.sb++;
-			write(1, "sb\n", 3);
 			return (1);
 		}
 	}

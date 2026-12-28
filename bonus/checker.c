@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 16:31:19 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/28 14:10:50 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/28 16:53:57 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,27 +74,7 @@ static int	ft_parse_arg(char *arg, t_hold_list **head, int *count)
 	return (1);
 }
 
-t_hold_list	*parsing(int argc, char **argv, t_hold_list **head)
-{
-	int	i;
-	int	count;
-
-	if (!argv || !head || !*head)
-		return (NULL);
-	i = 1;
-	count = 0;
-	while (i < argc)
-	{
-		if (!ft_parse_arg(argv[i], head, &count))
-			return (NULL);
-		i++;
-	}
-	if (count < 1)
-		return (NULL);
-	(*head)->tail = ft_lstlast((*head)->start);
-	(*head)->size = ft_lstsize((*head)->start);
-	return (*head);
-}
+cccc
 
 void	checker(t_container *t)
 {
@@ -104,7 +84,12 @@ void	checker(t_container *t)
 	while (line)
 	{
 		if(validate_instructions(line) == 0)
-			write(2,"Erorr\n",6);
+		{
+			write(2,"Error\n",6);
+			free(line);
+			return ;
+		}
+		
 		free(line);
 		line = get_next_line(0);
 	}

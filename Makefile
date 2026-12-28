@@ -6,7 +6,7 @@
 #    By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/14 10:23:45 by olgarh            #+#    #+#              #
-#    Updated: 2026/12/28 13:48:23 by kbaaalla         ###   ########.fr        #
+#    Updated: 2026/12/28 17:05:53 by kbaaalla         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -36,6 +36,7 @@ SRCS = operations/init.c operations/push.c \
        algorithms/simple/simple.c algorithms/complex/complex.c
 
 BONUS_SRCS =  bonus/main.c bonus/checker.c  bonus/checker_execute.c bonus/checker_utils.c \
+              bonus/ft_strlen.c bonus/ft_split.c \
               bonus/ft_atoi.c bonus/ft_strcmp.c bonus/ft_lstadd_back.c bonus/ft_lstlast.c bonus/ft_lstnew.c \
               bonus/GNL/get_next_line.c bonus/GNL/get_next_line_utils.c \
               bonus/operations/init.c bonus/operations/push.c bonus/operations/reverse_rotate.c \
@@ -61,6 +62,8 @@ $(BONUS_NAME): $(BONUS_OBJS)
 bonus/%.o: bonus/%.c bonus/push_swap_bonus.h
 	$(CC) $(CFLAGS) -c $< -o $@
 
+bonus/GNL/%.o: bonus/GNL/%.c bonus/GNL/get_next_line.h
+	$(CC) $(CFLAGS) -c $< -o $@
 clean:
 	rm -f $(OBJS) $(BONUS_OBJS)
 

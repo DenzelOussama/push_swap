@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 18:34:47 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/28 10:17:14 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/28 16:56:11 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,7 +75,7 @@ int	read_to_list(int fd, t_list **str, size_t buffer_size)
 	t_list	*node;
 	ssize_t	r;
 
-	last = ft_lstlast(*str);
+	last = ft_lstlastt(*str);
 	while (!has_newline(last))
 	{
 		node = new_node(buffer_size);

@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 17:26:00 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/28 10:52:40 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/28 16:11:41 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,6 @@ int	push_operation(t_container *stacks, char *op)
 		if (push(&stacks->b, &stacks->a) == 1)
 		{
 			stacks->operation.pa++;
-			write(1, "pa\n", 3);
 			return (1);
 		}
 	}
@@ -53,7 +52,6 @@ int	push_operation(t_container *stacks, char *op)
 		if (push(&stacks->a, &stacks->b) == 1)
 		{
 			stacks->operation.pb++;
-			write(1, "pb\n", 3);
 			return (1);
 		}
 	}
