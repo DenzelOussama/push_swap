@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 16:08:35 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/27 18:42:23 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/28 14:07:45 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,4 +64,18 @@ void				ft_lstadd_back(t_stack **lst, t_stack *new);
 ssize_t				ft_atoi(const char *nptr);
 int					ft_check_duplicate(t_stack *head, int nb);
 int					ft_check_number(char *str);
+// operations
+int					swap_operation(t_container *stacks, char *op);
+int					rotate_operation(t_container *stacks, char *op);
+int					reverse_rotate_operation(t_container *stacks, char *op);
+int					push_operation(t_container *stacks, char *op);
+void				ft_lstadd_front(t_stack **lst, t_stack *new);
+void				ft_bzero(void *s, size_t n);
+void				*ft_memset(void *s, int c, size_t n);
+void				tozero(t_container *c);
+int					ft_strcmp(char *s1, char *s2);
+
+
+// validations
+int	validate_instructions(char *line);
 #endif
