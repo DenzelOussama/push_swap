@@ -14,10 +14,10 @@
 
 char	*ft_substr(char const *s, unsigned int start, size_t len)
 {
-	char *str;
-	char *p;
-	size_t i;
-	size_t slen;
+	char	*str;
+	char	*p;
+	size_t	i;
+	size_t	slen;
 
 	if (!s)
 		return (NULL);

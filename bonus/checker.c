@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 16:31:19 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/28 17:23:41 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/28 19:35:53 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,7 +96,7 @@ t_hold_list	*parsing(int argc, char **argv, t_hold_list **head)
 	return (*head);
 }
 
-void	checker(t_container *t)
+int	checker(t_container *t)
 {
 	char	*line;
 
@@ -107,10 +107,11 @@ void	checker(t_container *t)
 		{
 			write(2, "Error\n", 6);
 			free(line);
-			return ;
+			return (0);
 		}
-		execute_instructions(t,line);
+		execute_instructions(t, line);
 		free(line);
 		line = get_next_line(0);
 	}
+	return (1);
 }

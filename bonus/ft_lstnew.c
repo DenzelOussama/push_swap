@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 18:10:45 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/27 18:31:17 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/28 19:30:14 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,6 @@ t_stack	*ft_lstnew(int nb)
 	if (!new_node)
 		return (NULL);
 	new_node->n = nb;
-	new_node->position = 0;
 	new_node->next = NULL;
 	new_node->prev = NULL;
 	return (new_node);

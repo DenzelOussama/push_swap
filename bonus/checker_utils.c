@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 16:31:55 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/28 14:03:13 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/28 22:14:31 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,4 +74,11 @@ int	validate_instructions(char *line)
 	else if (ft_strcmp(line, "rrr\n") == 0 || ft_strcmp(line, "rrr") == 0)
 		return (1);
 	return (0);
+}
+
+void	ft_init(t_hold_list **head)
+{
+	(*head)->start = NULL;
+	(*head)->tail = NULL;
+	(*head)->size = 0;
 }
