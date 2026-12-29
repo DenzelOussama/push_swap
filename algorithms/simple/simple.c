@@ -6,7 +6,7 @@
 /*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 21:11:47 by olgarh            #+#    #+#             */
-/*   Updated: 2026/12/27 22:49:59 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/28 14:04:22 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ static t_stack	*ft_find_min(t_stack *a)
 }
 
 
-void	simple_algo(t_hold_list **result, t_container **p)
+t_stack *simple_algo(t_hold_list **result, t_container **p)
 {
 	int		many_indexes;
 	t_stack	*min_ptr;
@@ -41,7 +41,7 @@ void	simple_algo(t_hold_list **result, t_container **p)
 	(*p)->b = NULL;
 	many_indexes = (*result)->size;
 	if (ft_checkifsorted((*p)->a))
-		return ;
+		return NULL ;
 	while (many_indexes)
 	{
 		min_ptr = ft_find_min((*p)->a);
@@ -73,4 +73,5 @@ void	simple_algo(t_hold_list **result, t_container **p)
 		push_operation(*p, "pa");
 		(*result)->size -= 1;
 	}
+	return((*p)->a);
 }

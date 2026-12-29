@@ -6,7 +6,7 @@
 /*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 18:06:30 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/27 23:18:16 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/29 00:46:55 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,8 +26,8 @@ int	main(int argc, char **argv)
 {
 	t_hold_list *head;
 	t_hold_list *result;
-	// t_container container;
 	t_container *p;
+	t_stack *s;
 
 	p = malloc(sizeof(t_container));
 	head = malloc(sizeof(t_hold_list));
@@ -43,27 +43,26 @@ int	main(int argc, char **argv)
 			return (0);
 		result->disorder = compute_disorder(result->start);
 		tozero(p);
+		p->a = result->start;
+		s = result->start;
 		printf("%f\n", result->disorder);
+		if(result->size >=3)
+			sort_three(p);
+		else if(result->size>=5)
+			sort_five(p);
 		if (!ft_strcmp(result->algo_flag, "--medium"))
-		{
-			tozero(p);
-			p->a = result->start;
 			medium_algo(result, p);
-		}
 		else if (!ft_strcmp(result->algo_flag, "--complex"))
-		{
-			tozero(p);
-			p->a = result->start;
-			complex_algo(&p, &result);
-		}
+			s = complex_algo(&p, &result);
 		else if (!ft_strcmp(result->algo_flag, "--simple"))
-			simple_algo(&result, &p);
+			s = simple_algo(&result, &p);
 		else if (!ft_strcmp(result->algo_flag, "--adaptive"))
-			adaptive(&result, &p);
+			s = adaptive(&result, &p);
+
+		ft_print_stack(p->a);
 			
 		if (result->is_bench == 1)
 			print_bench(result, p);
-		ft_print_stack(result->start);
 	}
 	return (0);
 }
