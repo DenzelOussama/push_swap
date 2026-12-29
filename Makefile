@@ -6,7 +6,7 @@
 #    By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/14 10:23:45 by olgarh            #+#    #+#              #
-#    Updated: 2026/12/29 12:42:39 by kbaaalla         ###   ########.fr        #
+#    Updated: 2026/12/29 19:13:47 by kbaaalla         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -37,6 +37,7 @@ SRCS = operations/init.c operations/push.c \
 
 BONUS_SRCS =  bonus/main.c bonus/checker.c  bonus/checker_execute.c bonus/checker_utils.c \
               bonus/GNL/get_next_line.c bonus/GNL/get_next_line_utils.c \
+              bonus/ft_split.c bonus/helpers1.c \
               bonus/operations/init.c bonus/operations/push.c bonus/operations/reverse_rotate.c \
               bonus/operations/rotate.c bonus/operations/swap.c       
               
@@ -55,7 +56,7 @@ $(NAME): $(OBJS)
 bonus: $(BONUS_NAME)
 
 $(BONUS_NAME): $(BONUS_OBJS)
-	$(CC) $(CFLAGS) $(BONUS_OBJS) bonus/libft_bonus.a -o $(BONUS_NAME)
+	$(CC) $(CFLAGS) $(BONUS_OBJS) -o $(BONUS_NAME)
 
 bonus/%.o: bonus/%.c bonus/push_swap_bonus.h
 	$(CC) $(CFLAGS) -c $< -o $@
