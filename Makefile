@@ -6,7 +6,7 @@
 #    By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/14 10:23:45 by olgarh            #+#    #+#              #
-#    Updated: 2026/12/27 10:17:13 by kbaaalla         ###   ########.fr        #
+#    Updated: 2026/12/28 18:59:15 by kbaaalla         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -14,6 +14,7 @@ NAME = pushswap.a
 
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
+BONUS_NAME = checker
 
 SRCS = operations/init.c operations/push.c \
        operations/reverse_rotate.c operations/rotate.c \
@@ -34,8 +35,16 @@ SRCS = operations/init.c operations/push.c \
        algorithms/adaptive/adaptive.c \
        algorithms/simple/simple.c algorithms/complex/complex.c
 
+BONUS_SRCS =  bonus/main.c bonus/checker.c  bonus/checker_execute.c bonus/checker_utils.c \
+              bonus/ft_strlen.c bonus/ft_split.c bonus/ft_lstsize.c bonus/ft_substr.c bonus/ft_calloc.c \
+              bonus/ft_atoi.c bonus/ft_strcmp.c bonus/ft_lstadd_back.c bonus/ft_lstlast.c bonus/ft_lstnew.c \
+              bonus/GNL/get_next_line.c bonus/GNL/get_next_line_utils.c \
+              bonus/operations/init.c bonus/operations/push.c bonus/operations/reverse_rotate.c \
+              bonus/operations/rotate.c bonus/operations/swap.c       
+              
 
 OBJS = $(SRCS:.c=.o)
+BONUS_OBJS = $(BONUS_SRCS:.c=.o)
 
 all: $(NAME)
 
@@ -45,14 +54,24 @@ $(NAME): $(OBJS)
 %.o: %.c push_swap.h
 	$(CC) -c $(CFLAGS) $< -o $@
 
+bonus: $(BONUS_NAME)
+
+$(BONUS_NAME): $(BONUS_OBJS)
+	$(CC) $(CFLAGS) $(BONUS_OBJS) -o $(BONUS_NAME)
+
+bonus/%.o: bonus/%.c bonus/push_swap_bonus.h
+	$(CC) $(CFLAGS) -c $< -o $@
+
+bonus/GNL/%.o: bonus/GNL/%.c bonus/GNL/get_next_line.h
+	$(CC) $(CFLAGS) -c $< -o $@
 clean:
-	rm -f $(OBJS)
+	rm -f $(OBJS) $(BONUS_OBJS)
 
 fclean: clean
-	rm -f $(NAME)
+	rm -f $(NAME) $(BONUS_NAME)
 
 re: fclean all
 
 .SECONDARY: $(OBJS)
 
-.PHONY: all re clean fclean
+.PHONY: all re clean fclean bonus

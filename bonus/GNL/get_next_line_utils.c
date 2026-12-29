@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 18:34:43 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/28 10:17:46 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/28 16:56:05 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,7 @@ char	*make_line(t_list *str)
 	return (line[cw] = '\0', line);
 }
 
-t_list	*ft_lstlast(t_list *lst)
+t_list	*ft_lstlastt(t_list *lst)
 {
 	if (!lst)
 		return (NULL);
@@ -98,7 +98,7 @@ int	clean_list(t_list **str)
 
 	if (!str || !*str)
 		return (1);
-	last = ft_lstlast(*str);
+	last = ft_lstlastt(*str);
 	i = 0;
 	while (last->content[i] != '\n' && last->content[i] != '\0')
 		i++;

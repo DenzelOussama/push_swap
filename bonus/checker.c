@@ -6,25 +6,12 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 16:31:19 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/27 18:34:48 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/28 19:35:53 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "GNL/get_next_line.h"
 #include "push_swap_bonus.h"
-
-static void	ft_normalize_spaces(char *s)
-{
-	int	i;
-
-	i = 0;
-	while (s[i])
-	{
-		if (s[i] == '\t' || s[i] == '\n' || s[i] == '\v' || s[i] == '\f'
-			|| s[i] == '\r')
-			s[i] = ' ';
-		i++;
-	}
-}
 
 static void	ft_free_split(char **split)
 {
@@ -68,7 +55,6 @@ static int	ft_parse_arg(char *arg, t_hold_list **head, int *count)
 
 	if (!arg || !head || !*head || !count)
 		return (0);
-	ft_normalize_spaces(arg);
 	result = ft_split(arg, ' ');
 	if (!result)
 		return (0);
@@ -108,4 +94,24 @@ t_hold_list	*parsing(int argc, char **argv, t_hold_list **head)
 	(*head)->tail = ft_lstlast((*head)->start);
 	(*head)->size = ft_lstsize((*head)->start);
 	return (*head);
+}
+
+int	checker(t_container *t)
+{
+	char	*line;
+
+	line = get_next_line(0);
+	while (line)
+	{
+		if (validate_instructions(line) == 0)
+		{
+			write(2, "Error\n", 6);
+			free(line);
+			return (0);
+		}
+		execute_instructions(t, line);
+		free(line);
+		line = get_next_line(0);
+	}
+	return (1);
 }
