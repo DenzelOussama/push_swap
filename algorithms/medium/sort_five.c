@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/25 15:13:52 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/25 15:32:58 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/29 22:03:10 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,29 +33,23 @@ static int	find_rank_index(t_container *t, int rank)
 
 static int	to_top_helper(t_container *t, int index)
 {
-	int	rotations;
-	int	size;
+	int		rotations;
+	char	*op;
 
-	size = ft_lstsize(t->a);
-	if (index <= size / 2)
+	if (!t || !t->a || t->size <= 0 || index < 0 || index >= t->size)
+		return (0);
+	rotations = index;
+	op = "ra";
+	if (index > t->size / 2)
 	{
-		rotations = index;
-		while (rotations > 0)
-		{
-			if (!rotate_operation(t, "ra"))
-				return (0);
-			rotations--;
-		}
+		rotations = t->size - index;
+		op = "rra";
 	}
-	else if (index > size / 2)
+	while (rotations > 0)
 	{
-		rotations = size - index;
-		while (rotations > 0)
-		{
-			if (!reverse_rotate_operation(t, "rra"))
-				return (0);
-			rotations--;
-		}
+		if (!rotate_operation(t, op))
+			return (0);
+		rotations--;
 	}
 	return (1);
 }
@@ -72,23 +66,23 @@ static int	bring_rank_to_top(t_container *t, int rank)
 	return (to_top_helper(t, index));
 }
 
-int	sort_five(t_container *t)
+int	sort_five(t_container *c)
 {
-	if (!t || ft_lstsize(t->a) != 5 || t->b)
+	if (!c || !c->a || c->size != 5 || c->b)
 		return (0);
-	if (!bring_rank_to_top(t, 0))
+	if (!bring_rank_to_top(c, 0))
 		return (0);
-	if (!push_operation(t, "pb"))
+	if (!push_operation(c, "pb"))
 		return (0);
-	if (!bring_rank_to_top(t, 1))
+	if (!bring_rank_to_top(c, 1))
 		return (0);
-	if (!push_operation(t, "pb"))
+	if (!push_operation(c, "pb"))
 		return (0);
-	if (!sort_three(t))
+	if (!sort_three(c))
 		return (0);
-	if (!push_operation(t, "pa"))
+	if (!push_operation(c, "pa"))
 		return (0);
-	if (!push_operation(t, "pa"))
+	if (!push_operation(c, "pa"))
 		return (0);
 	return (1);
 }

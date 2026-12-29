@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 11:59:30 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/27 09:59:28 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/29 22:02:55 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,17 +44,17 @@ static int	process_chunk(t_container *t, int chunk, int *size, int *checked)
 	return (rotate_chunk(t, size, checked));
 }
 
-int	chunk(t_container *t, int chunk_size)
+static int	chunk(t_container *t, int chunk_size)
 {
 	int	chunk;
 	int	size;
 	int	checked;
 	int	to_check;
 
-	if (!t || chunk_size <= 0)
+	if (!t || !t->a || chunk_size <= 0)
 		return (0);
 	chunk = chunk_size - 1;
-	size = ft_lstsize(t->a);
+	size = t->size;
 	if (size == 3)
 		return (sort_three(t));
 	if (size == 5)
@@ -73,9 +73,12 @@ int	chunk(t_container *t, int chunk_size)
 	return (1);
 }
 
-void medium_algo(t_hold_list *result,t_container *t)
+void	medium_algo(t_container *t)
 {
+	if (!t || !t->a || t->size <= 0)
+		return ;
 	assign_rank(t->a);
-	chunk(t,ft_sqrt(result->size));
+	if (!chunk(t, ft_sqrt(t->size)))
+		return ;
 	sort_back(t);
 }
