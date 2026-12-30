@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 00:38:56 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/26 17:56:50 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/29 23:53:42 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,35 +34,44 @@ static int	checker(int fd, va_list *ap, const char s)
 	return (counter);
 }
 
-int	ft_printf(int fd, const char *format, ...)
+static int	help(const char *format, va_list *arg, int fd)
 {
-	va_list	arg;
-	int		index;
-	int		counter;
-	int		res;
+	int	index;
+	int	counter;
+	int	res;
 
-	counter = 0;
 	index = -1;
-	if (write(fd, "", 0) == -1 || !format)
-		return (-1);
-	va_start(arg, format);
+	counter = 0;
 	while (format[++index])
 	{
 		if (format[index] != '%')
 		{
 			if (write(fd, &format[index], 1) != 1)
-				return (va_end(arg), -1);
+				return (-1);
 			counter++;
 		}
-		else if (format[index] == '%' && format[index + 1])
+		else if (format[index + 1])
 		{
-			res = checker(fd, &arg, format[index++ + 1]);
-			if (res == -1)
-				return (va_end(arg), -1);
+			res = checker(fd, arg, format[++index]);
+			if (res < 0)
+				return (-1);
 			counter += res;
 		}
-		else if (format[index] == '%' && format[index + 1] == '\0')
-			return (va_end(arg), -1);
+		else
+			return (-1);
 	}
-	return (va_end(arg), counter);
+	return (counter);
+}
+
+int	ft_printf(int fd, const char *format, ...)
+{
+	va_list	arg;
+	int		counter;
+
+	if (write(fd, "", 0) == -1 || !format)
+		return (-1);
+	va_start(arg, format);
+	counter = help(format, &arg, fd);
+	va_end(arg);
+	return (counter);
 }

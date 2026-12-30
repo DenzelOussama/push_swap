@@ -6,7 +6,7 @@
 /*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 18:06:30 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/29 01:34:03 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/30 11:35:39 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,15 +53,16 @@ int	main(int argc, char **argv)
 		if (!ft_strcmp(result->algo_flag, "--medium"))
 			medium_algo(result, p);
 		else if (!ft_strcmp(result->algo_flag, "--complex"))
-			s = complex_algo(&p, &result);
+			complex_algo(&p, &result);
 		else if (!ft_strcmp(result->algo_flag, "--simple"))
-			s = simple_algo(&result, &p);
-		else
-			s = adaptive(&result, &p);
+			simple_algo(&result, &p);
+		else if (!ft_strcmp(result->algo_flag, "--adaptive"))
+			adaptive(&result, &p);
 
 		if (result->is_bench == 1)
 			print_bench(result, p);
 		ft_print_stack(p->a);
+
 	}
 	return (0);
 }

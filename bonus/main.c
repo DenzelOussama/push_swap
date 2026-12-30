@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 16:38:06 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/28 22:29:29 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/29 11:11:28 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,18 @@ static void	ft_free_stack(t_stack *stack)
 	}
 }
 
+static void	ft_cleanup(t_container *t, t_hold_list *head)
+{
+	if (t->a)
+		ft_free_stack(t->a);
+	else
+		ft_free_stack(head->start);
+	if (t->b)
+		ft_free_stack(t->b);
+	free(t);
+	free(head);
+}
+
 static int	helper(t_container *t, t_hold_list *head)
 {
 	int	status;
@@ -47,25 +59,11 @@ static int	helper(t_container *t, t_hold_list *head)
 	t->a = head->start;
 	status = checker(t);
 	if (status == 0)
-	{
-		ft_free_stack(t->a);
-		ft_free_stack(t->b);
-		return (free(t), free(head), 0);
-	}
+		return (ft_cleanup(t, head), 0);
 	if (is_sorted(t->a) && !t->b)
-	{
-		ft_free_stack(t->a);
-		ft_free_stack(t->b);
-		free(t);
-		return (free(head), write(1, "OK\n", 3), 0);
-	}
+		return (ft_cleanup(t, head), write(1, "OK\n", 3), 0);
 	else
-	{
-		ft_free_stack(t->a);
-		ft_free_stack(t->b);
-		free(t);
-		return (free(head), write(1, "KO\n", 3), 0);
-	}
+		return (ft_cleanup(t, head), write(1, "KO\n", 3), 0);
 }
 
 int	main(int argc, char **argv)
@@ -81,10 +79,14 @@ int	main(int argc, char **argv)
 	tozero(t);
 	head = malloc(sizeof(t_hold_list));
 	if (!head)
-		return (0);
+		return (free(t), 0);
 	ft_init(&head);
 	if (!parsing(argc, argv, &head))
-		return (write(2, "Error\n", 6), 0);
+	{
+		ft_cleanup(t, head);
+		write(2, "Error\n", 6);
+		return (0);
+	}
 	else
 		helper(t, head);
 	return (0);

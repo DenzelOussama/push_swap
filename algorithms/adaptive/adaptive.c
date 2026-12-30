@@ -6,32 +6,29 @@
 /*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 09:37:55 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/29 00:46:32 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/30 11:38:27 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../ft_printf/ft_printf.h"
 #include "../../push_swap.h"
 
-t_stack	*adaptive(t_hold_list **t, t_container **p)
+void	adaptive(t_container **c)
 {
-	t_stack *s;
-	if (!t || !p)
-		s = NULL ;
-	if ((*t)->disorder < 0.20)
+	if (!c || !*c)
+		return ;
+	if ((*c)->disorder < 0.20)
 	{
-		(*t)->complexity = "O(n²)";
-		s = simple_algo(t, p);
+		(*c)->complexity = "O(n²)";
+		simple_algo(*c);
 	}
-	else if ((*t)->disorder >= 0.20 && (*t)->disorder < 0.50)
+	else if ((*c)->disorder >= 0.20 && (*c)->disorder < 0.50)
 	{
-		(*t)->complexity = "O(n√n)";
-		medium_algo(*t, *p);
+		(*c)->complexity = "O(n√n)";
+		medium_algo(*c);
 	}
-	else if ((*t)->disorder >= 0.50)
+	else if ((*c)->disorder >= 0.50)
 	{
-		(*t)->complexity = "O(n log n)";
-		s = complex_algo(p, t);
+		(*c)->complexity = "O(n log n)";
+		complex_algo(*c);
 	}
-	return (s);
 }

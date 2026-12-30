@@ -6,7 +6,7 @@
 /*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 00:58:16 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/29 00:45:59 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/30 11:34:30 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,11 +102,9 @@ int					sort_back(t_container *p);
 int					sort_three(t_container *t);
 
 int					sort_five(t_container *t);
-// algos:
-t_stack				*simple_algo(t_hold_list **result, t_container **p);
 void				medium_algo(t_hold_list *result, t_container *t);
-t_stack				*complex_algo(t_container **p, t_hold_list **list);
-t_stack				*adaptive(t_hold_list **t, t_container **p);
+void				complex_algo(t_container **p, t_hold_list **list);
+void				adaptive(t_hold_list **t, t_container **p);
 // bench
 void				print_bench(t_hold_list *t, t_container *c);
 #endif

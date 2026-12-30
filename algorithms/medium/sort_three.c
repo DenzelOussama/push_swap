@@ -6,7 +6,7 @@
 /*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/25 10:46:46 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/28 15:37:00 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/30 11:35:57 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,18 +37,20 @@ static int	cases(t_container *t, int first, int second, int third)
 	return (0);
 }
 
-int	sort_three(t_container *t)
+int	sort_three(t_container *c)
 {
 	int	first;
 	int	second;
 	int	third;
 
-	if (!t || ft_lstsize(t->a) != 3)
+	if (!c || !c->a)
 		return (0);
-	first = t->a->position;
-	second = t->a->next->position;
-	third = t->a->next->next->position;
-	if (!cases(t, first, second, third))
+	if (ft_lstsize(c->a) != 3)
+		return (0);
+	first = c->a->position;
+	second = c->a->next->position;
+	third = c->a->next->next->position;
+	if (!cases(c, first, second, third))
 		return (0);
 	return (1);
 }
