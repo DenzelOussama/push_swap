@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   main.c                                             :+:      :+:    :+:   */
+/*   ft_pars_init.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/30 12:44:54 by olgarh            #+#    #+#             */
-/*   Updated: 2026/12/30 22:38:24 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/30 22:49:41 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ static void	ft_run(t_container *c)
 	else if (c->strategy == COMPLEX)
 		complex_algo(c);
 	else
-		adaptive(c);
+		adaptive(&c);
 }
 static void ft_lstclear(t_stack **x)
 {
