@@ -1,18 +1,69 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   helpers1.c                                         :+:      :+:    :+:   */
+/*   ft_libft_fncs.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/29 19:02:43 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/30 12:10:45 by olgarh           ###   ########.fr       */
+/*   Created: 2026/12/30 12:59:03 by olgarh            #+#    #+#             */
+/*   Updated: 2026/12/30 14:04:32 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-ssize_t	ft_atoi(const char *nptr)
+void	ft_lstadd_back(t_stack **lst, t_stack *new)
+{
+	t_stack	*last;
+
+	if (!lst || !new)
+		return ;
+	if (*lst == NULL)
+	{
+		*lst = new;
+		return ;
+	}
+	last = ft_lstlast(*lst);
+	last->next = new;
+	new->prev = last;
+}
+t_stack	*ft_lstlast(t_stack *lst)
+{
+	if (!lst)
+		return (NULL);
+	while (lst->next)
+		lst = lst->next;
+	return (lst);
+}
+t_stack	*ft_lstnew(int nb)
+{
+	t_stack		*new_node;
+	static int	index;
+
+	new_node = malloc(sizeof(t_stack));
+	if (!new_node)
+		return (NULL);
+	new_node->n = nb;
+	new_node->position = index++;
+	new_node->next = NULL;
+	new_node->prev = NULL;
+	return (new_node);
+}
+
+unsigned int	ft_lstsize(t_stack *lst)
+{
+	unsigned int	count;
+
+	count = 0;
+	while (lst != NULL)
+	{
+		count++;
+		lst = lst->next;
+	}
+	return (count);
+}
+
+ssize_t	ft_newatoi(const char *nptr)
 {
 	int		sign;
 	ssize_t	result;
@@ -30,64 +81,9 @@ ssize_t	ft_atoi(const char *nptr)
 	while (*nptr >= '0' && *nptr <= '9')
 	{
 		result = result * 10 + (*nptr - '0');
-		if (sign == 1 && result > 2147483647)
-			return (2147483649L);
-		if (sign == -1 && result > 2147483648L)
-			return (-2147483649L);
+		if (result > 2147483648)
+			return (2147483649 * sign);
 		nptr++;
 	}
 	return (result * sign);
-}
-
-void	*ft_calloc(size_t nmemb, size_t size)
-{
-	void	*p;
-	size_t	count;
-
-	if (nmemb != 0 && (size > ((size_t)-1) / nmemb))
-		return (NULL);
-	count = size * nmemb;
-	p = malloc(count);
-	if (!p)
-		return (NULL);
-	ft_bzero(p, count);
-	return (p);
-}
-
-void	ft_lstadd_back(t_stack **lst, t_stack *new)
-{
-	t_stack	*last;
-
-	if (!lst || !new)
-		return ;
-	if (*lst == NULL)
-	{
-		*lst = new;
-		return ;
-	}
-	last = ft_lstlast(*lst);
-	last->next = new;
-	new->prev = last;
-}
-
-t_stack	*ft_lstlast(t_stack *lst)
-{
-	if (!lst)
-		return (NULL);
-	while (lst->next)
-		lst = lst->next;
-	return (lst);
-}
-
-t_stack	*ft_lstnew(int nb)
-{
-	t_stack	*new_node;
-
-	new_node = malloc(sizeof(t_stack));
-	if (!new_node)
-		return (NULL);
-	new_node->n = nb;
-	new_node->next = NULL;
-	new_node->prev = NULL;
-	return (new_node);
 }

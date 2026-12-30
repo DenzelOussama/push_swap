@@ -3,49 +3,71 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/14 17:20:41 by olgarh            #+#    #+#             */
-/*   Updated: 2026/12/21 09:35:37 by kbaaalla         ###   ########.fr       */
+/*   Created: 2026/12/30 12:44:54 by olgarh            #+#    #+#             */
+/*   Updated: 2026/12/30 15:56:28 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
+#include <stdio.h>
 
+static void	ft_pars_init(t_container *c)
+{
+	c->a = NULL;
+	c->b = NULL;
+	c->strategy = ADAPTIVE;
+	c->is_bench = 0;
+	c->size = 0;
+	c->disorder = 0;
+	c->complexity = NULL;
+	c->operation = (t_op){0};
+}
+static void	ft_run(t_container *c)
+{
+	if (c->strategy == SIMPLE)
+		simple_algo(c);
+	else if (c->strategy == MEDIUM)
+		medium_algo(c);
+	else if (c->strategy == COMPLEX)
+		complex_algo(c);
+	else
+		adaptive(c);
+}
+static void ft_lstclear(t_stack **x)
+{
+    t_stack *temp;
+    while(*x)
+    {
+        temp = (*x)->next;
+        free(*x);
+        *x = temp;
+    }
+}
 int	main(int argc, char **argv)
 {
-	t_hold_list *head;
-	t_stack *temp_prev;
-	t_hold_list *result;
-
-	head = malloc(sizeof(t_hold_list));
-	if (!head)
-		return (1);
-	ft_init(&head);
-	// head->start = NULL;
-	// head->tail = NULL;
-	// head->size = 0;
-	// head->algo_flag = calloc(11, 1);
-	// head->is_bench = 0;
-	result = parsing(argc, argv, &head);
-	if (!result)
-		printf("Error\n");
-	else
+	t_container *c;
+	t_stack *temp;
+	if (argc < 2)
+		return (0);
+    c = malloc(sizeof(t_container));
+    if(!c)
+        return (0);
+	ft_pars_init(c);
+	if (!parsing(argc, argv, &c))
+		ft_printf(2, "Error\n");
+	else if (!ft_checkifsorted(c->a))
 	{
-		temp_prev = result->tail;
-		while (result->start)
-		{
-			printf("using head :%d\n", result->start->n);
-			result->start = result->start->next;
-		}
-		printf("---------testing reading with prev---------\n");
-		while (temp_prev)
-		{
-			printf("using prev :%d\n", temp_prev->n);
-			temp_prev = temp_prev->prev;
-		}
-		printf("is bench: %d\n", head->is_bench);
-		printf("the algo chosen: %s\n", head->algo_flag);
+		c->disorder = compute_disorder(c->a);
+		// printf("%f\n", c->disorder);
+		ft_run(c);
+		// if (c->is_bench == 1)
+		// 	print_bench(c);
 	}
+    //if parsing fails or we free nodes
+	ft_lstclear(&(c->a));
+    free(c->a);
+	ft_lstclear(&(c->b));
 	return (0);
 }
