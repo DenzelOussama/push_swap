@@ -6,7 +6,7 @@
 /*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 18:06:30 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/29 00:46:55 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/29 01:34:03 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,9 +46,9 @@ int	main(int argc, char **argv)
 		p->a = result->start;
 		s = result->start;
 		printf("%f\n", result->disorder);
-		if(result->size >=3)
+		if (result->size >= 3)
 			sort_three(p);
-		else if(result->size>=5)
+		else if (result->size >= 5)
 			sort_five(p);
 		if (!ft_strcmp(result->algo_flag, "--medium"))
 			medium_algo(result, p);
@@ -56,13 +56,12 @@ int	main(int argc, char **argv)
 			s = complex_algo(&p, &result);
 		else if (!ft_strcmp(result->algo_flag, "--simple"))
 			s = simple_algo(&result, &p);
-		else if (!ft_strcmp(result->algo_flag, "--adaptive"))
+		else
 			s = adaptive(&result, &p);
 
-		ft_print_stack(p->a);
-			
 		if (result->is_bench == 1)
 			print_bench(result, p);
+		ft_print_stack(p->a);
 	}
 	return (0);
 }
