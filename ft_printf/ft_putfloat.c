@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 17:04:00 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/26 17:49:27 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/30 00:03:56 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,22 +47,22 @@ int	ft_putfloat(double n, int fd)
 	int		res;
 	int		fr;
 
-	counter = 0;
 	integer = (int)n;
 	decimal = n - integer;
+	counter = (n < 0 && integer == 0);
+	if (counter && write(fd, "-", 1) != 1)
+		return (-1);
 	if (decimal < 0)
 		decimal = -decimal;
 	res = ft_putnbr(integer, fd);
-	if (res == -1)
+	if (res < 0)
 		return (-1);
 	counter += res;
 	if (write(fd, ".", 1) != 1)
 		return (-1);
-	counter++;
 	fr = (int)(decimal * 100);
 	res = put_fraction(fr, fd);
-	if (res == -1)
+	if (res < 0)
 		return (-1);
-	counter += res;
-	return (counter);
+	return (counter + 1 + res);
 }
