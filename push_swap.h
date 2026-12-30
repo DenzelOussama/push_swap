@@ -6,7 +6,7 @@
 /*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 00:58:16 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/30 22:32:03 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/30 22:42:42 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,4 +97,11 @@ void				assign_rank(t_stack *stack);
 /* Benchmark */
 double				compute_disorder(t_stack *a);
 void				print_bench(t_container *c);
+
+int	ft_check_duplicate(t_stack *head, int nb);
+int	ft_check_number(char *str);
+int	ft_check_flag(char **str, int *i, t_container **change);
+int	ft_compare_flag(char *flag, t_container **change);
+size_t	ft_strlen(const char *s);
+
 #endif
