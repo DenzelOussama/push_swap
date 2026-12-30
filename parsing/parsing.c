@@ -6,7 +6,7 @@
 /*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 12:40:44 by olgarh            #+#    #+#             */
-/*   Updated: 2026/12/21 16:10:17 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/30 11:55:01 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -117,7 +117,7 @@ static void	ft_normalize_spaces(char *s)
 	}
 }
 
-static void	ft_free_split(char **split)
+static void	ft_free_split(char **split)``
 {
 	int	i;
 
