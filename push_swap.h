@@ -6,7 +6,7 @@
 /*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 00:58:16 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/30 22:48:02 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/30 23:06:11 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,6 +80,7 @@ unsigned int		ft_lstsize(t_stack *lst);
 void				ft_lstadd_front(t_stack **lst, t_stack *new);
 void				ft_lstadd_back(t_stack **lst, t_stack *new);
 /* Parsing */
+t_container	*parsing(int argc, char **argv, t_container **head);
 int					ft_strcmp(char *s1, char *s2);
 char				**ft_split(char const *s, char c);
 char				*ft_substr(char const *s, unsigned int start, size_t len);
