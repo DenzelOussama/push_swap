@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 17:20:46 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/22 18:09:13 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/30 00:10:12 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,9 @@ static int	swap(t_stack *x)
 	tmp = x->n;
 	x->n = x->next->n;
 	x->next->n = tmp;
+	tmp = x->position;
+	x->position = x->next->position;
+	x->next->position = tmp;
 	return (1);
 }
 
