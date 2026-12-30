@@ -6,63 +6,64 @@
 /*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 18:06:30 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/30 11:35:39 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/30 22:55:31 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf/ft_printf.h"
 #include "push_swap.h"
 
-static void	ft_pstk(t_stack *a)
+static void	ft_pars_init(t_container *c)
 {
-	while (a)
-	{
-		printf("%d ", a->n);
-		a = a->next;
-	}
+	c->a = NULL;
+	c->b = NULL;
+	c->strategy = ADAPTIVE;
+	c->is_bench = 0;
+	c->size = 0;
+	c->disorder = 0;
+	c->complexity = NULL;
+	c->operation = (t_op){0};
 }
+static void	ft_run(t_container *c)
+{
+	if (c->strategy == SIMPLE)
+		simple_algo(c);
+	else if (c->strategy == MEDIUM)
+		medium_algo(c);
+	else if (c->strategy == COMPLEX)
+		complex_algo(c);
+	else
+		adaptive(&c);
+}
+static void ft_lstclear(t_stack **x)
+{
+    t_stack *temp;
+    while(*x)
+    {
+        temp = (*x)->next;
+        free(*x);
+        *x = temp;
+    }
+}
+
 
 int	main(int argc, char **argv)
 {
-	t_hold_list *head;
-	t_hold_list *result;
 	t_container *p;
-	t_stack *s;
+
 
 	p = malloc(sizeof(t_container));
-	head = malloc(sizeof(t_hold_list));
-	if (!head)
+	if (!p)
 		return (1);
-	ft_init(&head);
-	result = parsing(argc, argv, &head);
-	if (!result)
+	ft_pars_init(p);
+	if (!parsing(argc,argv,&p))
 		ft_printf(2, "Error\n");
 	else
 	{
-		if (ft_checkifsorted(result->start))
-			return (0);
-		result->disorder = compute_disorder(result->start);
-		tozero(p);
-		p->a = result->start;
-		s = result->start;
-		printf("%f\n", result->disorder);
-		if (result->size >= 3)
-			sort_three(p);
-		else if (result->size >= 5)
-			sort_five(p);
-		if (!ft_strcmp(result->algo_flag, "--medium"))
-			medium_algo(result, p);
-		else if (!ft_strcmp(result->algo_flag, "--complex"))
-			complex_algo(&p, &result);
-		else if (!ft_strcmp(result->algo_flag, "--simple"))
-			simple_algo(&result, &p);
-		else if (!ft_strcmp(result->algo_flag, "--adaptive"))
-			adaptive(&result, &p);
-
-		if (result->is_bench == 1)
-			print_bench(result, p);
-		ft_print_stack(p->a);
-
+		ft_run(p);
+		if (p->is_bench == 1)
+			print_bench(p);
 	}
+	ft_lstclear(&(p->a));
 	return (0);
 }
