@@ -6,7 +6,7 @@
 /*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 21:11:47 by olgarh            #+#    #+#             */
-/*   Updated: 2026/12/28 14:04:22 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/30 11:40:01 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,64 +14,55 @@
 
 static t_stack	*ft_find_min(t_stack *a)
 {
-	int		min;
-	t_stack	*output;
+	t_stack	*min;
 
-	min = 2147483647;
-	output = NULL;
+	min = a;
 	while (a)
 	{
-		if (a->n <= min)
-		{
-			output = a;
-			min = a->n;
-		}
+		if (a->n < min->n)
+			min = a;
 		a = a->next;
 	}
-	return (output);
+	return (min);
 }
 
-
-t_stack *simple_algo(t_hold_list **result, t_container **p)
+static void	ft_to_front(t_container *p, int index, int size)
 {
-	int		many_indexes;
-	t_stack	*min_ptr;
+	if (index <= size / 2)
+	{
+		while (index > 0 && !ft_checkifsorted(p->a))
+		{
+			rotate_operation(p, "ra");
+			index--;
+		}
+	}
+	else
+	{
+		while (index < size && !ft_checkifsorted(p->a))
+		{
+			reverse_rotate_operation(p, "rra");
+			index++;
+		}
+	}
+}
 
-	(*p)->a = (*result)->start;
-	(*p)->b = NULL;
-	many_indexes = (*result)->size;
-	if (ft_checkifsorted((*p)->a))
-		return NULL ;
-	while (many_indexes)
+void	simple_algo(t_container *p)
+{
+	int		size;
+	t_stack	*min;
+
+	size = p->size;
+	while (!ft_checkifsorted(p->a))
 	{
-		min_ptr = ft_find_min((*p)->a);
-		if (many_indexes > 1)
-			while (min_ptr->position != 0)
-			{
-				if (min_ptr->position >= many_indexes / 2)
-				{
-					reverse_rotate_operation(*p, "rra");
-					min_ptr->position = (min_ptr->position + 1) % many_indexes;
-					ft_change_position((*p)->a);
-				}
-				else
-				{
-					rotate_operation(*p, "ra");
-					min_ptr->position = (min_ptr->position - 1) % many_indexes;
-					ft_change_position((*p)->a);
-				}
-				if (ft_checkifsorted((*p)->a))
-					break ;
-			}
-		push_operation(*p, "pb");
-		if (ft_checkifsorted((*p)->a))
-			break ;
-		many_indexes--;
+		ft_change_position(p->a);
+		min = ft_find_min(p->a);
+		ft_to_front(p, min->position, size);
+		if (!ft_checkifsorted(p->a))
+		{
+			push_operation(p, "pb");
+			size--;
+		}
 	}
-	while ((*result)->size)
-	{
-		push_operation(*p, "pa");
-		(*result)->size -= 1;
-	}
-	return((*p)->a);
+	while (p->b)
+		push_operation(p, "pa");
 }
