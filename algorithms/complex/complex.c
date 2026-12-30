@@ -6,7 +6,7 @@
 /*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 13:02:53 by olgarh            #+#    #+#             */
-/*   Updated: 2026/12/30 11:40:44 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/30 22:56:54 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,7 @@ static void	ft_spit_stack(t_container *p)
 	count++;
 }
 
-void	*complex_algo(t_container *p)
+void	complex_algo(t_container *p)
 {
 	int	amount;
 
