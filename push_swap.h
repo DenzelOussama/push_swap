@@ -6,7 +6,7 @@
 /*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 00:58:16 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/30 22:42:42 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/30 22:48:02 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,14 +76,14 @@ void				*ft_calloc(size_t nmemb, size_t size);
 /* Linked list */
 t_stack				*ft_lstnew(int n);
 t_stack				*ft_lstlast(t_stack *lst);
-int					ft_lstsize(t_stack *lst);
+unsigned int		ft_lstsize(t_stack *lst);
 void				ft_lstadd_front(t_stack **lst, t_stack *new);
 void				ft_lstadd_back(t_stack **lst, t_stack *new);
 /* Parsing */
 int					ft_strcmp(char *s1, char *s2);
 char				**ft_split(char const *s, char c);
 char				*ft_substr(char const *s, unsigned int start, size_t len);
-int					ft_newatoi(const char *str);
+ssize_t				ft_newatoi(const char *nptr);
 /* Operations */
 int					push_operation(t_container *stacks, char *op);
 int					swap_operation(t_container *stacks, char *op);
@@ -98,10 +98,10 @@ void				assign_rank(t_stack *stack);
 double				compute_disorder(t_stack *a);
 void				print_bench(t_container *c);
 
-int	ft_check_duplicate(t_stack *head, int nb);
-int	ft_check_number(char *str);
-int	ft_check_flag(char **str, int *i, t_container **change);
-int	ft_compare_flag(char *flag, t_container **change);
-size_t	ft_strlen(const char *s);
+int					ft_check_duplicate(t_stack *head, int nb);
+int					ft_check_number(char *str);
+int					ft_check_flag(char **str, int *i, t_container **change);
+int					ft_compare_flag(char *flag, t_container **change);
+size_t				ft_strlen(const char *s);
 
 #endif
