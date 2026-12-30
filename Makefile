@@ -6,7 +6,7 @@
 #    By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/14 10:23:45 by olgarh            #+#    #+#              #
-#    Updated: 2026/12/29 19:13:47 by kbaaalla         ###   ########.fr        #
+#    Updated: 2026/12/30 00:29:48 by kbaaalla         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,8 +16,7 @@ CC = cc
 CFLAGS = -Wall -Wextra -Werror -I.
 BONUS_NAME = checker
 
-SRCS = operations/init.c operations/push.c \
-       operations/reverse_rotate.c operations/rotate.c \
+SRCS = operations/init.c operations/push.c operations/reverse_rotate.c operations/rotate.c \
        operations/swap.c parsing/ft_lstadd_back.c \
        parsing/ft_bzero.c parsing/ft_lstsize.c \
        parsing/ft_strcmp.c parsing/ft_lstlast.c \
@@ -25,13 +24,10 @@ SRCS = operations/init.c operations/push.c \
        parsing/ft_lstnew.c parsing/ft_split.c \
        parsing/parsing.c parsing/ft_calloc.c \
        parsing/ft_init.c \
-       algorithms/medium/chunk.c \
-       algorithms/medium/sort_five.c \
-       algorithms/medium/sort_three.c \
-       src/sort_back.c \
-       disorder/disorder.c disorder/print_bench.c \
-       src/utils.c src/ft_change_position.c src/rank.c \
-       ft_printf/ft_printf.c ft_printf/ft_putstr.c ft_printf/ft_putnbr.c ft_printf/ft_putfloat.c \
+       algorithms/medium/chunk.c algorithms/medium/sort_five.c algorithms/medium/sort_three.c \
+       src/sort_back.c src/utils.c \
+       disorder/print_bench.c \
+       ft_printf/ft_printf.c ft_printf/printf_utils.c \
        algorithms/adaptive/adaptive.c \
        algorithms/simple/simple.c algorithms/complex/complex.c
 
