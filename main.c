@@ -60,7 +60,7 @@ int	main(int argc, char **argv)
 			simple_algo(&result, &p);
 		else if (!ft_strcmp(result->algo_flag, "--adaptive"))
 			adaptive(&result, &p);
-			
+
 		if (result->is_bench == 1)
 			print_bench(result, p);
 		// ft_print_stack(result->start);
