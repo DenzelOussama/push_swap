@@ -6,94 +6,74 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 16:31:19 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/28 19:35:53 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/31 12:36:04 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "GNL/get_next_line.h"
 #include "push_swap_bonus.h"
 
-static void	ft_free_split(char **split)
+void	execute_instructions(t_container *t, char *line)
 {
-	int	i;
+	size_t	len;
 
-	i = 0;
-	while (split[i])
-	{
-		free(split[i]);
-		i++;
-	}
-	free(split);
+	if (!t || !line)
+		return ;
+	len = ft_strlen(line);
+	if (len > 0 && line[len - 1] == '\n')
+		line[len - 1] = '\0';
+	if (ft_strcmp(line, "sa") == 0 || ft_strcmp(line, "sb") == 0
+		|| ft_strcmp(line, "ss") == 0)
+		swap_operation(t, line);
+	else if (ft_strcmp(line, "pa") == 0 || ft_strcmp(line, "pb") == 0)
+		push_operation(t, line);
+	else if (ft_strcmp(line, "ra") == 0 || ft_strcmp(line, "rb") == 0
+		|| ft_strcmp(line, "rr") == 0)
+		rotate_operation(t, line);
+	else if (ft_strcmp(line, "rra") == 0 || ft_strcmp(line, "rrb") == 0
+		|| ft_strcmp(line, "rrr") == 0)
+		reverse_rotate_operation(t, line);
 }
 
-static int	ft_add_token(char *token, t_hold_list **head, int *count)
+int	validate_instructions(char *line)
 {
-	ssize_t	number;
-	t_stack	*node;
-
-	if (!head || !*head || !token || !count)
+	if (!line)
 		return (0);
-	if (!ft_check_number(token))
-		return (0);
-	number = ft_atoi(token);
-	if (number > 2147483647 || number < -2147483648)
-		return (0);
-	if (ft_check_duplicate((*head)->start, number))
-		return (0);
-	node = ft_lstnew(number);
-	if (!node)
-		return (0);
-	ft_lstadd_back(&(*head)->start, node);
-	(*count)++;
-	return (1);
+	if (ft_strcmp(line, "sa\n") == 0 || ft_strcmp(line, "sa") == 0)
+		return (1);
+	else if (ft_strcmp(line, "sb\n") == 0 || ft_strcmp(line, "sb") == 0)
+		return (1);
+	else if (ft_strcmp(line, "ss\n") == 0 || ft_strcmp(line, "ss") == 0)
+		return (1);
+	else if (ft_strcmp(line, "pa\n") == 0 || ft_strcmp(line, "pa") == 0)
+		return (1);
+	else if (ft_strcmp(line, "pb\n") == 0 || ft_strcmp(line, "pb") == 0)
+		return (1);
+	else if (ft_strcmp(line, "ra\n") == 0 || ft_strcmp(line, "ra") == 0)
+		return (1);
+	else if (ft_strcmp(line, "rb\n") == 0 || ft_strcmp(line, "rb") == 0)
+		return (1);
+	else if (ft_strcmp(line, "rr\n") == 0 || ft_strcmp(line, "rr") == 0)
+		return (1);
+	else if (ft_strcmp(line, "rra\n") == 0 || ft_strcmp(line, "rra") == 0)
+		return (1);
+	else if (ft_strcmp(line, "rrb\n") == 0 || ft_strcmp(line, "rrb") == 0)
+		return (1);
+	else if (ft_strcmp(line, "rrr\n") == 0 || ft_strcmp(line, "rrr") == 0)
+		return (1);
+	return (0);
 }
 
-static int	ft_parse_arg(char *arg, t_hold_list **head, int *count)
+void	ft_pars_init(t_container *c)
 {
-	char	**result;
-	int		j;
-
-	if (!arg || !head || !*head || !count)
-		return (0);
-	result = ft_split(arg, ' ');
-	if (!result)
-		return (0);
-	if (!result[0])
-		return (ft_free_split(result), 0);
-	j = 0;
-	while (result[j])
-	{
-		if (!ft_add_token(result[j], head, count))
-		{
-			ft_free_split(result);
-			return (0);
-		}
-		j++;
-	}
-	ft_free_split(result);
-	return (1);
-}
-
-t_hold_list	*parsing(int argc, char **argv, t_hold_list **head)
-{
-	int	i;
-	int	count;
-
-	if (!argv || !head || !*head)
-		return (NULL);
-	i = 1;
-	count = 0;
-	while (i < argc)
-	{
-		if (!ft_parse_arg(argv[i], head, &count))
-			return (NULL);
-		i++;
-	}
-	if (count < 1)
-		return (NULL);
-	(*head)->tail = ft_lstlast((*head)->start);
-	(*head)->size = ft_lstsize((*head)->start);
-	return (*head);
+	c->a = NULL;
+	c->b = NULL;
+	c->strategy = ADAPTIVE;
+	c->is_bench = 0;
+	c->size = 0;
+	c->disorder = 0;
+	c->complexity = NULL;
+	c->operation = (t_op){0};
 }
 
 int	checker(t_container *t)
