@@ -6,7 +6,7 @@
 #    By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/14 10:23:45 by olgarh            #+#    #+#              #
-#    Updated: 2026/12/31 12:39:29 by kbaaalla         ###   ########.fr        #
+#    Updated: 2026/12/31 12:44:51 by kbaaalla         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -26,7 +26,7 @@ SRCS = operations/init.c operations/push.c operations/reverse_rotate.c operation
 BONUS_SRCS =  bonus/checker.c bonus/ft_libft_fncs.c bonus/ft_libft_fncs2.c bonus/ft_split.c \
               bonus/main.c bonus/parsing.c bonus/parsing_utils.c bonus/GNL/get_next_line.c \
               bonus/GNL/get_next_line_utils.c bonus/operations/rotate.c bonus/operations/swap.c \
-              bonus/operations/init.cbonus/operations/push.c bonus/operations/reverse_rotate.c
+              bonus/operations/init.c bonus/operations/push.c bonus/operations/reverse_rotate.c
 
 OBJS = $(SRCS:.c=.o)
 BONUS_OBJS = $(BONUS_SRCS:.c=.o)
