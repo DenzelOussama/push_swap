@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   complex.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 13:02:53 by olgarh            #+#    #+#             */
-/*   Updated: 2026/12/30 22:56:54 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/30 23:37:17 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,17 @@ static void	ft_spit_stack(t_container *p)
 void	complex_algo(t_container *p)
 {
 	int	amount;
-
+	
+	if (p->size == 3)
+	{
+		sort_three(p);
+		return;
+	}
+	if (p->size == 5)
+	{	
+		sort_five(p);
+		return;
+	}
 	amount = ft_bit_counter(p->size);
 	assign_rank(p->a);
 	while (amount)

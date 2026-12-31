@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 18:06:30 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/30 22:55:31 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/30 23:52:06 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,22 +35,31 @@ static void	ft_run(t_container *c)
 	else
 		adaptive(&c);
 }
-static void ft_lstclear(t_stack **x)
+
+static void	ft_free_stack(t_stack *stack)
 {
-    t_stack *temp;
-    while(*x)
-    {
-        temp = (*x)->next;
-        free(*x);
-        *x = temp;
-    }
+	t_stack	*next;
+
+	while (stack)
+	{
+		next = stack->next;
+		free(stack);
+		stack = next;
+	}
 }
 
+static void	ft_cleanup(t_container *t)
+{
+	if (t->a)
+		ft_free_stack(t->a);
+	if (t->b)
+		ft_free_stack(t->b);
+	free(t);
+}
 
 int	main(int argc, char **argv)
 {
 	t_container *p;
-
 
 	p = malloc(sizeof(t_container));
 	if (!p)
@@ -60,10 +69,16 @@ int	main(int argc, char **argv)
 		ft_printf(2, "Error\n");
 	else
 	{
+		if (ft_checkifsorted(p->a))
+		{
+			ft_cleanup(p);	
+			return 0;
+		}
+		p->disorder = compute_disorder(p->a);
 		ft_run(p);
 		if (p->is_bench == 1)
 			print_bench(p);
 	}
-	ft_lstclear(&(p->a));
+	ft_cleanup(p);
 	return (0);
 }

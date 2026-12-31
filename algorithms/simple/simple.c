@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   simple.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 21:11:47 by olgarh            #+#    #+#             */
-/*   Updated: 2026/12/30 11:40:01 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/30 23:40:51 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,6 +52,17 @@ void	simple_algo(t_container *p)
 	t_stack	*min;
 
 	size = p->size;
+
+	if (size == 3)
+	{
+		sort_three(p);
+		return ;
+	}
+	if (size == 5)
+	{	
+		sort_five(p);
+		return ;
+	}
 	while (!ft_checkifsorted(p->a))
 	{
 		ft_change_position(p->a);

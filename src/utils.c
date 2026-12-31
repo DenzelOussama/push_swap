@@ -6,82 +6,64 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 10:08:10 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/30 00:24:24 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/30 23:20:34 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-static int	find_max_position(t_stack *b)
+int	ft_sqrt(int n)
 {
-	t_stack	*current;
-	int		max;
+	int	result;
 
-	if (!b)
-		return (-1);
-	current = b;
-	max = b->position;
+	result = 0;
+	while (result * result <= n)
+		result++;
+	return (result - 1);
+}
+
+int	ft_checkifsorted(t_stack *a)
+{
+	while (a->next)
+	{
+		if (a->n > a->next->n)
+			return (0);
+		a = a->next;
+	}
+	return (1);
+}
+
+void	ft_change_position(t_stack *stack)
+{
+	int	i;
+
+	i = 0;
+	if (!stack)
+		return ;
+	while (stack)
+	{
+		stack->position = i;
+		i++;
+		stack = stack->next;
+	}
+}
+
+void	assign_rank(t_stack *stack)
+{
+	t_stack	*compare;
+	t_stack	*current;
+
+	current = stack;
 	while (current)
 	{
-		if (current->position > max)
-			max = current->position;
+		current->position = 0;
+		compare = stack;
+		while (compare)
+		{
+			if (compare->n < current->n)
+				current->position++;
+			compare = compare->next;
+		}
 		current = current->next;
 	}
-	return (max);
-}
-
-static int	find_position_index(t_stack *b, int max)
-{
-	t_stack	*current;
-	int		index;
-
-	if (!b)
-		return (-1);
-	current = b;
-	index = 0;
-	while (current)
-	{
-		if (current->position == max)
-			return (index);
-		current = current->next;
-		index++;
-	}
-	return (-1);
-}
-
-static int	move_max(t_container *p, int index, int size)
-{
-	if (index == 0)
-		return (push_operation(p, "pa"));
-	if (index < size / 2)
-		return (rotate_operation(p, "rb"));
-	return (reverse_rotate_operation(p, "rrb"));
-}
-
-static int	ops(t_container *p)
-{
-	int	max;
-	int	index;
-	int	size;
-
-	max = find_max_position(p->b);
-	if (max == -1)
-		return (-1);
-	index = find_position_index(p->b, max);
-	if (index == -1)
-		return (-1);
-	size = ft_lstsize(p->b);
-	return (move_max(p, index, size));
-}
-
-int	sort_back(t_container *p)
-{
-	if (!p)
-		return (-1);
-	while (p->b)
-	{
-		if (ops(p) != 1)
-			return (-1);
-	}
-	return (0);
 }

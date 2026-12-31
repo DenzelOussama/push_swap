@@ -3,14 +3,14 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+         #
+#    By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/14 10:23:45 by olgarh            #+#    #+#              #
-#    Updated: 2026/12/30 22:52:19 by olgarh           ###   ########.fr        #
+#    Updated: 2026/12/30 23:33:11 by kbaaalla         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-NAME = pushswap.a
+NAME = push_swap
 
 CC = cc
 CFLAGS = -Wall -Wextra -Werror -I.
@@ -18,7 +18,8 @@ BONUS_NAME = checker
 
 SRCS = operations/init.c operations/push.c operations/reverse_rotate.c operations/rotate.c \
        operations/swap.c \
-       parsing/ft_split.c  parsing/parsing.c parsing/ft_libft_fncs.c parsing/ft_libft_fncs2.c \
+       main.c \
+       parsing/ft_split.c parsing/ft_libft_fncs.c parsing/ft_libft_fncs2.c \
        parsing/parsing.c parsing/parsing_utils.c \
        algorithms/medium/chunk.c algorithms/medium/sort_five.c algorithms/medium/sort_three.c \
        src/sort_back.c src/utils.c \
@@ -40,8 +41,7 @@ BONUS_OBJS = $(BONUS_SRCS:.c=.o)
 all: $(NAME)
 
 $(NAME): $(OBJS)
-	ar rcs $(NAME) $(OBJS)
-
+	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
 %.o: %.c push_swap.h
 	$(CC) -c $(CFLAGS) $< -o $@
 
