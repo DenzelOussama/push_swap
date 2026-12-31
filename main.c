@@ -6,7 +6,7 @@
 /*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 18:06:30 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/31 00:09:35 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/31 01:06:06 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,6 +62,8 @@ int	main(int argc, char **argv)
 {
 	t_container	*p;
 
+	if (argc == 1)
+		return (0);
 	p = malloc(sizeof(t_container));
 	if (!p)
 		return (1);
