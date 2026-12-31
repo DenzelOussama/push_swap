@@ -6,7 +6,7 @@
 /*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/30 12:59:03 by olgarh            #+#    #+#             */
-/*   Updated: 2026/12/30 14:04:32 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/31 00:07:43 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,7 @@ void	ft_lstadd_back(t_stack **lst, t_stack *new)
 	last->next = new;
 	new->prev = last;
 }
+
 t_stack	*ft_lstlast(t_stack *lst)
 {
 	if (!lst)
@@ -35,6 +36,7 @@ t_stack	*ft_lstlast(t_stack *lst)
 		lst = lst->next;
 	return (lst);
 }
+
 t_stack	*ft_lstnew(int nb)
 {
 	t_stack		*new_node;

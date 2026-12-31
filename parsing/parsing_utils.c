@@ -33,8 +33,8 @@ int	ft_check_flag(char **str, int *i, t_container **change)
 {
 	while (*i < 3 && str[*i] && ft_compare_flag(str[*i], change))
 		*i += 1;
-	if (*i == 3
-		&& !ft_strcmp(str[1], "--bench") + !ft_strcmp(str[2], "--bench") != 1)
+	if (*i == 3 && !ft_strcmp(str[1], "--bench") + !ft_strcmp(str[2],
+			"--bench") != 1)
 		return (0);
 	return (1);
 }
@@ -71,4 +71,3 @@ int	ft_check_duplicate(t_stack *head, int nb)
 	}
 	return (0);
 }
-

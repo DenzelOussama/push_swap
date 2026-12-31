@@ -6,7 +6,7 @@
 /*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 10:24:40 by olgarh            #+#    #+#             */
-/*   Updated: 2026/12/30 13:02:32 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/31 00:08:01 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,8 +78,8 @@ static char	**ft_store_word(const char *st, char c, char **str, int n)
 
 char	**ft_split(char const *s, char c)
 {
-	int words;
-	char **str;
+	int		words;
+	char	**str;
 
 	if (!s)
 		return (NULL);

@@ -6,7 +6,7 @@
 /*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/30 13:01:32 by olgarh            #+#    #+#             */
-/*   Updated: 2026/12/30 13:02:19 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/31 00:07:07 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@ int	ft_strcmp(char *s1, char *s2)
 	}
 	return ((unsigned char)*s1 - (unsigned char)*s2);
 }
+
 size_t	ft_strlen(const char *s)
 {
 	size_t	i;
@@ -32,12 +33,13 @@ size_t	ft_strlen(const char *s)
 		i++;
 	return (i);
 }
+
 char	*ft_substr(char const *s, unsigned int start, size_t len)
 {
-	char *str;
-	char *p;
-	size_t i;
-	size_t slen;
+	char	*str;
+	char	*p;
+	size_t	i;
+	size_t	slen;
 
 	if (!s)
 		return (NULL);

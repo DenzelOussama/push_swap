@@ -6,12 +6,11 @@
 /*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/29 10:58:57 by olgarh            #+#    #+#             */
-/*   Updated: 2026/12/30 14:29:05 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/31 00:08:10 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
-#include "stdio.h"
 
 static void	ft_free_split(char **split)
 {
@@ -25,6 +24,7 @@ static void	ft_free_split(char **split)
 	}
 	free(split);
 }
+
 static int	ft_add_number(char *number, t_container **head, int *count)
 {
 	ssize_t	value;
@@ -44,6 +44,7 @@ static int	ft_add_number(char *number, t_container **head, int *count)
 	(*count)++;
 	return (1);
 }
+
 static int	ft_parse_arg(char *arg, t_container **head, int *count)
 {
 	char	**result;
@@ -70,6 +71,7 @@ static int	ft_parse_arg(char *arg, t_container **head, int *count)
 	ft_free_split(result);
 	return (1);
 }
+
 t_container	*parsing(int argc, char **argv, t_container **head)
 {
 	int	i;
