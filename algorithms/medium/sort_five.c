@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/25 15:13:52 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/29 22:03:10 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/31 00:45:19 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,6 +70,7 @@ int	sort_five(t_container *c)
 {
 	if (!c || !c->a || c->size != 5 || c->b)
 		return (0);
+	assign_rank(c->a);
 	if (!bring_rank_to_top(c, 0))
 		return (0);
 	if (!push_operation(c, "pb"))
