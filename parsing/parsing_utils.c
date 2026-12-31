@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_utils.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/30 13:03:56 by olgarh            #+#    #+#             */
-/*   Updated: 2026/12/30 13:04:45 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/31 11:42:55 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,9 +44,9 @@ int	ft_check_number(char *str)
 	int	i;
 
 	i = 0;
-	if (str[0] == '-' && !str[1])
+	if ((str[0] == '-' && !str[1]) || (str[0] == '+' && !str[1]))
 		return (0);
-	if (!(str[0] == '-' || (str[0] <= '9' && str[0] >= '0')))
+	if (!(str[0] == '-' || str[0] == '+' || (str[0] <= '9' && str[0] >= '0')))
 		return (0);
 	i += 1;
 	while (str[i])
