@@ -80,7 +80,7 @@ unsigned int		ft_lstsize(t_stack *lst);
 void				ft_lstadd_front(t_stack **lst, t_stack *new);
 void				ft_lstadd_back(t_stack **lst, t_stack *new);
 /* Parsing */
-t_container	*parsing(int argc, char **argv, t_container **head);
+t_container			*parsing(int argc, char **argv, t_container **head);
 int					ft_strcmp(char *s1, char *s2);
 char				**ft_split(char const *s, char c);
 char				*ft_substr(char const *s, unsigned int start, size_t len);

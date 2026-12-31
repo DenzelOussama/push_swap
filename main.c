@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 18:06:30 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/30 23:52:06 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/31 00:09:35 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@ static void	ft_pars_init(t_container *c)
 	c->complexity = NULL;
 	c->operation = (t_op){0};
 }
+
 static void	ft_run(t_container *c)
 {
 	if (c->strategy == SIMPLE)
@@ -59,20 +60,20 @@ static void	ft_cleanup(t_container *t)
 
 int	main(int argc, char **argv)
 {
-	t_container *p;
+	t_container	*p;
 
 	p = malloc(sizeof(t_container));
 	if (!p)
 		return (1);
 	ft_pars_init(p);
-	if (!parsing(argc,argv,&p))
+	if (!parsing(argc, argv, &p))
 		ft_printf(2, "Error\n");
 	else
 	{
 		if (ft_checkifsorted(p->a))
 		{
-			ft_cleanup(p);	
-			return 0;
+			ft_cleanup(p);
+			return (0);
 		}
 		p->disorder = compute_disorder(p->a);
 		ft_run(p);

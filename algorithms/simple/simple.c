@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   simple.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 21:11:47 by olgarh            #+#    #+#             */
-/*   Updated: 2026/12/30 23:40:51 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/31 00:12:21 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,21 +46,32 @@ static void	ft_to_front(t_container *p, int index, int size)
 	}
 }
 
-void	simple_algo(t_container *p)
+static void	ft_sortless(t_container *p)
 {
-	int		size;
-	t_stack	*min;
+	int	size;
 
 	size = p->size;
-
 	if (size == 3)
 	{
 		sort_three(p);
 		return ;
 	}
 	if (size == 5)
-	{	
+	{
 		sort_five(p);
+		return ;
+	}
+}
+
+void	simple_algo(t_container *p)
+{
+	int		size;
+	t_stack	*min;
+
+	size = p->size;
+	if (size == 5 || size == 3)
+	{
+		ft_sortless(p);
 		return ;
 	}
 	while (!ft_checkifsorted(p->a))
