@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sort_three.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/25 10:46:46 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/30 11:35:57 by olgarh           ###   ########.fr       */
+/*   Updated: 2026/12/31 00:43:22 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,7 @@ int	sort_three(t_container *c)
 		return (0);
 	if (ft_lstsize(c->a) != 3)
 		return (0);
+	assign_rank(c->a);
 	first = c->a->position;
 	second = c->a->next->position;
 	third = c->a->next->next->position;
