@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/25 15:13:52 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/31 00:45:19 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/31 01:03:56 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,27 +31,41 @@ static int	find_rank_index(t_container *t, int rank)
 	return (-1);
 }
 
-static int	to_top_helper(t_container *t, int index)
+static int	execute_rotations(t_container *t, int rotations, char *op)
 {
-	int		rotations;
-	char	*op;
-
-	if (!t || !t->a || t->size <= 0 || index < 0 || index >= t->size)
-		return (0);
-	rotations = index;
-	op = "ra";
-	if (index > t->size / 2)
-	{
-		rotations = t->size - index;
-		op = "rra";
-	}
 	while (rotations > 0)
 	{
-		if (!rotate_operation(t, op))
+		if (op[1] == 'r')
+		{
+			if (!reverse_rotate_operation(t, op))
+				return (0);
+		}
+		else if (!rotate_operation(t, op))
 			return (0);
 		rotations--;
 	}
 	return (1);
+}
+
+static int	to_top_helper(t_container *t, int index)
+{
+	int		size;
+	int		rotations;
+	char	*op;
+
+	if (!t || !t->a || index < 0)
+		return (0);
+	size = ft_lstsize(t->a);
+	if (index >= size)
+		return (0);
+	rotations = index;
+	op = "ra";
+	if (index > size / 2)
+	{
+		rotations = size - index;
+		op = "rra";
+	}
+	return (execute_rotations(t, rotations, op));
 }
 
 static int	bring_rank_to_top(t_container *t, int rank)
@@ -68,7 +82,7 @@ static int	bring_rank_to_top(t_container *t, int rank)
 
 int	sort_five(t_container *c)
 {
-	if (!c || !c->a || c->size != 5 || c->b)
+	if (!c || !c->a || ft_lstsize(c->a) != 5 || c->b)
 		return (0);
 	assign_rank(c->a);
 	if (!bring_rank_to_top(c, 0))
