@@ -56,21 +56,6 @@ ARG="5 4 3 2 1"; ./push_swap $ARG | ./checker $ARG   # prints OK if sorted corre
 
 Arguments may be given as separate parameters or as a single quoted string containing spaces. Invalid input (non-numeric, duplicated values, values beyond INT_MAX/INT_MIN) makes the program print `Error` followed by a newline on **stderr**. With no arguments, the program displays nothing and exits.
 
-### Repository layout
-
-```
-main.c                  entry point, strategy dispatch, cleanup
-parsing/                argument validation, split, atoi, list helpers
-operations/             the 11 stack operations
-algorithms/simple/      O(n²) selection strategy + sort_three/sort_five
-algorithms/medium/      O(n√n) chunked strategy
-algorithms/complex/     O(n log n) radix strategy
-algorithms/adaptive/    disorder-based strategy selector
-src/                    sort-back helpers, utilities (ranks, sorted check)
-disorder/               benchmark/disorder computation and printing
-ft_printf/              our own printf (from a previous project)
-bonus/                  checker program (GNL-based instruction reader)
-```
 
 ## Algorithm choices and justification
 
@@ -84,10 +69,8 @@ Values are first mapped to their ranks (0 to n−1), removing any dependence on 
 Again working on ranks, the algorithm inspects bits one by one (`amount = log₂(size)` passes): elements with a 0 at the current bit position are pushed to b, elements with a 1 are rotated, then everything is pushed back. Each pass is a stable partition, so after k passes the stack is ordered by the lowest k bits — the standard LSD radix sort. It is the natural O(n log n) fit for push_swap's operation set: sorting by *rank* makes it value-independent, and each of the log₂(n) passes does O(n) work.
 
 ### Adaptive — disorder-driven selection
-Before sorting, the program computes a *disorder* score (fraction of adjacent pairs that are misordered, expressed as a percentage). Small disorder means few rotations are enough → `simple`; moderate disorder → `medium`; high disorder → `complex` (radix pays off only when the stack is genuinely shuffled). This mirrors practical hybrid sorters (like real-world introsort/Timsort behavior): using cheap algorithms when the data is already mostly ordered and reserving the asymptotically better algorithm for the worst cases. This is the default when no flag is given.
+Before sorting, the program calculates a *disorder* score, representing the percentage of misordered pairs among all possible pairs of elements. Based on this score, the adaptive strategy selects the most suitable algorithm: low disorder → `simple`, medium disorder → `medium`, and high disorder → `complex`. This allows the program to use simpler algorithms for nearly sorted inputs while choosing more efficient algorithms for highly disordered inputs. The approach follows the idea behind hybrid sorting algorithms, which adapt their strategy according to the characteristics of the input. This is the default behavior when no strategy flag is provided.
 
-### Special cases
-Sizes 1, 2 and 3 use dedicated minimal-op branches (at most 2 operations for 3 numbers, ≤ 5 for 5 numbers) since generic algorithms never beat hand-optimized cases at that scale.
 
 ## Contributions
 
@@ -98,9 +81,10 @@ Both contributors reviewed and debugged all parts together, and each can explain
 
 ## Resources
 
-- 42 subject: `push_swap` subject PDF (intra.42.fr)
-- **Sorting algorithms overview** — Wikipedia: [Selection sort](https://en.wikipedia.org/wiki/Selection_sort), [Radix sort](https://en.wikipedia.org/wiki/Radix_sort)
-- **Chunking trade-offs** — discussions of √n decomposition and cost balancing (see "√n algorithms" literature and community write-ups on push_swap strategies)
-- **GeeksforGeeks** — reference pages for selection sort, radix sort, and stack-based sorting puzzles
-- **GNL and ft_printf** — our own implementations from previous 42 projects, reused here
-- **AI usage declaration**: AI was used as a learning aid, not to write the project: debugging help for three specific bugs (rank assignment in the small-size sorts, a wrong operation-dispatcher call in the 5-number sort, and a no-argument edge case in parsing), advice on test methodology (exhaustive permutation testing and independent operation-list simulation), and assistance drafting this README from our own commit history and code. Algorithm design, implementation, all submitted code, and the defense material are our own work.
+- **42 Documentation** — Official `push_swap` subject PDF and project requirements.
+- **Sorting Algorithms** — References for understanding the algorithms used in this project:
+  - [Selection Sort — GeeksforGeeks](https://www.geeksforgeeks.org/dsa/selection-sort-algorithm-2/)
+  - [Radix Sort — GeeksforGeeks](https://www.geeksforgeeks.org/dsa/radix-sort/)
+- **Push_swap Algorithms** — [Chunk-based sorting strategies and algorithm trade-offs](https://medium.com/@hamzaofficer2/the-3-algorithms-of-the-push-swap-project-42-1337-8d56781d4f79)
+- **42 Previous Projects** — Our own implementations of `get_next_line` and `ft_printf`, reused in this project.
+- **AI Assistance** — AI was used as a supporting tool during development to simulate algorithms, understand their behavior, and clarify theoretical concepts related to sorting algorithms and their complexity.
