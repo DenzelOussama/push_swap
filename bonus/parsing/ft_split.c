@@ -6,11 +6,11 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/29 19:06:41 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/29 19:07:04 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2027/01/01 12:38:47 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap_bonus.h"
+#include "../push_swap_bonus.h"
 
 static int	ft_count_words(const char *str, char c)
 {

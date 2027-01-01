@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_libft_fncs.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/30 12:59:03 by olgarh            #+#    #+#             */
-/*   Updated: 2026/12/31 00:07:43 by olgarh           ###   ########.fr       */
+/*   Updated: 2027/01/01 12:39:26 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "../push_swap_bonus.h"
 
 void	ft_lstadd_back(t_stack **lst, t_stack *new)
 {

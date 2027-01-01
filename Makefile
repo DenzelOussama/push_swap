@@ -6,7 +6,7 @@
 #    By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/14 10:23:45 by olgarh            #+#    #+#              #
-#    Updated: 2026/12/31 12:44:51 by kbaaalla         ###   ########.fr        #
+#    Updated: 2027/01/01 12:44:45 by kbaaalla         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -23,8 +23,8 @@ SRCS = operations/init.c operations/push.c operations/reverse_rotate.c operation
        algorithms/adaptive/adaptive.c algorithms/simple/simple.c algorithms/complex/complex.c \
        main.c
 
-BONUS_SRCS =  bonus/checker.c bonus/ft_libft_fncs.c bonus/ft_libft_fncs2.c bonus/ft_split.c \
-              bonus/main.c bonus/parsing.c bonus/parsing_utils.c bonus/GNL/get_next_line.c \
+BONUS_SRCS =  bonus/helpers/checker.c bonus/helpers/ft_libft_fncs.c bonus/helpers/ft_libft_fncs2.c bonus/parsing/ft_split.c \
+              bonus/main.c bonus/parsing/parsing.c bonus/parsing/parsing_utils.c bonus/GNL/get_next_line.c \
               bonus/GNL/get_next_line_utils.c bonus/operations/rotate.c bonus/operations/swap.c \
               bonus/operations/init.c bonus/operations/push.c bonus/operations/reverse_rotate.c
 

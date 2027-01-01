@@ -6,12 +6,12 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 16:31:19 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/31 12:36:04 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2027/01/01 12:42:57 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "GNL/get_next_line.h"
-#include "push_swap_bonus.h"
+#include "../GNL/get_next_line.h"
+#include "../push_swap_bonus.h"
 
 void	execute_instructions(t_container *t, char *line)
 {

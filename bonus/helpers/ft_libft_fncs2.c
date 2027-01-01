@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_libft_fncs2.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/30 13:01:32 by olgarh            #+#    #+#             */
-/*   Updated: 2026/12/31 00:07:07 by olgarh           ###   ########.fr       */
+/*   Updated: 2027/01/01 12:39:32 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "../push_swap_bonus.h"
 
 int	ft_strcmp(char *s1, char *s2)
 {
