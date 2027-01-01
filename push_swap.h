@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 00:58:16 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/31 11:19:37 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2027/01/01 10:14:45 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,6 +85,7 @@ int					ft_strcmp(char *s1, char *s2);
 char				**ft_split(char const *s, char c);
 char				*ft_substr(char const *s, unsigned int start, size_t len);
 ssize_t				ft_newatoi(const char *nptr);
+void				ft_free_stack(t_stack *stack);
 /* Operations */
 int					push_operation(t_container *stacks, char *op);
 int					swap_operation(t_container *stacks, char *op);

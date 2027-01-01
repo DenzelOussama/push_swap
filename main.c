@@ -6,7 +6,7 @@
 /*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 18:06:30 by kbaaalla          #+#    #+#             */
-/*   Updated: 2027/01/01 08:54:31 by olgarh           ###   ########.fr       */
+/*   Updated: 2027/01/01 10:14:16 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,18 +37,6 @@ static void	ft_run(t_container *c)
 		adaptive(&c);
 }
 
-static void	ft_free_stack(t_stack *stack)
-{
-	t_stack	*next;
-
-	while (stack)
-	{
-		next = stack->next;
-		free(stack);
-		stack = next;
-	}
-}
-
 static void	ft_cleanup(t_container *t)
 {
 	if (t->a)
@@ -56,6 +44,18 @@ static void	ft_cleanup(t_container *t)
 	if (t->b)
 		ft_free_stack(t->b);
 	free(t);
+}
+
+static int	ft_handle_sorted(t_container *p)
+{
+	if (ft_checkifsorted(p->a))
+	{
+		if (p->is_bench == 1)
+			print_bench(p);
+		ft_cleanup(p);
+		return (1);
+	}
+	return (0);
 }
 
 int	main(int argc, char **argv)
@@ -72,13 +72,8 @@ int	main(int argc, char **argv)
 		ft_printf(2, "Error\n");
 	else
 	{
-		if (ft_checkifsorted(p->a))
-		{
-			if (p->is_bench == 1)
-				print_bench(p);
-			ft_cleanup(p);
+		if (ft_handle_sorted(p))
 			return (0);
-		}
 		p->disorder = compute_disorder(p->a);
 		ft_run(p);
 		if (p->is_bench == 1)

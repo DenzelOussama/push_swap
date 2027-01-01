@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 10:08:10 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/30 23:20:34 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2027/01/01 10:14:10 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,18 @@ int	ft_sqrt(int n)
 	while (result * result <= n)
 		result++;
 	return (result - 1);
+}
+
+void	ft_free_stack(t_stack *stack)
+{
+	t_stack	*next;
+
+	while (stack)
+	{
+		next = stack->next;
+		free(stack);
+		stack = next;
+	}
 }
 
 int	ft_checkifsorted(t_stack *a)
