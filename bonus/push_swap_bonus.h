@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 16:08:35 by kbaaalla          #+#    #+#             */
-/*   Updated: 2027/01/01 12:36:33 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2027/01/01 23:27:05 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,10 +59,6 @@ typedef struct s_container
 }					t_container;
 
 int					checker(t_container *t);
-
-void				tozero(t_container *c);
-void				*ft_memset(void *s, int c, size_t n);
-void				ft_bzero(void *s, size_t n);
 void				*ft_calloc(size_t nmemb, size_t size);
 /* Linked list */
 t_stack				*ft_lstnew(int n);

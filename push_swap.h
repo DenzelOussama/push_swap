@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 00:58:16 by kbaaalla          #+#    #+#             */
-/*   Updated: 2027/01/01 17:40:45 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2027/01/01 23:27:57 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,9 +69,6 @@ void				medium_algo(t_container *c);
 void				complex_algo(t_container *c);
 void				adaptive(t_container **c);
 /* Initialization and memory */
-void				tozero(t_container *c);
-void				*ft_memset(void *s, int c, size_t n);
-void				ft_bzero(void *s, size_t n);
 void				*ft_calloc(size_t nmemb, size_t size);
 /* Linked list */
 t_stack				*ft_lstnew(int n);

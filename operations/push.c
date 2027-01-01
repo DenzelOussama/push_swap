@@ -6,11 +6,22 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 17:26:00 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/31 21:13:41 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2027/01/01 23:28:13 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
+
+void	ft_lstadd_front(t_stack **lst, t_stack *new)
+{
+	if (!lst || !new)
+		return ;
+	new->prev = NULL;
+	new->next = *lst;
+	if (*lst)
+		(*lst)->prev = new;
+	*lst = new;
+}
 
 static void	remove_head(t_stack **s, t_stack *save)
 {
