@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 18:34:47 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/28 16:56:11 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2027/01/01 15:57:31 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,6 +100,8 @@ char	*get_next_line(int fd)
 	char			*line;
 	size_t			buffer_size;
 
+	if (fd == -1)
+		free_list(&str);
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
 	buffer_size = (size_t)BUFFER_SIZE;
