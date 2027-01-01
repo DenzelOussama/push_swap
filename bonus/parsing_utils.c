@@ -3,41 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_utils.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/30 13:03:56 by olgarh            #+#    #+#             */
-/*   Updated: 2026/12/31 11:42:55 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2027/01/01 09:58:28 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
-
-int	ft_compare_flag(char *flag, t_container **change)
-{
-	if (!ft_strcmp(flag, "--simple"))
-		(*change)->strategy = SIMPLE;
-	else if (!ft_strcmp(flag, "--medium"))
-		(*change)->strategy = MEDIUM;
-	else if (!ft_strcmp(flag, "--complex"))
-		(*change)->strategy = COMPLEX;
-	else if (!ft_strcmp(flag, "--adaptive"))
-		(*change)->strategy = ADAPTIVE;
-	else if (!ft_strcmp(flag, "--bench"))
-		(*change)->is_bench = 1;
-	else
-		return (0);
-	return (1);
-}
-
-int	ft_check_flag(char **str, int *i, t_container **change)
-{
-	while (*i < 3 && str[*i] && ft_compare_flag(str[*i], change))
-		*i += 1;
-	if (*i == 3 && !ft_strcmp(str[1], "--bench") + !ft_strcmp(str[2],
-			"--bench") != 1)
-		return (0);
-	return (1);
-}
 
 int	ft_check_number(char *str)
 {

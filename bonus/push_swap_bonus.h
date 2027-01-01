@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap_bonus.h                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 16:08:35 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/31 12:08:16 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2027/01/01 09:58:46 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,8 +84,6 @@ int					reverse_rotate_operation(t_container *stacks, char *op);
 
 int					ft_check_duplicate(t_stack *head, int nb);
 int					ft_check_number(char *str);
-int					ft_check_flag(char **str, int *i, t_container **change);
-int					ft_compare_flag(char *flag, t_container **change);
 size_t				ft_strlen(const char *s);
 void				ft_pars_init(t_container *c);
 int					validate_instructions(char *line);

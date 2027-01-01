@@ -6,7 +6,7 @@
 /*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/29 10:58:57 by olgarh            #+#    #+#             */
-/*   Updated: 2026/12/31 00:08:10 by olgarh           ###   ########.fr       */
+/*   Updated: 2027/01/01 09:57:33 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,8 +79,6 @@ t_container	*parsing(int argc, char **argv, t_container **head)
 
 	i = 1;
 	count = 0;
-	if (!ft_check_flag(argv, &i, head))
-		return (NULL);
 	while (i < argc)
 	{
 		if (!ft_parse_arg(argv[i], head, &count))

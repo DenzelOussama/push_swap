@@ -6,7 +6,7 @@
 /*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 18:06:30 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/31 01:06:06 by olgarh           ###   ########.fr       */
+/*   Updated: 2027/01/01 08:54:31 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ static void	ft_pars_init(t_container *c)
 	c->is_bench = 0;
 	c->size = 0;
 	c->disorder = 0;
-	c->complexity = NULL;
+	c->complexity = "O(n²)";
 	c->operation = (t_op){0};
 }
 
@@ -74,6 +74,8 @@ int	main(int argc, char **argv)
 	{
 		if (ft_checkifsorted(p->a))
 		{
+			if (p->is_bench == 1)
+				print_bench(p);
 			ft_cleanup(p);
 			return (0);
 		}
