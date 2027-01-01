@@ -69,7 +69,30 @@ Values are first mapped to their ranks (0 to n−1), removing any dependence on 
 Again working on ranks, the algorithm inspects bits one by one (`amount = log₂(size)` passes): elements with a 0 at the current bit position are pushed to b, elements with a 1 are rotated, then everything is pushed back. Each pass is a stable partition, so after k passes the stack is ordered by the lowest k bits — the standard LSD radix sort. It is the natural O(n log n) fit for push_swap's operation set: sorting by *rank* makes it value-independent, and each of the log₂(n) passes does O(n) work.
 
 ### Adaptive — disorder-driven selection
-Before sorting, the program calculates a *disorder* score, representing the percentage of misordered pairs among all possible pairs of elements. Based on this score, the adaptive strategy selects the most suitable algorithm: low disorder → `simple`, medium disorder → `medium`, and high disorder → `complex`. This allows the program to use simpler algorithms for nearly sorted inputs while choosing more efficient algorithms for highly disordered inputs. The approach follows the idea behind hybrid sorting algorithms, which adapt their strategy according to the characteristics of the input. This is the default behavior when no strategy flag is provided.
+Before sorting, the program calculates a *disorder* score, representing the percentage of misordered pairs among all possible pairs of elements. Based on this score (from 0 to 1), the adaptive strategy selects the algorithm. This allows the program to use simpler algorithms for nearly sorted inputs while choosing more efficient algorithms for highly disordered inputs. The approach follows the idea behind hybrid sorting algorithms, which adapt their strategy according to the characteristics of the input. This is the default behavior when no strategy flag is provided.
+
+
+#### Thresholds and rationale
+
+The three ranges and the complexity target of each one are set by the subject (section VI.3.3). We map each range to our strategy of that class.
+
+| Disorder | Method | Operations (upper bound) | Why it fits |
+|----------|--------|--------------------------|-------------|
+| below 0.2 | Selection (`simple`) | O(n²) | It stops as soon as a is sorted, so a nearly sorted input can finish early |
+| 0.2 to below 0.5 | Chunks (`medium`) | O(n√n) | Moving values in √n-sized groups avoids searching the whole stack for one value at a time |
+| 0.5 and above | Radix (`complex`) | O(n log n) | Its number of passes depends on the size, not on how shuffled the input is |
+
+#### Time complexity (in push_swap operations)
+
+- **Selection:** each of the n values needs at most about n/2 rotations and one `pb`, then n `pa` bring them back: O(n²).
+- **Chunks:** about √n passes of at most n operations push everything to b. On the way back, each maximum is within about √n moves of one end of b: O(n√n).
+- **Radix:** there are about log₂(n) passes, each with at most 2n operations: O(n log n).
+
+Computing the disorder and the ranks takes O(n²) comparisons, but produces no push_swap operations.
+
+### Space complexity
+
+All four strategies use O(n) space: stacks a and b hold n nodes in total. Each rank is stored inside its node, so no extra array is needed and the additional working memory while sorting is O(1).
 
 
 ## Contributions
