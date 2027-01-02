@@ -25,7 +25,7 @@ This implementation offers **four selectable sorting strategies**, plus a benchm
 |------|----------|------------------|
 | `--simple` | Selection sort: repeatedly bring the minimum of a to the top, push to b, push everything back | O(n²) |
 | `--medium` | Chunked sorting: rank the values, push them to b in √n-sized chunks, then pull them back largest-first | O(n√n) |
-| `--complex` | Radix sort (binary LSD): rank the values and partition a↔b bit by bit | O(n log n) |
+| `--complex` | Radix sort (binary LSD): rank the values and partition a↔b bit by bit, looking one bit ahead | O(n log n) |
 | `--adaptive` (default) | Measures the *disorder* of the input (percentage of misordered pairs) and picks the best strategy: low disorder → simple, medium → medium, high → complex | mixed |
 
 A `--bench` flag makes the program print statistics to **stderr** (disorder percentage, chosen strategy with its complexity class, total operation count, and per-operation counts) while keeping the instructions themselves on stdout.
@@ -65,8 +65,16 @@ Every step finds the minimum of stack a, rotates it to the top (choosing `ra` or
 ### Medium — O(n√n) chunked strategy
 Values are first mapped to their ranks (0 to n−1), removing any dependence on the actual values. The stack is then processed in chunks of size √n: elements whose rank falls in the current chunk are pushed to b; the rest are rotated past. Because each chunk contains √n elements, scanning the whole stack costs n × √n rotations in the worst case. Pulling back is done largest-rank-first (`rb`/`rrb` to bring the max to the top of b, then `pa`), which guarantees a sorted reconstruction. We chose √n because it balances the cost of the push phase against the cost of the pull-back phase — the textbook crossover between O(n²) and fully partition-based approaches.
 
-### Complex — O(n log n) binary radix
-Again working on ranks, the algorithm inspects bits one by one (`amount = log₂(size)` passes): elements with a 0 at the current bit position are pushed to b, elements with a 1 are rotated, then everything is pushed back. Each pass is a stable partition, so after k passes the stack is ordered by the lowest k bits — the standard LSD radix sort. It is the natural O(n log n) fit for push_swap's operation set: sorting by *rank* makes it value-independent, and each of the log₂(n) passes does O(n) work.
+### Complex — O(n log n) optimised binary radix
+Values are first mapped to their ranks, then sorted bit by bit, starting from the least significant one. For each bit:
+
+1. **Split a**: each element of a is checked once. Bit 0 → `pb`, bit 1 → `ra`.
+2. **Split b on the next bit**: each element of b is checked once. Next bit 1 → `pa`, because the next pass needs it in a. Next bit 0 → `rb`, because the next pass would send it to b anyway.
+3. **Last bit**: there is no next bit, so everything left in b is pushed back with `pa`.
+
+The sort stops early if b is empty and a is sorted. Stacks of 3 or 5 elements use dedicated small sorts instead.
+
+A plain radix pushes all of b back after every bit, then pushes some of the same elements to b again. Looking one bit ahead replaces that `pa` + `pb` with a single `rb`. The order built by the earlier bits is preserved, so each pass still acts as a stable partition.
 
 ### Adaptive — disorder-driven selection
 Before sorting, the program calculates a *disorder* score, representing the percentage of misordered pairs among all possible pairs of elements. Based on this score (from 0 to 1), the adaptive strategy selects the algorithm. This allows the program to use simpler algorithms for nearly sorted inputs while choosing more efficient algorithms for highly disordered inputs. The approach follows the idea behind hybrid sorting algorithms, which adapt their strategy according to the characteristics of the input. This is the default behavior when no strategy flag is provided.
@@ -86,7 +94,7 @@ The three ranges and the complexity target of each one are set by the subject (s
 
 - **Selection:** each of the n values needs at most about n/2 rotations and one `pb`, then n `pa` bring them back: O(n²).
 - **Chunks:** about √n passes of at most n operations push everything to b. On the way back, each maximum is within about √n moves of one end of b: O(n√n).
-- **Radix:** there are about log₂(n) passes, each with at most 2n operations: O(n log n).
+- **Radix:** there are about log₂(n) passes. Each one does one operation per element of a, then at most one per element of b, so at most 2n operations: O(n log n).
 
 Computing the disorder and the ranks takes O(n²) comparisons, but produces no push_swap operations.
 
