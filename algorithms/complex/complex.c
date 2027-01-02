@@ -6,7 +6,7 @@
 /*   By: olgarh <olgarh@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 13:02:53 by olgarh            #+#    #+#             */
-/*   Updated: 2026/12/31 00:12:44 by olgarh           ###   ########.fr       */
+/*   Updated: 2027/01/02 12:04:13 by olgarh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,35 +25,56 @@ int	ft_bit_counter(int size)
 	return (result);
 }
 
-static void	ft_spit_stack(t_container *p)
+static int	ft_stack_len(t_stack *s)
 {
-	t_stack		*a;
-	t_stack		*temp;
-	static int	count;
-	int			size;
+	int	len;
 
-	size = p->size;
-	a = p->a;
-	while (size)
+	len = 0;
+	while (s)
 	{
-		temp = a->next;
-		if ((p->a->position >> count) & 1)
+		len++;
+		s = s->next;
+	}
+	return (len);
+}
+
+static void	ft_split_back(t_container *t, int bit)
+{
+	int	len;
+
+	len = ft_stack_len(t->b);
+	while (len--)
+	{
+		if ((t->b->position >> bit) & 1)
+			push_operation(t, "pa");
+		else
+			rotate_operation(t, "rb");
+	}
+}
+
+static void	ft_split_stack(t_container *p, int bit, int bits)
+{
+	int	len;
+
+	len = ft_stack_len(p->a);
+	while (len--)
+	{
+		if ((p->a->position >> bit) & 1)
 			rotate_operation(p, "ra");
 		else
 			push_operation(p, "pb");
-		if (!temp)
-			break ;
-		a = temp;
-		size--;
 	}
-	while (p->b)
-		push_operation(p, "pa");
-	count++;
+	if (bit + 1 < bits)
+		ft_split_back(p, bit + 1);
+	else
+		while (p->b)
+			push_operation(p, "pa");
 }
 
 void	complex_algo(t_container *p)
 {
-	int	amount;
+	int	bits;
+	int	bit;
 
 	if (p->size == 3)
 	{
@@ -65,13 +86,14 @@ void	complex_algo(t_container *p)
 		sort_five(p);
 		return ;
 	}
-	amount = ft_bit_counter(p->size);
+	bits = ft_bit_counter(p->size);
+	bit = 0;
 	assign_rank(p->a);
-	while (amount)
+	while (bit < bits)
 	{
-		ft_spit_stack(p);
-		if (ft_checkifsorted(p->a))
+		ft_split_stack(p, bit, bits);
+		if (!p->b && ft_checkifsorted(p->a))
 			break ;
-		amount--;
+		bit++;
 	}
 }
